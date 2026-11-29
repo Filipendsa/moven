@@ -45,6 +45,7 @@ export async function GET(request: Request) {
         currentUses: c.currentUses,
         expiresAt: c.expiresAt ? c.expiresAt.toISOString() : null,
         isActive: c.isActive,
+        showInStore: c.showInStore,
         isExpired: c.isExpired(now),
         hasRemainingUses: c.hasRemainingUses(),
         createdAt: c.createdAt.toISOString(),
@@ -75,6 +76,7 @@ export async function POST(request: Request) {
           ? Number(body.maxUses)
           : null,
       expiresAt: body.expiresAt ? String(body.expiresAt) : null,
+      showInStore: Boolean(body.showInStore),
     });
 
     if (!result.success) {
@@ -97,21 +99,33 @@ export async function POST(request: Request) {
 export async function PATCH(request: Request) {
   try {
     const body = await request.json();
-    const { id, isActive } = body;
+    const { id, isActive, showInStore } = body;
 
-    if (!id || typeof isActive !== "boolean") {
+    if (!id || (typeof isActive !== "boolean" && typeof showInStore !== "boolean")) {
       return NextResponse.json(
-        { error: "ID e status isActive são obrigatórios." },
+        { error: "ID e status (isActive ou showInStore) são obrigatórios." },
         { status: 400 }
       );
     }
 
-    const result = await manageCoupons.toggleActive(id, isActive);
-    if (!result.success) {
-      return NextResponse.json(
-        { error: result.error.message },
-        { status: 404 }
-      );
+    if (typeof isActive === "boolean") {
+      const result = await manageCoupons.toggleActive(id, isActive);
+      if (!result.success) {
+        return NextResponse.json(
+          { error: result.error.message },
+          { status: 404 }
+        );
+      }
+    }
+
+    if (typeof showInStore === "boolean") {
+      const result = await manageCoupons.toggleShowInStore(id, showInStore);
+      if (!result.success) {
+        return NextResponse.json(
+          { error: result.error.message },
+          { status: 404 }
+        );
+      }
     }
 
     return NextResponse.json({ success: true });

@@ -249,25 +249,25 @@ export default function StoreShowcase() {
       <div className="max-w-5xl mx-auto space-y-5 sm:space-y-6">
         {/* App-Style Top Bar */}
         <header className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
             <Link
               href={`/${locale}`}
               aria-label={t.backHome}
-              className="w-9 h-9 rounded-full bg-white border border-[#e9e1d0] flex items-center justify-center text-[#072119] hover:border-[#8fa66a] transition-colors shadow-2xs"
+              className="w-10 h-10 flex-shrink-0 rounded-full bg-white border border-[#e9e1d0] flex items-center justify-center text-[#072119] hover:border-[#8fa66a] transition-colors shadow-2xs"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
-            <div>
-              <h1 className="text-lg sm:text-2xl font-extrabold font-heading tracking-tight text-[#072119] leading-none">
+            <div className="min-w-0">
+              <h1 className="text-lg sm:text-2xl font-extrabold font-heading tracking-tight text-[#072119] leading-none truncate">
                 MOVEN STORE
               </h1>
-              <p className="text-[11px] sm:text-xs text-[#5b6a5f] mt-0.5 line-clamp-1">
+              <p className="text-[11px] sm:text-xs text-[#5b6a5f] mt-0.5 truncate">
                 {t.subtitle}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-shrink-0">
             <button
               type="button"
               onClick={() =>

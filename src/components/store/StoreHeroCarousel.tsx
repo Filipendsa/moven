@@ -135,7 +135,7 @@ export default function StoreHeroCarousel({
             </div>
           </div>
 
-          {total > 1 && (
+          {total > 1 ? (
             <>
               <button
                 type="button"
@@ -156,23 +156,52 @@ export default function StoreHeroCarousel({
                 <ChevronRight className="w-4 h-4" />
               </button>
 
-              <div className="flex justify-center gap-1.5 mt-4">
-                {highlights.map((h, idx) => (
-                  <button
-                    key={h.id}
-                    type="button"
-                    aria-label={`Slide ${idx + 1}`}
-                    onClick={() => setActiveIdx(idx)}
-                    className={`h-1.5 rounded-full transition-all ${
-                      idx === safeIdx
-                        ? "w-6 bg-[#072119]"
-                        : "w-1.5 bg-[#072119]/30 hover:bg-[#072119]/50"
-                    }`}
-                  />
-                ))}
+              <div className="flex justify-center items-center gap-1.5 mt-4">
+                {highlights.map((h, idx) => {
+                  const isCurrent = idx === safeIdx;
+                  return (
+                    <button
+                      key={h.id}
+                      type="button"
+                      aria-label={`Slide ${idx + 1}`}
+                      onClick={() => setActiveIdx(idx)}
+                      className={`relative h-1.5 rounded-full overflow-hidden bg-[#072119]/25 transition-all ${
+                        isCurrent ? "w-10 sm:w-12" : "w-3 hover:bg-[#072119]/40"
+                      }`}
+                    >
+                      {isCurrent && (
+                        <span
+                          key={`progress-${safeIdx}`}
+                          style={{
+                            animation: "storeProgressFill 3.8s linear forwards",
+                            animationPlayState: isPaused ? "paused" : "running",
+                          }}
+                          className="block h-full bg-[#072119] rounded-full"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </>
+          ) : (
+            <div className="flex justify-center mt-4">
+              <span className="block w-12 h-1.5 rounded-full bg-[#072119]/25 overflow-hidden">
+                <span className="block w-full h-full bg-[#072119] rounded-full" />
+              </span>
+            </div>
           )}
+
+          <style jsx>{`
+            @keyframes storeProgressFill {
+              from {
+                width: 0%;
+              }
+              to {
+                width: 100%;
+              }
+            }
+          `}</style>
         </div>
       </div>
     </section>

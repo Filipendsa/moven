@@ -19,6 +19,7 @@ export interface DiscountCouponProps {
   currentUses: number;
   expiresAt?: Date;
   isActive: boolean;
+  showInStore?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -81,6 +82,10 @@ export class DiscountCoupon extends Entity<DiscountCouponProps> {
 
   get isActive(): boolean {
     return this.props.isActive;
+  }
+
+  get showInStore(): boolean {
+    return Boolean(this.props.showInStore);
   }
 
   get createdAt(): Date {
@@ -235,6 +240,11 @@ export class DiscountCoupon extends Entity<DiscountCouponProps> {
     this.props.updatedAt = new Date();
   }
 
+  public toggleShowInStore(show: boolean): void {
+    this.props.showInStore = show;
+    this.props.updatedAt = new Date();
+  }
+
   public static normalizeCode(raw: string): string {
     return raw.trim().toUpperCase().replace(/\s+/g, "");
   }
@@ -248,6 +258,7 @@ export class DiscountCoupon extends Entity<DiscountCouponProps> {
     applicableScope?: CouponScope;
     maxUses?: number | null;
     expiresAt?: Date;
+    showInStore?: boolean;
   }): Result<DiscountCoupon, Error> {
     const code = this.normalizeCode(input.code || "");
     if (code.length < 3 || code.length > 32) {
@@ -321,6 +332,7 @@ export class DiscountCoupon extends Entity<DiscountCouponProps> {
           currentUses: 0,
           expiresAt: input.expiresAt,
           isActive: true,
+          showInStore: Boolean(input.showInStore),
           createdAt: now,
           updatedAt: now,
         })

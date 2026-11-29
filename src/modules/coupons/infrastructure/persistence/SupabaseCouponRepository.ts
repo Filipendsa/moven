@@ -25,6 +25,7 @@ interface CouponPersistenceRow {
   current_uses: number;
   expires_at: string | null;
   is_active: boolean;
+  show_in_store?: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -58,6 +59,7 @@ export class SupabaseCouponRepository implements ICouponRepository {
       current_uses: coupon.currentUses,
       expires_at: coupon.expiresAt ? coupon.expiresAt.toISOString() : null,
       is_active: coupon.isActive,
+      show_in_store: coupon.showInStore,
       created_at: coupon.createdAt.toISOString(),
       updated_at: coupon.updatedAt.toISOString(),
     };
@@ -77,6 +79,7 @@ export class SupabaseCouponRepository implements ICouponRepository {
         currentUses: row.current_uses,
         expiresAt: row.expires_at ? new Date(row.expires_at) : undefined,
         isActive: row.is_active,
+        showInStore: Boolean(row.show_in_store),
         createdAt: new Date(row.created_at),
         updatedAt: new Date(row.updated_at),
       },
@@ -164,7 +167,18 @@ export class SupabaseCouponRepository implements ICouponRepository {
           .upsert(row);
 
         if (error) {
-          console.warn("SupabaseCouponRepository.save fallback:", error.message);
+          if (error.message.includes("show_in_store")) {
+            const legacyRow = { ...row };
+            delete legacyRow.show_in_store;
+            const { error: retryErr } = await supabaseServer
+              .from("discount_coupons")
+              .upsert(legacyRow);
+            if (retryErr) {
+              console.warn("SupabaseCouponRepository.save retry fallback:", retryErr.message);
+            }
+          } else {
+            console.warn("SupabaseCouponRepository.save fallback:", error.message);
+          }
         }
       } catch (err) {
         console.warn("SupabaseCouponRepository.save error:", err);

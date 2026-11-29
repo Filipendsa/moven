@@ -62,7 +62,7 @@ export async function GET() {
     const activeCampaignCoupons = allCoupons
       .filter(
         (c) =>
-          c.kind === "CAMPAIGN" &&
+          c.showInStore &&
           c.isActive &&
           !c.isExpired(now) &&
           c.hasRemainingUses()

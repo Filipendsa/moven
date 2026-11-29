@@ -27,6 +27,7 @@ interface AdminCouponDto {
   currentUses: number;
   expiresAt: string | null;
   isActive: boolean;
+  showInStore: boolean;
   isExpired: boolean;
   hasRemainingUses: boolean;
   createdAt: string;
@@ -72,6 +73,7 @@ export default function AdminCouponsPanel() {
     useState<AdminCouponDto["applicableScope"]>("SCHOOL_AND_COMBO");
   const [expiresAt, setExpiresAt] = useState("");
   const [maxUses, setMaxUses] = useState("");
+  const [showInStore, setShowInStore] = useState(false);
 
   const loadCoupons = useCallback(async () => {
     setLoading(true);
@@ -147,6 +149,7 @@ const handleCreate = async (e: React.FormEvent) => {
         applicableScope,
         maxUses: kind === "CAMPAIGN" && maxUses ? Number(maxUses) : null,
         expiresAt: expiresAt ? new Date(`${expiresAt}T23:59:59`).toISOString() : null,
+        showInStore,
       }),
     });
 
@@ -159,6 +162,7 @@ const handleCreate = async (e: React.FormEvent) => {
     setDescription("");
     setExpiresAt("");
     setMaxUses("");
+    setShowInStore(false);
     setShowForm(false);
     await loadCoupons();
   } catch (err: unknown) {
@@ -173,6 +177,15 @@ const handleToggleActive = async (coupon: AdminCouponDto) => {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ id: coupon.id, isActive: !coupon.isActive }),
+  });
+  if (res.ok) loadCoupons();
+};
+
+const handleToggleShowInStore = async (coupon: AdminCouponDto) => {
+  const res = await fetch("/api/admin/coupons", {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id: coupon.id, showInStore: !coupon.showInStore }),
   });
   if (res.ok) loadCoupons();
 };
@@ -430,6 +443,16 @@ return (
           </div>
         </div>
 
+        <label className="flex items-center gap-2.5 text-xs sm:text-sm font-medium cursor-pointer select-none">
+          <input
+            type="checkbox"
+            checked={showInStore}
+            onChange={(e) => setShowInStore(e.target.checked)}
+            className="w-4 h-4 rounded accent-[#8fa66a]"
+          />
+          <span>Exibir este cupom no carrossel de destaques da Lojinha</span>
+        </label>
+
         {/* Live Preview */}
         <div className="p-3.5 rounded-xl bg-[#8fa66a]/15 border border-[#8fa66a]/40 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
           <span>
@@ -565,6 +588,19 @@ return (
                 >
                   <Power className="w-3.5 h-3.5" />
                   {c.isActive ? "Desativar" : "Ativar"}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleToggleShowInStore(c)}
+                  className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl transition-colors ${
+                    c.showInStore
+                      ? "bg-[#8fa66a]/25 text-[#072119] dark:text-[#e9e1d0] border border-[#8fa66a]/50"
+                      : "bg-black/5 dark:bg-white/10 hover:bg-[#8fa66a]/20"
+                  }`}
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-[#8fa66a]" />
+                  {c.showInStore ? "Na Lojinha" : "Exibir na Lojinha"}
                 </button>
 
                 {c.currentUses === 0 && (
