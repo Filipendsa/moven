@@ -7,6 +7,7 @@ import VisitorTracker from "@/components/common/VisitorTracker";
 import MissionsShowcase from "@/components/missions/MissionsShowcase";
 import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
+import HeroBackgroundVideo from "@/components/common/HeroBackgroundVideo";
 import JsonLd from "@/components/seo/JsonLd";
 import { isValidLocale, Locale, formatBrl } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
@@ -117,20 +118,11 @@ export default async function HomePage({
       {/* Hero Section */}
       <header className="relative overflow-hidden bg-[#072119] text-[#e9e1d0] pt-12 pb-16 text-center border-b border-[#8fa66a]/20">
         {/* Layer 3: Background looping muted video */}
-        <video
-          src="/movies/bg.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-35"
-        />
+        <HeroBackgroundVideo />
         {/* Layer 2: MOVEN green overlay */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#072119]/60 via-[#072119]/70 to-[#072119]/85"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#072119]/45 via-[#072119]/55 to-[#072119]/75"
         />
 
         {/* Layer 1: Content */}
@@ -140,7 +132,7 @@ export default async function HomePage({
               src="/images/moven-logo.jpg"
               alt="MOVEN · UNASP-HT"
               fill
-              className="object-contain"
+              className="object-contain mix-blend-lighten"
               priority
             />
           </div>
