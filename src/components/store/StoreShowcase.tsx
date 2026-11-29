@@ -245,7 +245,7 @@ export default function StoreShowcase() {
   const wishlistCount = Object.values(likedIds).filter(Boolean).length;
 
   return (
-    <div className="min-h-screen bg-[#faf8f3] text-[#072119] pt-5 pb-28 md:pb-14 px-4 sm:px-6">
+    <div className="bg-[#faf8f3] text-[#072119] pt-5 pb-12 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto space-y-5 sm:space-y-6">
         {/* App-Style Top Bar */}
         <header className="flex items-center justify-between gap-3">
