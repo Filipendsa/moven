@@ -2,11 +2,11 @@
 
 import { useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import {
   ArrowLeft,
   Heart,
   Star,
-  Loader2,
   Search,
   ShoppingCart,
   SlidersHorizontal,
@@ -15,15 +15,25 @@ import {
 import { useDictionary } from "@/i18n/DictionaryContext";
 import { formatBrl } from "@/i18n/config";
 import { ShirtSizeType } from "@/modules/enrollment/domain/value-objects/ShirtSize";
+import { Skeleton } from "@/components/ui/Skeleton";
+import ProgressiveImage from "@/components/ui/ProgressiveImage";
+import { useToast } from "@/components/ui/ToastProvider";
 import {
   CartItem,
   StoreHighlightDto,
   StoreProductDto,
 } from "./types";
 import StoreHeroCarousel from "./StoreHeroCarousel";
-import StoreProductDetailModal from "./StoreProductDetailModal";
-import StoreCartDrawer from "./StoreCartDrawer";
 import StoreBottomNav, { StoreTab } from "./StoreBottomNav";
+
+const StoreProductDetailModal = dynamic(
+  () => import("./StoreProductDetailModal"),
+  { ssr: false }
+);
+
+const StoreCartDrawer = dynamic(() => import("./StoreCartDrawer"), {
+  ssr: false,
+});
 
 type CategoryFilter = "ALL" | "SHIRTS" | "OTHERS";
 type SortOption = "FEATURED" | "PRICE_ASC" | "PRICE_DESC" | "MOST_LIKED";
@@ -31,6 +41,7 @@ type SortOption = "FEATURED" | "PRICE_ASC" | "PRICE_DESC" | "MOST_LIKED";
 export default function StoreShowcase() {
   const { locale, dict } = useDictionary();
   const t = dict.store;
+  const { showToast } = useToast();
 
   const [products, setProducts] = useState<StoreProductDto[]>([]);
   const [highlights, setHighlights] = useState<StoreHighlightDto[]>([]);
@@ -117,6 +128,11 @@ export default function StoreShowcase() {
       // Ignore storage error
     }
 
+    showToast({
+      message: currentlyLiked ? t.toastUnfavorited : t.toastFavorited,
+      variant: currentlyLiked ? "info" : "favorite",
+    });
+
     if (currentlyLiked || serverLikedIds[productId]) {
       return;
     }
@@ -181,6 +197,13 @@ export default function StoreShowcase() {
     if (openCartImmediately) {
       setDetailProductId(null);
       setCartOpen(true);
+    } else {
+      showToast({
+        message: t.toastAddedToCart,
+        variant: "success",
+        actionLabel: t.toastViewCart,
+        onAction: () => setCartOpen(true),
+      });
     }
   };
 
@@ -400,12 +423,15 @@ export default function StoreShowcase() {
         </div>
 
         {/* Stacked Always-Moving Highlights Carousel (Shop Tab) */}
-        {activeTab === "SHOP" && !loading && (
-          <StoreHeroCarousel
-            highlights={highlights}
-            onSelectProduct={(productId) => setDetailProductId(productId)}
-          />
-        )}
+        {activeTab === "SHOP" &&
+          (loading ? (
+            <Skeleton className="h-48 sm:h-56 max-w-3xl mx-auto rounded-[28px]" />
+          ) : (
+            <StoreHeroCarousel
+              highlights={highlights}
+              onSelectProduct={(productId) => setDetailProductId(productId)}
+            />
+          ))}
 
         {/* Section Title Row */}
         <div className="flex items-center justify-between pt-1">
@@ -436,9 +462,27 @@ export default function StoreShowcase() {
 
         {/* Product Catalog Grid (2-col mobile app style) */}
         {loading ? (
-          <div className="py-16 text-center text-sm text-[#5b6a5f] flex items-center justify-center gap-2">
-            <Loader2 className="w-5 h-5 animate-spin text-[#8fa66a]" />
-            {t.loading}
+          <div
+            aria-busy="true"
+            aria-label={t.loading}
+            className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5"
+          >
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div
+                key={i}
+                className="bg-white rounded-[24px] border border-[#e9e1d0] p-2.5 sm:p-3 space-y-3"
+              >
+                <Skeleton className="aspect-square rounded-[18px]" />
+                <div className="space-y-2 px-1">
+                  <Skeleton className="h-4 w-3/4" />
+                  <Skeleton className="h-3 w-1/2" />
+                  <div className="flex items-center justify-between pt-1">
+                    <Skeleton className="h-5 w-20" />
+                    <Skeleton className="w-8 h-8 rounded-full" />
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         ) : filteredProducts.length === 0 ? (
           <div className="bg-white p-10 rounded-[24px] border border-[#e9e1d0] text-center text-sm text-[#5b6a5f]">
@@ -453,10 +497,10 @@ export default function StoreShowcase() {
                 <div
                   key={p.id}
                   onClick={() => setDetailProductId(p.id)}
-                  className="cursor-pointer bg-white rounded-[24px] border border-[#e9e1d0] p-2.5 sm:p-3 shadow-2xs hover:shadow-lg transition-all flex flex-col justify-between group"
+                  className="cursor-pointer bg-white rounded-[24px] border border-[#e9e1d0] p-2.5 sm:p-3 shadow-2xs hover:shadow-lg active:scale-[0.98] transition-all flex flex-col justify-between group"
                 >
                   <div className="aspect-square rounded-[18px] bg-[#f4efe3] relative overflow-hidden">
-                    <img
+                    <ProgressiveImage
                       src={p.images[0] || "/images/moven-logo.jpg"}
                       alt={p.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -468,7 +512,7 @@ export default function StoreShowcase() {
                         e.stopPropagation();
                         handleToggleFavorite(p.id);
                       }}
-                      className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs text-[#072119] flex items-center justify-center shadow-xs hover:scale-105 transition-transform"
+                      className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs text-[#072119] flex items-center justify-center shadow-xs hover:scale-110 active:scale-90 transition-transform"
                     >
                       <Heart
                         className={`w-4 h-4 ${

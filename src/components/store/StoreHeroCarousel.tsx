@@ -10,6 +10,8 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { useDictionary } from "@/i18n/DictionaryContext";
+import ProgressiveImage from "@/components/ui/ProgressiveImage";
+import { useToast } from "@/components/ui/ToastProvider";
 import { StoreHighlightDto } from "./types";
 
 interface StoreHeroCarouselProps {
@@ -23,6 +25,7 @@ export default function StoreHeroCarousel({
 }: StoreHeroCarouselProps) {
   const { dict } = useDictionary();
   const t = dict.store;
+  const { showToast } = useToast();
 
   const [activeIdx, setActiveIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -46,6 +49,7 @@ export default function StoreHeroCarousel({
   const handleCopyCoupon = (code: string) => {
     navigator.clipboard.writeText(code);
     setCopiedCode(code);
+    showToast({ message: `${t.toastCouponCopied} (${code})`, variant: "success" });
     setTimeout(() => setCopiedCode(null), 2000);
   };
 
@@ -129,9 +133,10 @@ export default function StoreHeroCarousel({
               </div>
             ) : (
               <>
-                <img
+                <ProgressiveImage
                   src={current.image}
                   alt={current.title}
+                  priority={true}
                   className="absolute inset-0 w-full h-full object-cover object-center"
                 />
                 {/* Soft left-edge blend into olive banner */}

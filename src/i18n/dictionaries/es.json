@@ -531,7 +531,13 @@
     "navProfile": "Perfil",
     "wishlistEmpty": "Aún no has guardado favoritos. ¡Toca el corazón para guardar productos!",
     "recommendedTitle": "Productos Recomendados",
-    "seeAll": "Ver todos"
+    "seeAll": "Ver todos",
+    "toastAddedToCart": "¡Agregado al carrito!",
+    "toastViewCart": "Ver carrito",
+    "toastFavorited": "Guardado en favoritos",
+    "toastUnfavorited": "Quitado de favoritos",
+    "toastCouponCopied": "¡Cupón copiado!",
+    "toastPixCopied": "¡Código Pix copiado!"
   },
   "privacy": {
     "backHome": "Volver al Inicio",
@@ -600,5 +606,15 @@
     "requiredFieldError": "Completa la pregunta obligatoria:",
     "invalidEmailError": "Ingresa un correo válido en:",
     "invalidPhoneError": "Ingresa un teléfono válido en:"
+  },
+  "seo": {
+    "storeTitle": "Tienda Oficial MOVEN",
+    "storeDescription": "Camisetas oficiales, artículos misioneros y campañas de MOVEN · Núcleo de Misiones UNASP-HT con pago vía Pix.",
+    "enrollmentTitle": "Inscripciones · Escuela de Misiones y Misión Amazonas 2027",
+    "enrollmentDescription": "Inscríbete en la Escuela de Misiones 2026 y Misión Amazonas 2027 de MOVEN (Iglesia UNASP-HT).",
+    "privacyTitle": "Política de Privacidad y Protección de Datos",
+    "privacyDescription": "Conoce cómo MOVEN (Núcleo de Misiones UNASP-HT) protege y utiliza tus datos personales.",
+    "termsTitle": "Términos de Uso y Condiciones",
+    "termsDescription": "Condiciones de participación de la Escuela de Misiones y Misión Amazonas 2027 de MOVEN · Iglesia UNASP-HT."
   }
 }

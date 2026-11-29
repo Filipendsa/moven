@@ -531,7 +531,13 @@
     "navProfile": "Profile",
     "wishlistEmpty": "You haven't favorited any products yet. Tap the heart to save items!",
     "recommendedTitle": "Recommended Styles",
-    "seeAll": "See All"
+    "seeAll": "See All",
+    "toastAddedToCart": "Added to cart!",
+    "toastViewCart": "View cart",
+    "toastFavorited": "Saved to wishlist",
+    "toastUnfavorited": "Removed from wishlist",
+    "toastCouponCopied": "Coupon copied!",
+    "toastPixCopied": "Pix code copied!"
   },
   "privacy": {
     "backHome": "Back to Home",
@@ -600,5 +606,15 @@
     "requiredFieldError": "Please answer the required question:",
     "invalidEmailError": "Please enter a valid email in:",
     "invalidPhoneError": "Please enter a valid phone number in:"
+  },
+  "seo": {
+    "storeTitle": "MOVEN Official Store",
+    "storeDescription": "Official MOVEN t-shirts, mission gear and campaigns · UNASP-HT Mission Hub with fast Pix checkout.",
+    "enrollmentTitle": "Enrollment · School of Missions & Amazon Mission 2027",
+    "enrollmentDescription": "Register for the MOVEN School of Missions 2026 and Amazon Mission 2027 at UNASP-HT Church.",
+    "privacyTitle": "Privacy Policy & Data Protection",
+    "privacyDescription": "Learn how MOVEN (UNASP-HT Mission Hub) protects and handles your personal data.",
+    "termsTitle": "Terms of Use & General Conditions",
+    "termsDescription": "Participation terms for MOVEN School of Missions and Amazon Mission 2027 · UNASP-HT Church."
   }
 }

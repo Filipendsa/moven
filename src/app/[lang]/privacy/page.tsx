@@ -1,8 +1,27 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Shield } from "lucide-react";
 import { isValidLocale, Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
 import { publicEnv } from "@/shared/config/env";
+import { buildLocalizedMetadata } from "@/shared/seo/metadata";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const locale: Locale = isValidLocale(lang) ? lang : "pt";
+  const dict = getDictionary(locale);
+
+  return buildLocalizedMetadata({
+    locale,
+    path: "/privacy",
+    title: dict.seo.privacyTitle,
+    description: dict.seo.privacyDescription,
+  });
+}
 
 export default async function PrivacyPage({
   params,
