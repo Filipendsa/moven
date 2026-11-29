@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { SupabaseStoreRepository } from "@/modules/store/infrastructure/SupabaseStoreRepository";
+import { SupabaseCouponRepository } from "@/modules/coupons/infrastructure/persistence/SupabaseCouponRepository";
 import { ProductReview } from "@/modules/store/domain/entities/ProductReview";
 import { StoreOrder } from "@/modules/store/domain/entities/StoreOrder";
 import { Email } from "@/modules/enrollment/domain/value-objects/Email";
@@ -10,12 +11,14 @@ import { PixPayload } from "@/modules/billing/domain/value-objects/PixPayload";
 import { publicEnv } from "@/shared/config/env";
 
 const storeRepo = new SupabaseStoreRepository();
+const couponRepo = new SupabaseCouponRepository();
 
 export async function GET() {
   try {
-    const [products, allReviews] = await Promise.all([
+    const [products, allReviews, allCoupons] = await Promise.all([
       storeRepo.listProducts(true),
       storeRepo.listReviews(),
+      couponRepo.listAll(),
     ]);
 
     const payload = products.map((p) => {
@@ -55,7 +58,44 @@ export async function GET() {
       };
     });
 
-    return NextResponse.json({ products: payload });
+    const now = new Date();
+    const activeCampaignCoupons = allCoupons
+      .filter(
+        (c) =>
+          c.kind === "CAMPAIGN" &&
+          c.isActive &&
+          !c.isExpired(now) &&
+          c.hasRemainingUses()
+      )
+      .map((c) => ({
+        type: "COUPON" as const,
+        id: `coupon-${c.id}`,
+        code: c.code,
+        title: c.description || c.code,
+        subtitle:
+          c.discountType === "SLOT_GUARANTEE"
+            ? "R$ 180 + 6x R$ 380 (Pix)"
+            : c.discountType === "FIXED_AMOUNT"
+            ? `-${(c.discountValue / 100).toLocaleString("pt-BR", {
+                style: "currency",
+                currency: "BRL",
+              })}`
+            : `-${c.discountValue}%`,
+        image: "/images/moven-logo.jpg",
+      }));
+
+    const productHighlights = payload.map((p) => ({
+      type: "PRODUCT" as const,
+      id: `product-${p.id}`,
+      productId: p.id,
+      title: p.title,
+      subtitle: p.priceFormatted,
+      image: p.images[0] || "/images/moven-logo.jpg",
+    }));
+
+    const highlights = [...productHighlights, ...activeCampaignCoupons];
+
+    return NextResponse.json({ products: payload, highlights });
   } catch (err: unknown) {
     console.error("API GET /api/store error:", err);
     return NextResponse.json(
@@ -115,6 +155,142 @@ export async function POST(request: Request) {
             comment: r.comment,
             createdAt: r.createdAt.toISOString(),
           },
+        },
+        { status: 201 }
+      );
+    }
+
+    if (action === "CHECKOUT_PIX_CART") {
+      const itemsInput: Array<{
+        productId: string;
+        shirtSize?: string;
+        quantity: number;
+      }> = Array.isArray(body.items) ? body.items : [];
+
+      if (itemsInput.length === 0) {
+        return NextResponse.json(
+          { error: "O carrinho está vazio." },
+          { status: 400 }
+        );
+      }
+
+      const emailResult = Email.create(body.buyerEmail);
+      if (!emailResult.success) {
+        return NextResponse.json(
+          { error: emailResult.error.message },
+          { status: 400 }
+        );
+      }
+
+      const phoneResult = BrazilianPhone.create(body.buyerPhone);
+      if (!phoneResult.success) {
+        return NextResponse.json(
+          { error: phoneResult.error.message },
+          { status: 400 }
+        );
+      }
+
+      const resolvedItems: Array<{
+        productId: string;
+        productTitle: string;
+        shirtSizeVo?: ShirtSize;
+        quantity: number;
+        lineTotalCents: number;
+      }> = [];
+
+      let grandTotalCents = 0;
+
+      for (const item of itemsInput) {
+        const product = await storeRepo.findProductById(item.productId || "");
+        if (!product || !product.isActive) {
+          return NextResponse.json(
+            { error: "Um dos produtos do carrinho está indisponível." },
+            { status: 404 }
+          );
+        }
+
+        let shirtSizeVo: ShirtSize | undefined;
+        if (product.hasSizes) {
+          const sizeRes = ShirtSize.create(item.shirtSize);
+          if (!sizeRes.success) {
+            return NextResponse.json(
+              { error: sizeRes.error.message },
+              { status: 400 }
+            );
+          }
+          shirtSizeVo = sizeRes.value;
+        }
+
+        const quantity = Math.max(1, Math.round(Number(item.quantity || 1)));
+        const lineTotalCents = product.price.amountCents * quantity;
+        grandTotalCents += lineTotalCents;
+
+        resolvedItems.push({
+          productId: product.id,
+          productTitle: product.title,
+          shirtSizeVo,
+          quantity,
+          lineTotalCents,
+        });
+      }
+
+      const grandMoneyRes = Money.fromCents(grandTotalCents);
+      if (!grandMoneyRes.success) {
+        return NextResponse.json(
+          { error: grandMoneyRes.error.message },
+          { status: 400 }
+        );
+      }
+
+      const batchId = crypto.randomUUID();
+      const protocol = batchId.slice(0, 8);
+      const itemsSummary = resolvedItems
+        .map(
+          (i) =>
+            `${i.productTitle}${i.shirtSizeVo ? ` (${i.shirtSizeVo.value})` : ""} x${i.quantity}`
+        )
+        .join(", ");
+
+      const offerMessage = `Lojinha MOVEN - ${itemsSummary}`.slice(0, 50);
+
+      const pixPayload = PixPayload.create({
+        pixKey: publicEnv.pixKey,
+        amountCents: grandTotalCents,
+        description: offerMessage,
+        txId: `LOJA${protocol}`,
+      });
+
+      for (const item of resolvedItems) {
+        const lineMoney = Money.fromCents(item.lineTotalCents);
+        if (!lineMoney.success) continue;
+        const orderRes = StoreOrder.create({
+          productId: item.productId,
+          productTitle: item.productTitle,
+          buyerName: body.buyerName,
+          buyerEmail: emailResult.value,
+          buyerPhone: phoneResult.value,
+          shirtSize: item.shirtSizeVo,
+          quantity: item.quantity,
+          totalAmount: lineMoney.value,
+          pixCopyPaste: pixPayload.copyPasteCode,
+        });
+        if (!orderRes.success) {
+          return NextResponse.json(
+            { error: orderRes.error.message },
+            { status: 400 }
+          );
+        }
+        await storeRepo.saveOrder(orderRes.value);
+      }
+
+      return NextResponse.json(
+        {
+          orderId: batchId,
+          protocol,
+          itemsSummary,
+          amountFormatted: grandMoneyRes.value.formatted,
+          pixCode: pixPayload.copyPasteCode,
+          offerMessage,
         },
         { status: 201 }
       );
