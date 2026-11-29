@@ -50,6 +50,7 @@ function SuccessContent() {
   const originalAmount = searchParams.get("original_amount") || "";
   const discountAmount = searchParams.get("discount_amount") || "";
   const isFreeCoupon = amountCents === "0";
+  const isGuarantee = searchParams.get("guarantee") === "true";
 
   const [copiedKey, setCopiedKey] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
@@ -214,6 +215,13 @@ function SuccessContent() {
                 <div className="p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs text-emerald-900 dark:text-emerald-200 space-y-1">
                   <div className="font-bold">{t.freeCouponTitle}</div>
                   <p>{t.freeCouponDesc}</p>
+                </div>
+              )}
+
+              {isGuarantee && (
+                <div className="p-4 rounded-xl bg-amber-500/15 border border-amber-500/35 text-xs text-amber-950 dark:text-amber-200 space-y-1 leading-relaxed">
+                  <div className="font-bold">{t.guaranteeBoxTitle}</div>
+                  <p>{t.guaranteeBoxBody}</p>
                 </div>
               )}
 

@@ -4,7 +4,7 @@ import { Money } from "@/modules/mission-catalog/domain/value-objects/Money";
 import { ModalityType } from "@/modules/enrollment/domain/value-objects/EnrollmentModality";
 
 export type CouponKind = "SINGLE_USE" | "CAMPAIGN";
-export type DiscountType = "FIXED_AMOUNT" | "PERCENTAGE";
+export type DiscountType = "FIXED_AMOUNT" | "PERCENTAGE" | "SLOT_GUARANTEE";
 export type CouponScope = "SCHOOL" | "SCHOOL_AND_COMBO" | "ALL";
 
 export interface DiscountCouponProps {
@@ -30,6 +30,9 @@ export interface DiscountCalculation {
 }
 
 export const SCHOOL_PRICE_CENTS = 17000;
+export const SLOT_GUARANTEE_ENTRY_CENTS = 18000;
+export const SLOT_GUARANTEE_INSTALLMENT_COUNT = 6;
+export const SLOT_GUARANTEE_INSTALLMENT_CENTS = 38000;
 
 export class DiscountCoupon extends Entity<DiscountCouponProps> {
   private constructor(props: DiscountCouponProps, id?: string) {
@@ -88,6 +91,10 @@ export class DiscountCoupon extends Entity<DiscountCouponProps> {
     return this.props.updatedAt;
   }
 
+  get isSlotGuarantee(): boolean {
+    return this.props.discountType === "SLOT_GUARANTEE";
+  }
+
   public isExpired(now: Date = new Date()): boolean {
     if (!this.props.expiresAt) return false;
     return this.props.expiresAt.getTime() <= now.getTime();
@@ -99,6 +106,9 @@ export class DiscountCoupon extends Entity<DiscountCouponProps> {
   }
 
   public supportsModality(modality: ModalityType): boolean {
+    if (this.props.discountType === "SLOT_GUARANTEE") {
+      return modality === "MISSION" || modality === "BOTH";
+    }
     if (this.props.applicableScope === "ALL") return true;
     if (this.props.applicableScope === "SCHOOL_AND_COMBO") {
       return modality === "SCHOOL" || modality === "BOTH";
@@ -134,9 +144,11 @@ export class DiscountCoupon extends Entity<DiscountCouponProps> {
     if (!this.supportsModality(params.modality)) {
       return Result.fail(
         new Error(
-          this.props.applicableScope === "SCHOOL"
-            ? "Este cupom é válido apenas para a Escola de Missões."
-            : "Este cupom não se aplica à modalidade selecionada."
+          this.props.discountType === "SLOT_GUARANTEE"
+            ? "O cupom de Garantia de Vaga é válido apenas para a Missão Amazonas (Missão ou Combo)."
+            : this.props.applicableScope === "SCHOOL"
+              ? "Este cupom é válido apenas para a Escola de Missões."
+              : "Este cupom não se aplica à modalidade selecionada."
         )
       );
     }
@@ -146,6 +158,7 @@ export class DiscountCoupon extends Entity<DiscountCouponProps> {
 
   /**
    * Computes discount based on scope:
+   * - SLOT_GUARANTEE: fixed R$ 180,00 Pix entry for Mission (+ R$ 170,00 if Combo) + 6x R$ 380,00 Pix
    * - SCHOOL / SCHOOL_AND_COMBO: discount applies on the School of Missions portion (up to R$ 170,00)
    * - ALL: discount applies on the full base amount of the selected modality
    */
@@ -153,12 +166,37 @@ export class DiscountCoupon extends Entity<DiscountCouponProps> {
     totalBasePrice: Money,
     modality: ModalityType
   ): DiscountCalculation {
+    if (this.props.discountType === "SLOT_GUARANTEE") {
+      const targetEntryCents =
+        modality === "BOTH"
+          ? SCHOOL_PRICE_CENTS + SLOT_GUARANTEE_ENTRY_CENTS
+          : SLOT_GUARANTEE_ENTRY_CENTS;
+      const finalCents = Math.min(totalBasePrice.amountCents, targetEntryCents);
+      const appliedDiscountCents = Math.max(
+        0,
+        totalBasePrice.amountCents - finalCents
+      );
+
+      const discountMoney = Money.fromCents(appliedDiscountCents);
+      const finalMoney = Money.fromCents(finalCents);
+
+      if (!discountMoney.success || !finalMoney.success) {
+        throw new Error("Erro ao calcular garantia de vaga do cupom.");
+      }
+
+      return {
+        originalAmount: totalBasePrice,
+        discountAmount: discountMoney.value,
+        finalAmount: finalMoney.value,
+      };
+    }
+
     const discountableBaseCents =
       this.props.applicableScope === "ALL"
         ? totalBasePrice.amountCents
         : modality === "BOTH"
-        ? Math.min(SCHOOL_PRICE_CENTS, totalBasePrice.amountCents)
-        : totalBasePrice.amountCents;
+          ? Math.min(SCHOOL_PRICE_CENTS, totalBasePrice.amountCents)
+          : totalBasePrice.amountCents;
 
     let rawDiscountCents = 0;
     if (this.props.discountType === "FIXED_AMOUNT") {
@@ -230,61 +268,69 @@ export class DiscountCoupon extends Entity<DiscountCouponProps> {
       );
     }
 
-    if (input.discountType === "FIXED_AMOUNT") {
-      if (!Number.isInteger(input.discountValue) || input.discountValue < 100) {
-        return Result.fail(
-          new Error("O desconto mínimo em reais é de R$ 1,00.")
-        );
+      if (input.discountType === "SLOT_GUARANTEE") {
+        // Fixed R$ 180,00 Pix entry (18000 cents)
+      } else if (input.discountType === "FIXED_AMOUNT") {
+        if (!Number.isInteger(input.discountValue) || input.discountValue < 100) {
+          return Result.fail(
+            new Error("O desconto mínimo em reais é de R$ 1,00.")
+          );
+        }
+        const scope = input.applicableScope || "SCHOOL_AND_COMBO";
+        if (scope !== "ALL" && input.discountValue > SCHOOL_PRICE_CENTS) {
+          return Result.fail(
+            new Error("O desconto máximo para a Escola de Missões é de R$ 170,00 (100%).")
+          );
+        }
+      } else {
+        if (
+          !Number.isFinite(input.discountValue) ||
+          input.discountValue < 1 ||
+          input.discountValue > 100
+        ) {
+          return Result.fail(
+            new Error("A porcentagem de desconto deve estar entre 1% e 100%.")
+          );
+        }
       }
-      const scope = input.applicableScope || "SCHOOL_AND_COMBO";
-      if (scope !== "ALL" && input.discountValue > SCHOOL_PRICE_CENTS) {
-        return Result.fail(
-          new Error("O desconto máximo para a Escola de Missões é de R$ 170,00 (100%).")
-        );
-      }
-    } else {
-      if (
-        !Number.isFinite(input.discountValue) ||
-        input.discountValue < 1 ||
-        input.discountValue > 100
-      ) {
-        return Result.fail(
-          new Error("A porcentagem de desconto deve estar entre 1% e 100%.")
-        );
-      }
+
+      const maxUses =
+        input.kind === "SINGLE_USE"
+          ? 1
+          : input.maxUses && input.maxUses > 0
+            ? Math.floor(input.maxUses)
+            : null;
+
+      const now = new Date();
+      return Result.ok(
+        new DiscountCoupon({
+          code,
+          description: input.description?.trim() || undefined,
+          kind: input.kind,
+          discountType: input.discountType,
+          discountValue:
+            input.discountType === "SLOT_GUARANTEE"
+              ? SLOT_GUARANTEE_ENTRY_CENTS
+              : Math.round(input.discountValue),
+          applicableScope:
+            input.discountType === "SLOT_GUARANTEE"
+              ? "ALL"
+              : input.applicableScope || "SCHOOL_AND_COMBO",
+          paymentMethod: "PIX",
+          maxUses,
+          currentUses: 0,
+          expiresAt: input.expiresAt,
+          isActive: true,
+          createdAt: now,
+          updatedAt: now,
+        })
+      );
     }
 
-    const maxUses =
-      input.kind === "SINGLE_USE"
-        ? 1
-        : input.maxUses && input.maxUses > 0
-        ? Math.floor(input.maxUses)
-        : null;
-
-    const now = new Date();
-    return Result.ok(
-      new DiscountCoupon({
-        code,
-        description: input.description?.trim() || undefined,
-        kind: input.kind,
-        discountType: input.discountType,
-        discountValue: Math.round(input.discountValue),
-        applicableScope: input.applicableScope || "SCHOOL_AND_COMBO",
-        paymentMethod: "PIX",
-        maxUses,
-        currentUses: 0,
-        expiresAt: input.expiresAt,
-        isActive: true,
-        createdAt: now,
-        updatedAt: now,
-      })
-    );
-  }
-
   public static reconstitute(
-    props: DiscountCouponProps,
-    id: string
-  ): DiscountCoupon {
+      props: DiscountCouponProps,
+      id: string
+    ): DiscountCoupon {
     return new DiscountCoupon(props, id);
   }
 }

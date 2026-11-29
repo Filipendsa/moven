@@ -24,10 +24,22 @@
     "ctaSecondary": "Inscrever na Missão Amazonas",
     "ctaCommunity": "Entrar na Comunidade",
     "stats": [
-      { "value": "29/11/2026", "label": "Aula inaugural, às 16h" },
-      { "value": "8 encontros", "label": "Quinzenais, aos domingos" },
-      { "value": "19 a 29/07/2027", "label": "Missão Amazonas" },
-      { "value": "28 vagas", "label": "Para a missão de barco" }
+      {
+        "value": "29/11/2026",
+        "label": "Aula inaugural, às 16h"
+      },
+      {
+        "value": "8 encontros",
+        "label": "Quinzenais, aos domingos"
+      },
+      {
+        "value": "19 a 29/07/2027",
+        "label": "Missão Amazonas"
+      },
+      {
+        "value": "28 vagas",
+        "label": "Para a missão de barco"
+      }
     ]
   },
   "about": {
@@ -42,9 +54,18 @@
     ],
     "biblicalTitle": "Base bíblica",
     "verses": [
-      { "ref": "2 Coríntios 5:14", "text": "O amor de Cristo nos impulsiona." },
-      { "ref": "João 13:34-35", "text": "O amor é a marca dos discípulos de Jesus." },
-      { "ref": "Mateus 28:19", "text": "Somos chamados a ir e fazer discípulos." }
+      {
+        "ref": "2 Coríntios 5:14",
+        "text": "O amor de Cristo nos impulsiona."
+      },
+      {
+        "ref": "João 13:34-35",
+        "text": "O amor é a marca dos discípulos de Jesus."
+      },
+      {
+        "ref": "Mateus 28:19",
+        "text": "Somos chamados a ir e fazer discípulos."
+      }
     ]
   },
   "school": {
@@ -73,9 +94,18 @@
     ],
     "certTitle": "Critérios para Certificação",
     "certItems": [
-      { "value": "70%", "label": "da nota total" },
-      { "value": "80%", "label": "de presença nas aulas e atividades" },
-      { "value": "Presencial", "label": "Aulas 100% presenciais e leitura do livro Passaporte para a Missão" }
+      {
+        "value": "70%",
+        "label": "da nota total"
+      },
+      {
+        "value": "80%",
+        "label": "de presença nas aulas e atividades"
+      },
+      {
+        "value": "Presencial",
+        "label": "Aulas 100% presenciais e leitura do livro Passaporte para a Missão"
+      }
     ]
   },
   "dates": {
@@ -83,18 +113,68 @@
     "subtitle": "Do lançamento ao culto de retorno, em nove meses.",
     "scheduleNotice": "Aviso: O planejamento e as datas das aulas podem sofrer alterações, mas qualquer mudança será comunicada com antecedência.",
     "items": [
-      { "date": "14/11/2026", "title": "Lançamento no culto de sábado", "desc": "Inscrições abertas na saída do culto", "highlight": true },
-      { "date": "29/11/2026", "title": "Aula inaugural (Encontro 1), das 16h às 19h · Pr. Rafa da Cunha", "desc": "Teórica: Porque você é necessário / Porque você precisa ser um missionário · Prática: DBS (Estudo Bíblico por Descoberta)", "highlight": true },
-      { "date": "13/12/2026", "title": "Encontro 2, das 16h às 19h · Pr. Vinícius Caetano", "desc": "Teórica: Sou um missionário porque creio / Fazendo a coisa certa pelos motivos certos · Prática: Como dar estudo bíblico" },
-      { "date": "27/12 a 06/02/2027", "title": "Férias / Pausa de fim de ano", "desc": "Recesso entre dezembro e início de fevereiro" },
-      { "date": "07/02/2027", "title": "Encontro 3, das 16h às 19h · Pr. Alídio e Pr. Patrick Ferreira", "desc": "Pr. Alídio — Teoria: Abrindo a lata · Prática: Arrecadação | Pr. Patrick Ferreira — Teoria: Entendendo o que é a cultura" },
-      { "date": "21/02/2027", "title": "Encontro 4, das 16h às 19h · Pr. Robson Meira e Pr. Rafael Cunha", "desc": "Teórica: Vença seus estereótipos / Modelo encarnacional de contextualização (Pr. Robson Meira) · Prática: Evangelismo (Pr. Rafael Cunha)" },
-      { "date": "07/03/2027", "title": "Encontro 5, das 16h às 19h · Dr. Pablo Canalis e Dr. Albert", "desc": "Teórica: Saúde mental (Dr. Pablo Canalis) · Teórica: Primeiros socorros (Dr. Albert) · Prática: DBS (debates)" },
-      { "date": "30/04 a 02/05", "title": "Retiro de comunhão e consagração" },
-      { "date": "16/05/2027", "title": "Visita de choque cultural", "desc": "Mesquita e comunidade árabe" },
-      { "date": "12/06/2027", "title": "Formatura e culto de envio", "highlight": true },
-      { "date": "19 a 29/07/2027", "title": "Missão Amazonas", "desc": "10 dias de serviço de barco pelas comunidades ribeirinhas", "highlight": true },
-      { "date": "07/08/2027", "title": "Culto de retorno", "desc": "Relatório, fotos e testemunhos" }
+      {
+        "date": "14/11/2026",
+        "title": "Lançamento no culto de sábado",
+        "desc": "Inscrições abertas na saída do culto",
+        "highlight": true
+      },
+      {
+        "date": "29/11/2026",
+        "title": "Aula inaugural (Encontro 1), das 16h às 19h · Pr. Rafa da Cunha",
+        "desc": "Teórica: Porque você é necessário / Porque você precisa ser um missionário · Prática: DBS (Estudo Bíblico por Descoberta)",
+        "highlight": true
+      },
+      {
+        "date": "13/12/2026",
+        "title": "Encontro 2, das 16h às 19h · Pr. Vinícius Caetano",
+        "desc": "Teórica: Sou um missionário porque creio / Fazendo a coisa certa pelos motivos certos · Prática: Como dar estudo bíblico"
+      },
+      {
+        "date": "27/12 a 06/02/2027",
+        "title": "Férias / Pausa de fim de ano",
+        "desc": "Recesso entre dezembro e início de fevereiro"
+      },
+      {
+        "date": "07/02/2027",
+        "title": "Encontro 3, das 16h às 19h · Pr. Alídio e Pr. Patrick Ferreira",
+        "desc": "Pr. Alídio — Teoria: Abrindo a lata · Prática: Arrecadação | Pr. Patrick Ferreira — Teoria: Entendendo o que é a cultura"
+      },
+      {
+        "date": "21/02/2027",
+        "title": "Encontro 4, das 16h às 19h · Pr. Robson Meira e Pr. Rafael Cunha",
+        "desc": "Teórica: Vença seus estereótipos / Modelo encarnacional de contextualização (Pr. Robson Meira) · Prática: Evangelismo (Pr. Rafael Cunha)"
+      },
+      {
+        "date": "07/03/2027",
+        "title": "Encontro 5, das 16h às 19h · Dr. Pablo Canalis e Dr. Albert",
+        "desc": "Teórica: Saúde mental (Dr. Pablo Canalis) · Teórica: Primeiros socorros (Dr. Albert) · Prática: DBS (debates)"
+      },
+      {
+        "date": "30/04 a 02/05",
+        "title": "Retiro de comunhão e consagração"
+      },
+      {
+        "date": "16/05/2027",
+        "title": "Visita de choque cultural",
+        "desc": "Mesquita e comunidade árabe"
+      },
+      {
+        "date": "12/06/2027",
+        "title": "Formatura e culto de envio",
+        "highlight": true
+      },
+      {
+        "date": "19 a 29/07/2027",
+        "title": "Missão Amazonas",
+        "desc": "10 dias de serviço de barco pelas comunidades ribeirinhas",
+        "highlight": true
+      },
+      {
+        "date": "07/08/2027",
+        "title": "Culto de retorno",
+        "desc": "Relatório, fotos e testemunhos"
+      }
     ]
   },
   "pricing": {
@@ -261,7 +341,10 @@
     "duplicateCpfDesc": "Permitimos apenas uma inscrição por CPF. Entre na Área do Missionário (com seu e-mail e os 4 últimos dígitos do CPF) para acompanhar sua aprovação, conferir o método de pagamento escolhido e alterar sua camisa ou missão.",
     "goToPanelCta": "Entrar na Área do Missionário",
     "alreadyEnrolledPrompt": "Já realizou sua inscrição?",
-    "alreadyEnrolledLink": "Acessar Área do Missionário"
+    "slotGuaranteeTitle": "Campanha Garantia de Vaga · Pix Parcelado (Mato Grosso)",
+    "slotGuaranteeEntryNote": "Entrada fixa de R$ 180,00 no Pix hoje para garantir sua vaga na Missão Amazonas (no Combo, inclui R$ 170,00 da Escola).",
+    "slotGuaranteeInstallmentsNote": "Saldo restante: 6 parcelas de R$ 380,00 via Pix parcelado.",
+    "slotGuaranteeRulesNote": "Modalidade exclusiva via Pix · 1 resgate por CPF · Sem devolução: o valor de R$ 180,00 da garantia de vaga não é reembolsável em caso de desistência."
   },
   "success": {
     "waitlistTitle": "Você está na Lista de Espera!",
@@ -296,6 +379,8 @@
     "checkoutFallbackNote": "Você será direcionado para o checkout. Caso não abra automaticamente, fale com a liderança pelo WhatsApp.",
     "talkLeadership": "Falar com a liderança no WhatsApp",
     "whatsappInitialMsg": "Olá! Acabei de fazer meu cadastro no MOVEN.",
+    "guaranteeBoxTitle": "Garantia de Vaga · Pix Parcelado (Mato Grosso)",
+    "guaranteeBoxBody": "Ao pagar esta entrada via Pix, sua vaga na Missão Amazonas fica garantida. O saldo restante será quitado em 6x de R$ 380,00 via Pix. Atenção: o valor da garantia de vaga (R$ 180,00) não possui devolução.",
     "goToPanelCta": "Acompanhar na Área do Missionário",
     "backHome": "Voltar para o site do MOVEN"
   },

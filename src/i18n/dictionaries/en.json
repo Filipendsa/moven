@@ -24,10 +24,22 @@
     "ctaSecondary": "Enroll in Amazon Mission",
     "ctaCommunity": "Join the Community",
     "stats": [
-      { "value": "Nov 29, 2026", "label": "Opening class, at 4 PM" },
-      { "value": "8 sessions", "label": "Biweekly, on Sundays" },
-      { "value": "Jul 19–29, 2027", "label": "Amazon Mission" },
-      { "value": "28 spots", "label": "For the boat mission" }
+      {
+        "value": "Nov 29, 2026",
+        "label": "Opening class, at 4 PM"
+      },
+      {
+        "value": "8 sessions",
+        "label": "Biweekly, on Sundays"
+      },
+      {
+        "value": "Jul 19–29, 2027",
+        "label": "Amazon Mission"
+      },
+      {
+        "value": "28 spots",
+        "label": "For the boat mission"
+      }
     ]
   },
   "about": {
@@ -42,9 +54,18 @@
     ],
     "biblicalTitle": "Biblical foundation",
     "verses": [
-      { "ref": "2 Corinthians 5:14", "text": "Christ's love compels us." },
-      { "ref": "John 13:34-35", "text": "Love is the mark of Jesus' disciples." },
-      { "ref": "Matthew 28:19", "text": "We are called to go and make disciples." }
+      {
+        "ref": "2 Corinthians 5:14",
+        "text": "Christ's love compels us."
+      },
+      {
+        "ref": "John 13:34-35",
+        "text": "Love is the mark of Jesus' disciples."
+      },
+      {
+        "ref": "Matthew 28:19",
+        "text": "We are called to go and make disciples."
+      }
     ]
   },
   "school": {
@@ -73,9 +94,18 @@
     ],
     "certTitle": "Certification Requirements",
     "certItems": [
-      { "value": "70%", "label": "minimum overall grade" },
-      { "value": "80%", "label": "attendance in classes and activities" },
-      { "value": "In-Person", "label": "100% in-person classes and Passport to Mission book reading" }
+      {
+        "value": "70%",
+        "label": "minimum overall grade"
+      },
+      {
+        "value": "80%",
+        "label": "attendance in classes and activities"
+      },
+      {
+        "value": "In-Person",
+        "label": "100% in-person classes and Passport to Mission book reading"
+      }
     ]
   },
   "dates": {
@@ -83,18 +113,68 @@
     "subtitle": "From launch to the homecoming service, in nine months.",
     "scheduleNotice": "Notice: Class planning and dates are subject to change, and any adjustments will be communicated in advance.",
     "items": [
-      { "date": "Nov 14, 2026", "title": "Launch at Saturday service", "desc": "Registrations open after the service", "highlight": true },
-      { "date": "Nov 29, 2026", "title": "Opening class (Session 1), 4:00 PM–7:00 PM · Pr. Rafa da Cunha", "desc": "Theory: Why you are needed / Why you must be a missionary · Practice: DBS (Discovery Bible Study)", "highlight": true },
-      { "date": "Dec 13, 2026", "title": "Session 2, 4:00 PM–7:00 PM · Pr. Vinícius Caetano", "desc": "Theory: I am a missionary because I believe / Doing the right thing for the right reasons · Practice: How to give a Bible study" },
-      { "date": "Dec 27 – Feb 6, 2027", "title": "Break / Year-end vacation", "desc": "Recess between December and early February" },
-      { "date": "Feb 7, 2027", "title": "Session 3, 4:00 PM–7:00 PM · Pr. Alídio & Pr. Patrick Ferreira", "desc": "Pr. Alídio — Theory: Opening the can · Practice: Fundraising | Pr. Patrick Ferreira — Theory: Understanding culture" },
-      { "date": "Feb 21, 2027", "title": "Session 4, 4:00 PM–7:00 PM · Pr. Robson Meira & Pr. Rafael Cunha", "desc": "Theory: Overcome your stereotypes / Incarnational contextualization model (Pr. Robson Meira) · Practice: Evangelism (Pr. Rafael Cunha)" },
-      { "date": "Mar 7, 2027", "title": "Session 5, 4:00 PM–7:00 PM · Dr. Pablo Canalis & Dr. Albert", "desc": "Theory: Mental health (Dr. Pablo Canalis) · Theory: First aid (Dr. Albert) · Practice: DBS (debates)" },
-      { "date": "Apr 30 – May 2", "title": "Communion & consecration retreat" },
-      { "date": "May 16, 2027", "title": "Cross-cultural immersion visit", "desc": "Mosque and Arab community" },
-      { "date": "Jun 12, 2027", "title": "Graduation & commissioning service", "highlight": true },
-      { "date": "Jul 19–29, 2027", "title": "Amazon Mission", "desc": "10 days of boat ministry across riverbank communities", "highlight": true },
-      { "date": "Aug 7, 2027", "title": "Homecoming service", "desc": "Report, photos, and testimonies" }
+      {
+        "date": "Nov 14, 2026",
+        "title": "Launch at Saturday service",
+        "desc": "Registrations open after the service",
+        "highlight": true
+      },
+      {
+        "date": "Nov 29, 2026",
+        "title": "Opening class (Session 1), 4:00 PM–7:00 PM · Pr. Rafa da Cunha",
+        "desc": "Theory: Why you are needed / Why you must be a missionary · Practice: DBS (Discovery Bible Study)",
+        "highlight": true
+      },
+      {
+        "date": "Dec 13, 2026",
+        "title": "Session 2, 4:00 PM–7:00 PM · Pr. Vinícius Caetano",
+        "desc": "Theory: I am a missionary because I believe / Doing the right thing for the right reasons · Practice: How to give a Bible study"
+      },
+      {
+        "date": "Dec 27 – Feb 6, 2027",
+        "title": "Break / Year-end vacation",
+        "desc": "Recess between December and early February"
+      },
+      {
+        "date": "Feb 7, 2027",
+        "title": "Session 3, 4:00 PM–7:00 PM · Pr. Alídio & Pr. Patrick Ferreira",
+        "desc": "Pr. Alídio — Theory: Opening the can · Practice: Fundraising | Pr. Patrick Ferreira — Theory: Understanding culture"
+      },
+      {
+        "date": "Feb 21, 2027",
+        "title": "Session 4, 4:00 PM–7:00 PM · Pr. Robson Meira & Pr. Rafael Cunha",
+        "desc": "Theory: Overcome your stereotypes / Incarnational contextualization model (Pr. Robson Meira) · Practice: Evangelism (Pr. Rafael Cunha)"
+      },
+      {
+        "date": "Mar 7, 2027",
+        "title": "Session 5, 4:00 PM–7:00 PM · Dr. Pablo Canalis & Dr. Albert",
+        "desc": "Theory: Mental health (Dr. Pablo Canalis) · Theory: First aid (Dr. Albert) · Practice: DBS (debates)"
+      },
+      {
+        "date": "Apr 30 – May 2",
+        "title": "Communion & consecration retreat"
+      },
+      {
+        "date": "May 16, 2027",
+        "title": "Cross-cultural immersion visit",
+        "desc": "Mosque and Arab community"
+      },
+      {
+        "date": "Jun 12, 2027",
+        "title": "Graduation & commissioning service",
+        "highlight": true
+      },
+      {
+        "date": "Jul 19–29, 2027",
+        "title": "Amazon Mission",
+        "desc": "10 days of boat ministry across riverbank communities",
+        "highlight": true
+      },
+      {
+        "date": "Aug 7, 2027",
+        "title": "Homecoming service",
+        "desc": "Report, photos, and testimonies"
+      }
     ]
   },
   "pricing": {
@@ -261,7 +341,10 @@
     "duplicateCpfDesc": "Only one enrollment per CPF is allowed. Sign in to the Missionary Area (with your email and the last 4 digits of your CPF) to check your approval, view your chosen payment method, and update your t-shirt or missions.",
     "goToPanelCta": "Open Missionary Area",
     "alreadyEnrolledPrompt": "Already enrolled?",
-    "alreadyEnrolledLink": "Open Missionary Area"
+    "slotGuaranteeTitle": "Spot Guarantee Campaign · Installment Pix (Mato Grosso)",
+    "slotGuaranteeEntryNote": "Fixed Pix entry of R$ 180.00 today to secure your spot in Amazon Mission (in Combo, includes R$ 170.00 for the School).",
+    "slotGuaranteeInstallmentsNote": "Remaining balance: 6 installments of R$ 380.00 via Pix.",
+    "slotGuaranteeRulesNote": "Pix-only modality · 1 redemption per CPF · Non-refundable: the R$ 180.00 spot guarantee is non-refundable in case of cancellation."
   },
   "success": {
     "waitlistTitle": "You are on the Waitlist!",
@@ -296,6 +379,8 @@
     "checkoutFallbackNote": "You will be redirected to checkout. If it does not open automatically, contact leadership via WhatsApp.",
     "talkLeadership": "Contact leadership on WhatsApp",
     "whatsappInitialMsg": "Olá! Acabei de fazer meu cadastro no MOVEN.",
+    "guaranteeBoxTitle": "Spot Guarantee · Installment Pix (Mato Grosso)",
+    "guaranteeBoxBody": "Upon paying this Pix entry, your Amazon Mission spot is secured. The remaining balance is paid in 6 installments of R$ 380.00 via Pix. Note: the R$ 180.00 spot guarantee is non-refundable.",
     "goToPanelCta": "Track in the Missionary Area",
     "backHome": "Back to MOVEN website"
   },
