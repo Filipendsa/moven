@@ -1,26 +1,10 @@
 import { NextResponse } from "next/server";
 import { SupabaseFormRepository } from "@/modules/forms/infrastructure/persistence/SupabaseFormRepository";
 import { ManageFormsUseCase } from "@/modules/forms/application/use-cases/ManageFormsUseCase";
+import { serializeForm } from "@/modules/forms/application/serializeForm";
 
 const formRepo = new SupabaseFormRepository();
 const manageForms = new ManageFormsUseCase(formRepo);
-
-export function serializeForm(form: import("@/modules/forms/domain/entities/Form").Form) {
-  return {
-    id: form.id,
-    slug: form.slug,
-    title: form.title,
-    description: form.description || "",
-    status: form.status,
-    questions: form.questions,
-    settings: form.settings,
-    responseCount: form.responseCount,
-    publishedAt: form.publishedAt ? form.publishedAt.toISOString() : null,
-    closedAt: form.closedAt ? form.closedAt.toISOString() : null,
-    createdAt: form.createdAt.toISOString(),
-    updatedAt: form.updatedAt.toISOString(),
-  };
-}
 
 export async function GET() {
   try {
