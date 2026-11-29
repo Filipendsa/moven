@@ -144,20 +144,46 @@ export async function POST(request: Request) {
         );
       }
 
-      await storeRepo.saveReview(reviewResult.value);
       const r = reviewResult.value;
-      return NextResponse.json(
-        {
-          review: {
-            id: r.id,
-            authorName: r.authorName,
-            rating: r.rating,
-            comment: r.comment,
-            createdAt: r.createdAt.toISOString(),
+      const reviewEvent = await storeRepo.saveReviewEvent({
+        id: typeof body.eventId === "string" ? body.eventId : undefined,
+        productId: product.id,
+        authorName: r.authorName,
+        rating: r.rating,
+        comment: r.comment,
+      });
+
+      try {
+        await storeRepo.saveReview(r);
+        await storeRepo.markReviewEventPublished(reviewEvent.id);
+        return NextResponse.json(
+          {
+            eventId: reviewEvent.id,
+            status: "PUBLISHED",
+            review: {
+              id: r.id,
+              authorName: r.authorName,
+              rating: r.rating,
+              comment: r.comment,
+              createdAt: r.createdAt.toISOString(),
+            },
           },
-        },
-        { status: 201 }
-      );
+          { status: 201 }
+        );
+      } catch (err: unknown) {
+        const msg =
+          err instanceof Error ? err.message : "Erro ao publicar avaliação.";
+        await storeRepo.markReviewEventFailed(reviewEvent.id, msg);
+        return NextResponse.json(
+          {
+            queued: true,
+            eventId: reviewEvent.id,
+            status: "FAILED",
+            error: msg,
+          },
+          { status: 202 }
+        );
+      }
     }
 
     if (action === "CHECKOUT_PIX_CART") {

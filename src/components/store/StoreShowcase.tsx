@@ -22,6 +22,7 @@ import {
   CartItem,
   StoreHighlightDto,
   StoreProductDto,
+  StoreReviewDto,
 } from "./types";
 import StoreHeroCarousel from "./StoreHeroCarousel";
 import StoreBottomNav, { StoreTab } from "./StoreBottomNav";
@@ -93,6 +94,38 @@ export default function StoreShowcase() {
           }
           const rawCart = localStorage.getItem("moven_store_cart");
           if (rawCart) setCartItems(JSON.parse(rawCart));
+
+          const rawPending = localStorage.getItem("moven_pending_review_events");
+          if (rawPending) {
+            const pending = JSON.parse(rawPending) as Array<{
+              eventId: string;
+              productId: string;
+              authorName: string;
+              rating: number;
+              comment: string;
+            }>;
+            pending.forEach((ev) => {
+              void fetch("/api/store", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action: "REVIEW", ...ev }),
+              }).then((r) => {
+                if (r.ok) {
+                  try {
+                    const cur = JSON.parse(
+                      localStorage.getItem("moven_pending_review_events") || "[]"
+                    ) as Array<{ eventId: string }>;
+                    localStorage.setItem(
+                      "moven_pending_review_events",
+                      JSON.stringify(cur.filter((x) => x.eventId !== ev.eventId))
+                    );
+                  } catch {
+                    // Ignore storage error
+                  }
+                }
+              });
+            });
+          }
         } catch {
           // Ignore storage error
         }
@@ -234,6 +267,30 @@ export default function StoreShowcase() {
 
   const handleRemoveItem = (key: string) => {
     persistCart(cartItems.filter((i) => i.key !== key));
+  };
+
+  const handleOptimisticReviewAdded = (
+    productId: string,
+    review: StoreReviewDto
+  ) => {
+    setProducts((prev) =>
+      prev.map((p) => {
+        if (p.id !== productId) return p;
+        const nextReviews = [review, ...p.reviews];
+        const nextCount = nextReviews.length;
+        const nextAvg = Number(
+          (
+            nextReviews.reduce((sum, r) => sum + r.rating, 0) / nextCount
+          ).toFixed(1)
+        );
+        return {
+          ...p,
+          reviews: nextReviews,
+          reviewCount: nextCount,
+          averageRating: nextAvg,
+        };
+      })
+    );
   };
 
   const filteredProducts = useMemo(() => {
@@ -577,6 +634,7 @@ export default function StoreShowcase() {
           isLiked={Boolean(likedIds[detailProduct.id])}
           onLike={handleToggleFavorite}
           onAddToCart={handleAddToCart}
+          onOptimisticReviewAdded={handleOptimisticReviewAdded}
           onReviewAdded={reloadStore}
           onClose={() => setDetailProductId(null)}
         />

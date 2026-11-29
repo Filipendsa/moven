@@ -12,14 +12,15 @@ import {
   ShoppingBag,
   QrCode,
   Send,
-  Loader2,
   Check,
+  Sparkles,
 } from "lucide-react";
 import { useDictionary } from "@/i18n/DictionaryContext";
 import { formatBrl } from "@/i18n/config";
 import { ShirtSizeType } from "@/modules/enrollment/domain/value-objects/ShirtSize";
 import ShirtSizeSelector from "@/components/enrollment/ShirtSizeSelector";
-import { StoreProductDto } from "./types";
+import { useToast } from "@/components/ui/ToastProvider";
+import { StoreProductDto, StoreReviewDto } from "./types";
 
 interface StoreProductDetailModalProps {
   product: StoreProductDto;
@@ -31,6 +32,7 @@ interface StoreProductDetailModalProps {
     quantity: number;
     openCartImmediately: boolean;
   }) => void;
+  onOptimisticReviewAdded: (productId: string, review: StoreReviewDto) => void;
   onReviewAdded: () => Promise<void>;
   onClose: () => void;
 }
@@ -40,11 +42,13 @@ export default function StoreProductDetailModal({
   isLiked,
   onLike,
   onAddToCart,
+  onOptimisticReviewAdded,
   onReviewAdded,
   onClose,
 }: StoreProductDetailModalProps) {
   const { locale, dict } = useDictionary();
   const t = dict.store;
+  const { showToast } = useToast();
 
   const [slideIdx, setSlideIdx] = useState(0);
   const [shirtSize, setShirtSize] = useState<ShirtSizeType | "">("M");
@@ -55,8 +59,8 @@ export default function StoreProductDetailModal({
   const [reviewAuthor, setReviewAuthor] = useState("");
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewComment, setReviewComment] = useState("");
-  const [submittingReview, setSubmittingReview] = useState(false);
-  const [reviewFeedback, setReviewFeedback] = useState<string | null>(null);
+  const [reviewError, setReviewError] = useState<string | null>(null);
+  const [reviewThanks, setReviewThanks] = useState(false);
 
   const totalImages = product.images.length;
   const safeSlide = totalImages > 0 ? slideIdx % totalImages : 0;
@@ -75,34 +79,95 @@ export default function StoreProductDetailModal({
     }
   };
 
-  const handlePublishReview = async (e: React.FormEvent) => {
+  const handlePublishReview = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmittingReview(true);
-    setReviewFeedback(null);
-    try {
-      const res = await fetch("/api/store", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "REVIEW",
-          productId: product.id,
-          authorName: reviewAuthor,
-          rating: reviewRating,
-          comment: reviewComment,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Erro ao publicar.");
-      setReviewAuthor("");
-      setReviewComment("");
-      setReviewRating(5);
-      setReviewFeedback(t.reviewPublished);
-      await onReviewAdded();
-    } catch (err: unknown) {
-      setReviewFeedback(err instanceof Error ? err.message : "Erro");
-    } finally {
-      setSubmittingReview(false);
+    const authorName = reviewAuthor.trim();
+    const comment = reviewComment.trim();
+
+    if (authorName.length < 2) {
+      setReviewError(t.reviewAuthorRequired);
+      return;
     }
+    if (comment.length < 3) {
+      setReviewError(t.reviewCommentRequired);
+      return;
+    }
+
+    setReviewError(null);
+    const eventId =
+      typeof crypto !== "undefined" && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+    const optimisticReview: StoreReviewDto = {
+      id: `local-${eventId}`,
+      authorName,
+      rating: reviewRating,
+      comment,
+      createdAt: new Date().toISOString(),
+    };
+
+    // Persist in local outbox queue for offline/network resilience
+    try {
+      const raw = localStorage.getItem("moven_pending_review_events");
+      const queue = raw ? (JSON.parse(raw) as Array<Record<string, unknown>>) : [];
+      queue.push({
+        eventId,
+        productId: product.id,
+        authorName,
+        rating: reviewRating,
+        comment,
+      });
+      localStorage.setItem("moven_pending_review_events", JSON.stringify(queue));
+    } catch {
+      // Ignore storage errors
+    }
+
+    // Immediate optimistic UI + cheerful thank-you feedback (0ms wait)
+    onOptimisticReviewAdded(product.id, optimisticReview);
+    setReviewAuthor("");
+    setReviewComment("");
+    setReviewRating(5);
+    setReviewThanks(true);
+    showToast({ message: t.reviewPublished, variant: "success" });
+
+    // Background async dispatch (never blocks user)
+    void (async () => {
+      try {
+        const res = await fetch("/api/store", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          keepalive: true,
+          body: JSON.stringify({
+            action: "REVIEW",
+            eventId,
+            productId: product.id,
+            authorName,
+            rating: optimisticReview.rating,
+            comment,
+          }),
+        });
+        if (res.ok) {
+          try {
+            const raw = localStorage.getItem("moven_pending_review_events");
+            if (raw) {
+              const queue = (
+                JSON.parse(raw) as Array<{ eventId: string }>
+              ).filter((item) => item.eventId !== eventId);
+              localStorage.setItem(
+                "moven_pending_review_events",
+                JSON.stringify(queue)
+              );
+            }
+          } catch {
+            // Ignore storage errors
+          }
+          await onReviewAdded();
+        }
+      } catch (err) {
+        console.warn("Background review dispatch queued:", err);
+      }
+    })();
   };
 
   return (
@@ -342,22 +407,28 @@ export default function StoreProductDetailModal({
                 onChange={(e) => setReviewComment(e.target.value)}
                 className="w-full bg-white border border-[#072119]/15 rounded-xl px-3 py-2 text-sm"
               />
-              {reviewFeedback && (
-                <p className="text-xs font-semibold text-emerald-700">
-                  {reviewFeedback}
+              {reviewError && (
+                <p className="text-xs font-semibold text-red-600">
+                  {reviewError}
                 </p>
+              )}
+              {reviewThanks && (
+                <div className="p-3 rounded-xl bg-[#8fa66a]/20 border border-[#8fa66a]/45 text-[#072119] space-y-0.5">
+                  <div className="flex items-center gap-1.5 text-xs font-bold">
+                    <Sparkles className="w-4 h-4 text-[#5a7339]" />
+                    <span>{t.reviewThanksTitle}</span>
+                  </div>
+                  <p className="text-[11px] text-[#3d4a43]">
+                    {t.reviewThanksBody}
+                  </p>
+                </div>
               )}
               <button
                 type="submit"
-                disabled={submittingReview}
-                className="w-full bg-[#072119] text-[#e9e1d0] font-heading font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5"
+                className="w-full bg-[#072119] hover:bg-[#12302a] text-[#e9e1d0] font-heading font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 active:scale-[0.98] transition-transform"
               >
-                {submittingReview ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                ) : (
-                  <Send className="w-3.5 h-3.5 text-[#8fa66a]" />
-                )}
-                {submittingReview ? t.publishingReview : t.publishReview}
+                <Send className="w-3.5 h-3.5 text-[#8fa66a]" />
+                {t.publishReview}
               </button>
             </form>
 

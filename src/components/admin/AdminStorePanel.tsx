@@ -13,6 +13,7 @@ import {
   X,
   ShoppingBag,
   Star,
+  RefreshCw,
 } from "lucide-react";
 
 interface AdminStoreProduct {
@@ -36,6 +37,19 @@ interface AdminStoreReview {
   createdAt: string;
 }
 
+interface AdminStoreReviewEvent {
+  id: string;
+  productId: string;
+  authorName: string;
+  rating: number;
+  comment: string;
+  status: "PENDING" | "PUBLISHED" | "FAILED";
+  errorMessage: string | null;
+  attempts: number;
+  createdAt: string;
+  publishedAt: string | null;
+}
+
 interface AdminStoreOrder {
   id: string;
   protocol: string;
@@ -54,10 +68,12 @@ interface AdminStoreOrder {
 export default function AdminStorePanel() {
   const [products, setProducts] = useState<AdminStoreProduct[]>([]);
   const [reviews, setReviews] = useState<AdminStoreReview[]>([]);
+  const [reviewEvents, setReviewEvents] = useState<AdminStoreReviewEvent[]>([]);
   const [orders, setOrders] = useState<AdminStoreOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [republishingId, setRepublishingId] = useState<string | null>(null);
 
   // Product Form State
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -76,6 +92,7 @@ export default function AdminStorePanel() {
         const data = await res.json();
         setProducts(data.products || []);
         setReviews(data.reviews || []);
+        setReviewEvents(data.reviewEvents || []);
         setOrders(data.orders || []);
       }
     } catch (err) {
@@ -93,6 +110,7 @@ export default function AdminStorePanel() {
         if (cancelled || !data) return;
         setProducts(data.products || []);
         setReviews(data.reviews || []);
+        setReviewEvents(data.reviewEvents || []);
         setOrders(data.orders || []);
       })
       .catch((err) => console.error("Erro ao carregar lojinha:", err))
@@ -517,6 +535,87 @@ export default function AdminStorePanel() {
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Review Events Outbox (Republicar em caso de erro) */}
+      {reviewEvents.length > 0 && (
+        <div className="space-y-3">
+          <h3 className="font-heading font-bold text-base">
+            Eventos de Avaliações ({reviewEvents.length})
+          </h3>
+          <div className="space-y-2">
+            {reviewEvents.map((ev) => (
+              <div
+                key={ev.id}
+                className="bg-[var(--card)] border border-black/10 dark:border-white/10 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 text-xs"
+              >
+                <div className="space-y-0.5 min-w-0 flex-1">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-bold">{ev.authorName}</span>
+                    <span className="inline-flex items-center gap-0.5 text-amber-500">
+                      <Star className="w-3 h-3 fill-amber-500" /> {ev.rating}
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                        ev.status === "PUBLISHED"
+                          ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
+                          : ev.status === "FAILED"
+                          ? "bg-red-500/15 text-red-700 dark:text-red-400"
+                          : "bg-amber-500/15 text-amber-700 dark:text-amber-300"
+                      }`}
+                    >
+                      {ev.status === "PUBLISHED"
+                        ? "Publicada"
+                        : ev.status === "FAILED"
+                        ? "Falhou"
+                        : "Pendente"}
+                    </span>
+                    <span className="text-[10px] text-[var(--mut)]">
+                      Tentativas: {ev.attempts}
+                    </span>
+                  </div>
+                  <p className="text-[var(--mut)]">{ev.comment}</p>
+                  {ev.errorMessage && (
+                    <p className="text-[11px] text-red-600 dark:text-red-400">
+                      Erro: {ev.errorMessage}
+                    </p>
+                  )}
+                </div>
+
+                {ev.status !== "PUBLISHED" && (
+                  <button
+                    type="button"
+                    disabled={republishingId === ev.id}
+                    onClick={async () => {
+                      setRepublishingId(ev.id);
+                      try {
+                        await fetch("/api/admin/store", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({
+                            action: "REPUBLISH_REVIEW_EVENT",
+                            eventId: ev.id,
+                          }),
+                        });
+                        await loadStore();
+                      } finally {
+                        setRepublishingId(null);
+                      }
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#072119] text-[#e9e1d0] font-bold hover:bg-[#8fa66a] hover:text-[#072119] transition-colors disabled:opacity-50"
+                  >
+                    {republishingId === ev.id ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <RefreshCw className="w-3.5 h-3.5" />
+                    )}
+                    Republicar
+                  </button>
+                )}
               </div>
             ))}
           </div>

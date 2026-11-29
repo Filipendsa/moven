@@ -8,10 +8,11 @@ const storeRepo = new SupabaseStoreRepository();
 
 export async function GET() {
   try {
-    const [products, reviews, orders] = await Promise.all([
+    const [products, reviews, orders, reviewEvents] = await Promise.all([
       storeRepo.listProducts(false),
       storeRepo.listReviews(),
       storeRepo.listOrders(),
+      storeRepo.listReviewEvents(),
     ]);
 
     return NextResponse.json({
@@ -52,6 +53,7 @@ export async function GET() {
         paymentStatus: o.paymentStatus,
         createdAt: o.createdAt.toISOString(),
       })),
+      reviewEvents,
     });
   } catch (err: unknown) {
     console.error("API GET /api/admin/store error:", err);
@@ -65,6 +67,25 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
+
+    if (body.action === "REPUBLISH_REVIEW_EVENT") {
+      const eventId = String(body.eventId || "");
+      if (!eventId) {
+        return NextResponse.json(
+          { error: "eventId é obrigatório." },
+          { status: 400 }
+        );
+      }
+      const event = await storeRepo.republishReviewEvent(eventId);
+      if (!event) {
+        return NextResponse.json(
+          { error: "Evento de avaliação não encontrado." },
+          { status: 404 }
+        );
+      }
+      return NextResponse.json({ event });
+    }
+
     const priceCents = Number(body.priceCents);
     const moneyRes = Money.fromCents(priceCents);
     if (!moneyRes.success) {

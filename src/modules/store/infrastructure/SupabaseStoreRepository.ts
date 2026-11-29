@@ -32,6 +32,34 @@ interface ReviewRow {
   created_at: string;
 }
 
+export type StoreReviewEventStatus = "PENDING" | "PUBLISHED" | "FAILED";
+
+export interface StoreReviewEventDto {
+  id: string;
+  productId: string;
+  authorName: string;
+  rating: number;
+  comment: string;
+  status: StoreReviewEventStatus;
+  errorMessage: string | null;
+  attempts: number;
+  createdAt: string;
+  publishedAt: string | null;
+}
+
+interface ReviewEventRow {
+  id: string;
+  product_id: string;
+  author_name: string;
+  rating: number;
+  comment: string;
+  status: StoreReviewEventStatus;
+  error_message: string | null;
+  attempts: number;
+  created_at: string;
+  published_at: string | null;
+}
+
 interface OrderRow {
   id: string;
   product_id: string;
@@ -72,6 +100,7 @@ export class SupabaseStoreRepository implements IStoreRepository {
   ]);
 
   private static reviewStore = new Map<string, ReviewRow>();
+  private static reviewEventStore = new Map<string, ReviewEventRow>();
   private static orderStore = new Map<string, OrderRow>();
 
   private productToDomain(row: ProductRow): StoreProduct {
@@ -294,15 +323,209 @@ export class SupabaseStoreRepository implements IStoreRepository {
     SupabaseStoreRepository.reviewStore.set(row.id, row);
 
     if (publicEnv.isSupabaseConfigured) {
-      try {
-        const { error } = await supabaseServer
-          .from("store_product_reviews")
-          .insert(row);
-        if (error) console.error("Supabase saveReview error:", error);
-      } catch (err) {
-        console.error("Supabase saveReview error:", err);
+      const { error } = await supabaseServer
+        .from("store_product_reviews")
+        .insert(row);
+      if (error) {
+        throw new Error(error.message || "Erro ao gravar avaliação.");
       }
     }
+  }
+
+  private reviewEventToDto(row: ReviewEventRow): StoreReviewEventDto {
+    return {
+      id: row.id,
+      productId: row.product_id,
+      authorName: row.author_name,
+      rating: row.rating,
+      comment: row.comment,
+      status: row.status,
+      errorMessage: row.error_message,
+      attempts: row.attempts,
+      createdAt: row.created_at,
+      publishedAt: row.published_at,
+    };
+  }
+
+  async saveReviewEvent(params: {
+    id?: string;
+    productId: string;
+    authorName: string;
+    rating: number;
+    comment: string;
+  }): Promise<StoreReviewEventDto> {
+    const id = params.id || crypto.randomUUID();
+    const row: ReviewEventRow = {
+      id,
+      product_id: params.productId,
+      author_name: params.authorName,
+      rating: params.rating,
+      comment: params.comment,
+      status: "PENDING",
+      error_message: null,
+      attempts: 1,
+      created_at: new Date().toISOString(),
+      published_at: null,
+    };
+    SupabaseStoreRepository.reviewEventStore.set(id, row);
+
+    if (publicEnv.isSupabaseConfigured) {
+      try {
+        await supabaseServer.from("store_review_events").upsert(row);
+      } catch (err) {
+        console.warn("Supabase saveReviewEvent fallback:", err);
+      }
+    }
+
+    return this.reviewEventToDto(row);
+  }
+
+  async markReviewEventPublished(eventId: string): Promise<void> {
+    const publishedAt = new Date().toISOString();
+    const mem = SupabaseStoreRepository.reviewEventStore.get(eventId);
+    if (mem) {
+      mem.status = "PUBLISHED";
+      mem.error_message = null;
+      mem.published_at = publishedAt;
+      SupabaseStoreRepository.reviewEventStore.set(eventId, mem);
+    }
+
+    if (publicEnv.isSupabaseConfigured) {
+      try {
+        await supabaseServer
+          .from("store_review_events")
+          .update({
+            status: "PUBLISHED",
+            error_message: null,
+            published_at: publishedAt,
+          })
+          .eq("id", eventId);
+      } catch (err) {
+        console.warn("Supabase markReviewEventPublished fallback:", err);
+      }
+    }
+  }
+
+  async markReviewEventFailed(
+    eventId: string,
+    errorMessage: string
+  ): Promise<void> {
+    const mem = SupabaseStoreRepository.reviewEventStore.get(eventId);
+    if (mem) {
+      mem.status = "FAILED";
+      mem.error_message = errorMessage;
+      SupabaseStoreRepository.reviewEventStore.set(eventId, mem);
+    }
+
+    if (publicEnv.isSupabaseConfigured) {
+      try {
+        await supabaseServer
+          .from("store_review_events")
+          .update({
+            status: "FAILED",
+            error_message: errorMessage,
+          })
+          .eq("id", eventId);
+      } catch (err) {
+        console.warn("Supabase markReviewEventFailed fallback:", err);
+      }
+    }
+  }
+
+  async listReviewEvents(): Promise<StoreReviewEventDto[]> {
+    let rows: ReviewEventRow[] = [];
+
+    if (publicEnv.isSupabaseConfigured) {
+      try {
+        const { data, error } = await supabaseServer
+          .from("store_review_events")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .limit(50);
+        if (!error && data) {
+          rows = data as ReviewEventRow[];
+        }
+      } catch (err) {
+        console.warn("Supabase listReviewEvents fallback:", err);
+      }
+    }
+
+    if (rows.length === 0 && SupabaseStoreRepository.reviewEventStore.size > 0) {
+      rows = Array.from(SupabaseStoreRepository.reviewEventStore.values()).sort(
+        (a, b) =>
+          new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+      );
+    }
+
+    return rows.map((r) => this.reviewEventToDto(r));
+  }
+
+  async republishReviewEvent(eventId: string): Promise<StoreReviewEventDto | null> {
+    let row: ReviewEventRow | undefined =
+      SupabaseStoreRepository.reviewEventStore.get(eventId);
+
+    if (!row && publicEnv.isSupabaseConfigured) {
+      try {
+        const { data } = await supabaseServer
+          .from("store_review_events")
+          .select("*")
+          .eq("id", eventId)
+          .maybeSingle();
+        if (data) row = data as ReviewEventRow;
+      } catch (err) {
+        console.warn("Supabase republishReviewEvent fetch error:", err);
+      }
+    }
+
+    if (!row) return null;
+
+    const nextAttempts = (row.attempts || 1) + 1;
+    row.attempts = nextAttempts;
+    SupabaseStoreRepository.reviewEventStore.set(eventId, row);
+
+    const reviewResult = ProductReview.create({
+      productId: row.product_id,
+      authorName: row.author_name,
+      rating: row.rating,
+      comment: row.comment,
+    });
+
+    if (!reviewResult.success) {
+      await this.markReviewEventFailed(eventId, reviewResult.error.message);
+      return this.reviewEventToDto({
+        ...row,
+        status: "FAILED",
+        error_message: reviewResult.error.message,
+      });
+    }
+
+    try {
+      await this.saveReview(reviewResult.value);
+      const publishedAt = new Date().toISOString();
+      row.status = "PUBLISHED";
+      row.error_message = null;
+      row.published_at = publishedAt;
+      SupabaseStoreRepository.reviewEventStore.set(eventId, row);
+
+      if (publicEnv.isSupabaseConfigured) {
+        await supabaseServer
+          .from("store_review_events")
+          .update({
+            status: "PUBLISHED",
+            error_message: null,
+            attempts: nextAttempts,
+            published_at: publishedAt,
+          })
+          .eq("id", eventId);
+      }
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Erro ao republicar.";
+      await this.markReviewEventFailed(eventId, msg);
+      row.status = "FAILED";
+      row.error_message = msg;
+    }
+
+    return this.reviewEventToDto(row);
   }
 
   async deleteReview(id: string): Promise<void> {
