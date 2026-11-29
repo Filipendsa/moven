@@ -523,7 +523,15 @@
     "stepPix": "Pix Payment",
     "backToCart": "Back to Cart",
     "continueToPix": "Generate Order Pix",
-    "clearAndClose": "Done & Close"
+    "clearAndClose": "Done & Close",
+    "navHome": "Home",
+    "navShop": "Shop",
+    "navWishlist": "Wishlist",
+    "navCart": "Cart",
+    "navProfile": "Profile",
+    "wishlistEmpty": "You haven't favorited any products yet. Tap the heart to save items!",
+    "recommendedTitle": "Recommended Styles",
+    "seeAll": "See All"
   },
   "privacy": {
     "backHome": "Back to Home",

@@ -7,10 +7,10 @@ import {
   Heart,
   Star,
   Loader2,
-  ShoppingBag,
   Search,
   ShoppingCart,
-  ArrowRight,
+  SlidersHorizontal,
+  User,
 } from "lucide-react";
 import { useDictionary } from "@/i18n/DictionaryContext";
 import { formatBrl } from "@/i18n/config";
@@ -23,6 +23,7 @@ import {
 import StoreHeroCarousel from "./StoreHeroCarousel";
 import StoreProductDetailModal from "./StoreProductDetailModal";
 import StoreCartDrawer from "./StoreCartDrawer";
+import StoreBottomNav, { StoreTab } from "./StoreBottomNav";
 
 type CategoryFilter = "ALL" | "SHIRTS" | "OTHERS";
 type SortOption = "FEATURED" | "PRICE_ASC" | "PRICE_DESC" | "MOST_LIKED";
@@ -35,11 +36,16 @@ export default function StoreShowcase() {
   const [highlights, setHighlights] = useState<StoreHighlightDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [likedIds, setLikedIds] = useState<Record<string, boolean>>({});
+  const [serverLikedIds, setServerLikedIds] = useState<Record<string, boolean>>(
+    {}
+  );
 
-  // Filter & Sort state
+  // Navigation, Filter & Sort state
+  const [activeTab, setActiveTab] = useState<StoreTab>("SHOP");
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("ALL");
   const [sortBy, setSortBy] = useState<SortOption>("FEATURED");
+  const [showSortMenu, setShowSortMenu] = useState(false);
 
   // Detail Modal & Cart Drawer state
   const [detailProductId, setDetailProductId] = useState<string | null>(null);
@@ -69,7 +75,11 @@ export default function StoreShowcase() {
         setHighlights(data.highlights || []);
         try {
           const rawLikes = localStorage.getItem("moven_store_likes");
-          if (rawLikes) setLikedIds(JSON.parse(rawLikes));
+          if (rawLikes) {
+            const parsed = JSON.parse(rawLikes);
+            setLikedIds(parsed);
+            setServerLikedIds(parsed);
+          }
           const rawCart = localStorage.getItem("moven_store_cart");
           if (rawCart) setCartItems(JSON.parse(rawCart));
         } catch {
@@ -94,9 +104,12 @@ export default function StoreShowcase() {
     }
   };
 
-  const handleLike = async (productId: string) => {
-    if (likedIds[productId]) return;
-    const nextLiked = { ...likedIds, [productId]: true };
+  const handleToggleFavorite = async (productId: string) => {
+    const currentlyLiked = Boolean(likedIds[productId]);
+    const nextLiked = { ...likedIds, [productId]: !currentlyLiked };
+    if (!nextLiked[productId]) {
+      delete nextLiked[productId];
+    }
     setLikedIds(nextLiked);
     try {
       localStorage.setItem("moven_store_likes", JSON.stringify(nextLiked));
@@ -104,6 +117,11 @@ export default function StoreShowcase() {
       // Ignore storage error
     }
 
+    if (currentlyLiked || serverLikedIds[productId]) {
+      return;
+    }
+
+    setServerLikedIds((prev) => ({ ...prev, [productId]: true }));
     setProducts((prev) =>
       prev.map((p) =>
         p.id === productId ? { ...p, likesCount: p.likesCount + 1 } : p
@@ -166,6 +184,22 @@ export default function StoreShowcase() {
     }
   };
 
+  const handleQuickCartClick = (
+    e: React.MouseEvent,
+    product: StoreProductDto
+  ) => {
+    e.stopPropagation();
+    if (product.hasSizes) {
+      setDetailProductId(product.id);
+      return;
+    }
+    handleAddToCart({
+      product,
+      quantity: 1,
+      openCartImmediately: false,
+    });
+  };
+
   const handleUpdateQuantity = (key: string, delta: number) => {
     const next = cartItems
       .map((i) =>
@@ -182,6 +216,7 @@ export default function StoreShowcase() {
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     let list = products.filter((p) => {
+      if (activeTab === "WISHLIST" && !likedIds[p.id]) return false;
       if (categoryFilter === "SHIRTS" && !p.hasSizes) return false;
       if (categoryFilter === "OTHERS" && p.hasSizes) return false;
       if (
@@ -202,186 +237,301 @@ export default function StoreShowcase() {
       list = [...list].sort((a, b) => b.likesCount - a.likesCount);
     }
     return list;
-  }, [products, searchQuery, categoryFilter, sortBy]);
+  }, [products, searchQuery, categoryFilter, sortBy, activeTab, likedIds]);
 
   const detailProduct =
     products.find((p) => p.id === detailProductId) || null;
   const cartCount = cartItems.reduce((sum, i) => sum + i.quantity, 0);
+  const wishlistCount = Object.values(likedIds).filter(Boolean).length;
 
   return (
-    <div className="min-h-screen bg-[#faf8f3] text-[#072119] py-8 sm:py-10 px-4 sm:px-5">
-      <div className="max-w-5xl mx-auto space-y-8">
-        {/* Light Store Top Bar + Cart Trigger */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
+    <div className="min-h-screen bg-[#faf8f3] text-[#072119] pt-5 pb-28 md:pb-14 px-4 sm:px-6">
+      <div className="max-w-5xl mx-auto space-y-5 sm:space-y-6">
+        {/* App-Style Top Bar */}
+        <header className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
             <Link
               href={`/${locale}`}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-[#5a7339] font-semibold hover:underline mb-2"
+              aria-label={t.backHome}
+              className="w-9 h-9 rounded-full bg-white border border-[#e9e1d0] flex items-center justify-center text-[#072119] hover:border-[#8fa66a] transition-colors shadow-2xs"
             >
-              <ArrowLeft className="w-4 h-4" /> {t.backHome}
+              <ArrowLeft className="w-4 h-4" />
             </Link>
-            <div className="flex items-center gap-2">
-              <ShoppingBag className="w-5 h-5 text-[#8fa66a]" />
-              <h1 className="text-2xl sm:text-3xl font-bold font-heading text-[#072119]">
-                {t.title}
+            <div>
+              <h1 className="text-lg sm:text-2xl font-extrabold font-heading tracking-tight text-[#072119] leading-none">
+                MOVEN STORE
               </h1>
+              <p className="text-[11px] sm:text-xs text-[#5b6a5f] mt-0.5 line-clamp-1">
+                {t.subtitle}
+              </p>
             </div>
-            <p className="text-xs sm:text-sm text-[#56635c] mt-0.5">
-              {t.subtitle}
-            </p>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                setActiveTab((prev) => (prev === "WISHLIST" ? "SHOP" : "WISHLIST"))
+              }
+              aria-label={t.navWishlist}
+              className={`hidden sm:inline-flex relative w-10 h-10 rounded-full border items-center justify-center transition-colors ${
+                activeTab === "WISHLIST"
+                  ? "bg-[#8fa66a] border-[#8fa66a] text-[#072119]"
+                  : "bg-white border-[#e9e1d0] text-[#072119] hover:border-[#8fa66a]"
+              }`}
+            >
+              <Heart
+                className={`w-4 h-4 ${
+                  activeTab === "WISHLIST" ? "fill-[#072119]" : ""
+                }`}
+              />
+              {wishlistCount > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#d9483b] text-white text-[10px] font-bold flex items-center justify-center">
+                  {wishlistCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              aria-label={t.cartTitle}
+              className="relative w-10 h-10 rounded-full bg-white border border-[#e9e1d0] hover:border-[#8fa66a] text-[#072119] flex items-center justify-center transition-colors shadow-2xs"
+            >
+              <ShoppingCart className="w-4 h-4" />
+              {cartCount > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#8fa66a] text-[#072119] font-mono text-[10px] font-bold flex items-center justify-center">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+
+            <Link
+              href={`/${locale}/missionary`}
+              aria-label={t.navProfile}
+              className="hidden sm:inline-flex w-10 h-10 rounded-full bg-[#072119] text-[#faf8f3] items-center justify-center hover:bg-[#12302a] transition-colors"
+            >
+              <User className="w-4 h-4 text-[#8fa66a]" />
+            </Link>
+          </div>
+        </header>
+
+        {/* Pill Search Bar + Filter Toggle */}
+        <div className="relative flex items-center gap-2.5">
+          <div className="flex-1 flex items-center bg-white border border-[#e9e1d0] rounded-full pl-4 pr-1.5 py-1.5 shadow-2xs focus-within:border-[#8fa66a] transition-colors">
+            <Search className="w-4 h-4 text-[#5b6a5f] flex-shrink-0 mr-2.5" />
+            <input
+              type="text"
+              placeholder={t.searchPlaceholder}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-transparent text-sm text-[#072119] placeholder:text-[#5b6a5f] focus:outline-none"
+            />
+            <span className="w-8 h-8 rounded-full bg-[#8fa66a] text-[#072119] flex items-center justify-center flex-shrink-0">
+              <Search className="w-4 h-4" />
+            </span>
           </div>
 
           <button
             type="button"
-            onClick={() => setCartOpen(true)}
-            className="inline-flex items-center gap-2 bg-[#072119] hover:bg-[#12302a] text-[#e9e1d0] font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-md transition-colors"
+            onClick={() => setShowSortMenu((prev) => !prev)}
+            aria-label="Sort options"
+            className={`w-11 h-11 rounded-full border flex items-center justify-center transition-colors shadow-2xs flex-shrink-0 ${
+              showSortMenu || sortBy !== "FEATURED"
+                ? "bg-[#072119] border-[#072119] text-[#faf8f3]"
+                : "bg-white border-[#e9e1d0] text-[#072119] hover:border-[#8fa66a]"
+            }`}
           >
-            <ShoppingCart className="w-4 h-4 text-[#8fa66a]" />
-            <span>{t.cartTitle}</span>
-            {cartCount > 0 && (
-              <span className="bg-[#8fa66a] text-[#072119] font-mono text-xs px-2 py-0.5 rounded-full">
-                {cartCount}
-              </span>
-            )}
+            <SlidersHorizontal className="w-4 h-4" />
           </button>
+
+          {showSortMenu && (
+            <div className="absolute right-0 top-13 z-30 w-48 bg-white rounded-2xl border border-[#e9e1d0] shadow-xl p-1.5 space-y-0.5">
+              {(
+                [
+                  { id: "FEATURED", label: t.sortFeatured },
+                  { id: "PRICE_ASC", label: t.sortLowestPrice },
+                  { id: "PRICE_DESC", label: t.sortHighestPrice },
+                  { id: "MOST_LIKED", label: t.sortMostLiked },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    setSortBy(opt.id);
+                    setShowSortMenu(false);
+                  }}
+                  className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
+                    sortBy === opt.id
+                      ? "bg-[#8fa66a] text-[#072119]"
+                      : "text-[#072119] hover:bg-[#f4efe3]"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
-        {/* Centered Always-Moving Highlights Carousel */}
-        {!loading && (
+        {/* Category Pills */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          {(
+            [
+              { id: "ALL", label: t.filterAll },
+              { id: "SHIRTS", label: t.filterShirts },
+              { id: "OTHERS", label: t.filterOthers },
+            ] as const
+          ).map((chip) => (
+            <button
+              key={chip.id}
+              type="button"
+              onClick={() => setCategoryFilter(chip.id)}
+              className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+                categoryFilter === chip.id
+                  ? "bg-[#8fa66a] text-[#072119] font-bold shadow-2xs"
+                  : "bg-white text-[#5b6a5f] border border-[#e9e1d0] hover:border-[#8fa66a]"
+              }`}
+            >
+              {chip.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Stacked Always-Moving Highlights Carousel (Shop Tab) */}
+        {activeTab === "SHOP" && !loading && (
           <StoreHeroCarousel
             highlights={highlights}
             onSelectProduct={(productId) => setDetailProductId(productId)}
           />
         )}
 
-        {/* Filter & Search Bar */}
-        <div className="bg-white rounded-2xl border border-[#072119]/10 p-3.5 sm:p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#56635c] absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder={t.searchPlaceholder}
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#faf8f3] border border-[#072119]/10 rounded-xl pl-10 pr-4 py-2 text-sm text-[#072119] focus:outline-none focus:border-[#8fa66a]"
-            />
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {(
-              [
-                { id: "ALL", label: t.filterAll },
-                { id: "SHIRTS", label: t.filterShirts },
-                { id: "OTHERS", label: t.filterOthers },
-              ] as const
-            ).map((chip) => (
-              <button
-                key={chip.id}
-                type="button"
-                onClick={() => setCategoryFilter(chip.id)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
-                  categoryFilter === chip.id
-                    ? "bg-[#8fa66a] text-[#072119]"
-                    : "bg-[#faf8f3] text-[#56635c] border border-[#072119]/10 hover:border-[#8fa66a]"
-                }`}
-              >
-                {chip.label}
-              </button>
-            ))}
-
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="bg-[#faf8f3] border border-[#072119]/10 rounded-xl px-3 py-1.5 text-xs font-semibold text-[#072119] focus:outline-none"
+        {/* Section Title Row */}
+        <div className="flex items-center justify-between pt-1">
+          <h2 className="font-heading font-bold text-base sm:text-lg text-[#072119]">
+            {activeTab === "WISHLIST" ? t.navWishlist : t.recommendedTitle}
+          </h2>
+          {activeTab === "WISHLIST" ? (
+            <button
+              type="button"
+              onClick={() => setActiveTab("SHOP")}
+              className="text-xs font-semibold text-[#7b5a40] hover:underline"
             >
-              <option value="FEATURED">{t.sortFeatured}</option>
-              <option value="PRICE_ASC">{t.sortLowestPrice}</option>
-              <option value="PRICE_DESC">{t.sortHighestPrice}</option>
-              <option value="MOST_LIKED">{t.sortMostLiked}</option>
-            </select>
-          </div>
+              {t.seeAll} ›
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setCategoryFilter("ALL");
+                setSearchQuery("");
+              }}
+              className="text-xs font-semibold text-[#5b6a5f] hover:text-[#072119]"
+            >
+              {t.seeAll} ›
+            </button>
+          )}
         </div>
 
-        {/* Product Catalog Grid */}
+        {/* Product Catalog Grid (2-col mobile app style) */}
         {loading ? (
-          <div className="py-16 text-center text-sm text-[#56635c] flex items-center justify-center gap-2">
+          <div className="py-16 text-center text-sm text-[#5b6a5f] flex items-center justify-center gap-2">
             <Loader2 className="w-5 h-5 animate-spin text-[#8fa66a]" />
             {t.loading}
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="bg-white p-10 rounded-3xl border border-[#072119]/10 text-center text-sm text-[#56635c]">
-            {t.empty}
+          <div className="bg-white p-10 rounded-[24px] border border-[#e9e1d0] text-center text-sm text-[#5b6a5f]">
+            {activeTab === "WISHLIST" ? t.wishlistEmpty : t.empty}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredProducts.map((p) => (
-              <div
-                key={p.id}
-                onClick={() => setDetailProductId(p.id)}
-                className="cursor-pointer bg-white rounded-3xl border border-[#072119]/10 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col justify-between group"
-              >
-                <div className="aspect-square bg-[#f4f1ea] relative overflow-hidden">
-                  <img
-                    src={p.images[0] || "/images/moven-logo.jpg"}
-                    alt={p.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleLike(p.id);
-                    }}
-                    className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/90 text-[#072119] text-xs font-semibold shadow-sm"
-                  >
-                    <Heart
-                      className={`w-3.5 h-3.5 ${
-                        likedIds[p.id] ? "fill-rose-500 text-rose-500" : ""
-                      }`}
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+            {filteredProducts.map((p) => {
+              const inCart = cartItems.some((item) => item.productId === p.id);
+              const isFav = Boolean(likedIds[p.id]);
+              return (
+                <div
+                  key={p.id}
+                  onClick={() => setDetailProductId(p.id)}
+                  className="cursor-pointer bg-white rounded-[24px] border border-[#e9e1d0] p-2.5 sm:p-3 shadow-2xs hover:shadow-lg transition-all flex flex-col justify-between group"
+                >
+                  <div className="aspect-square rounded-[18px] bg-[#f4efe3] relative overflow-hidden">
+                    <img
+                      src={p.images[0] || "/images/moven-logo.jpg"}
+                      alt={p.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
-                    <span className="font-mono">{p.likesCount}</span>
-                  </button>
-                </div>
+                    <button
+                      type="button"
+                      aria-label={t.likeButton}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleToggleFavorite(p.id);
+                      }}
+                      className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs text-[#072119] flex items-center justify-center shadow-xs hover:scale-105 transition-transform"
+                    >
+                      <Heart
+                        className={`w-4 h-4 ${
+                          isFav ? "fill-[#d9483b] text-[#d9483b]" : ""
+                        }`}
+                      />
+                    </button>
+                  </div>
 
-                <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
-                  <div className="space-y-1.5">
-                    <div className="flex items-center gap-1 text-xs font-semibold text-amber-600">
-                      <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-                      <span>{p.averageRating}</span>
-                      <span className="text-[#56635c] font-normal">
-                        ({p.reviewCount})
-                      </span>
+                  <div className="pt-2.5 px-1 space-y-1 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 className="font-heading font-bold text-sm sm:text-base text-[#072119] line-clamp-1">
+                        {p.title}
+                      </h3>
+                      <div className="flex items-center gap-1 text-[11px] sm:text-xs text-[#5b6a5f] mt-0.5">
+                        <Star className="w-3 h-3 fill-amber-500 text-amber-500 flex-shrink-0" />
+                        <span className="font-semibold text-[#072119]">
+                          {p.averageRating}
+                        </span>
+                        <span>({p.reviewCount})</span>
+                      </div>
                     </div>
-                    <h3 className="font-heading font-bold text-lg text-[#072119]">
-                      {p.title}
-                    </h3>
-                    <p className="text-xs text-[#56635c] line-clamp-2">
-                      {p.description}
-                    </p>
-                  </div>
 
-                  <div className="flex items-center justify-between pt-3 border-t border-[#072119]/10">
-                    <span className="font-heading font-bold text-xl text-[#5a7339]">
-                      {formatBrl(p.priceCents, locale)}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-heading font-bold bg-[#072119] text-[#e9e1d0] px-3.5 py-2 rounded-full group-hover:bg-[#8fa66a] group-hover:text-[#072119] transition-colors">
-                      {t.viewProductCta}
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
+                    <div className="flex items-center justify-between pt-2">
+                      <span className="font-heading font-extrabold text-sm sm:text-base text-[#072119]">
+                        {formatBrl(p.priceCents, locale)}
+                      </span>
+                      <button
+                        type="button"
+                        aria-label={t.addToCart}
+                        onClick={(e) => handleQuickCartClick(e, p)}
+                        className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-colors ${
+                          inCart
+                            ? "bg-[#8fa66a] text-[#072119]"
+                            : "bg-[#f4efe3] hover:bg-[#8fa66a] text-[#072119]"
+                        }`}
+                      >
+                        <ShoppingCart className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
+
+      {/* Mobile Bottom Navigation Bar */}
+      <StoreBottomNav
+        activeTab={activeTab}
+        wishlistCount={wishlistCount}
+        cartCount={cartCount}
+        onSelectTab={(tab) => setActiveTab(tab)}
+        onOpenCart={() => setCartOpen(true)}
+      />
 
       {/* Product Detail Modal */}
       {detailProduct && (
         <StoreProductDetailModal
           product={detailProduct}
           isLiked={Boolean(likedIds[detailProduct.id])}
-          onLike={handleLike}
+          onLike={handleToggleFavorite}
           onAddToCart={handleAddToCart}
           onReviewAdded={reloadStore}
           onClose={() => setDetailProductId(null)}

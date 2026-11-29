@@ -172,10 +172,10 @@ export default function StoreCartDrawer({
               return (
                 <div
                   key={s}
-                  className={`py-1.5 rounded-lg ${
+                  className={`py-1.5 rounded-full ${
                     isActive
                       ? "bg-[#8fa66a] text-[#072119] font-bold"
-                      : "bg-[#f4f1ea] text-[#56635c]"
+                      : "bg-[#f4efe3] text-[#5b6a5f]"
                   }`}
                 >
                   {idx + 1}. {label}

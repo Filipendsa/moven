@@ -111,19 +111,19 @@ export default function StoreProductDetailModal({
       onClick={onClose}
     >
       <div
-        className="bg-white text-[#072119] rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-[#072119]/10 p-5 sm:p-8 space-y-7 my-auto"
+        className="bg-white text-[#072119] rounded-[28px] max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-[#e9e1d0] p-5 sm:p-8 space-y-7 my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Close Bar */}
-        <div className="flex items-center justify-between border-b border-[#072119]/10 pb-3">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#5a7339]">
+        <div className="flex items-center justify-between border-b border-[#e9e1d0] pb-3">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#7b5a40]">
             {t.badge}
           </span>
           <button
             type="button"
             onClick={onClose}
             aria-label="Fechar"
-            className="p-2 rounded-full bg-[#f4f1ea] hover:bg-[#e8e3d8] text-[#072119]"
+            className="p-2 rounded-full bg-[#f4efe3] hover:bg-[#e9e1d0] text-[#072119] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -133,7 +133,7 @@ export default function StoreProductDetailModal({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Carousel */}
           <div className="lg:col-span-6 space-y-3">
-            <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#f4f1ea] border border-[#072119]/10">
+            <div className="relative aspect-square rounded-[22px] overflow-hidden bg-[#f4efe3] border border-[#e9e1d0]">
               <img
                 src={product.images[safeSlide] || product.images[0]}
                 alt={`${product.title} - ${safeSlide + 1}`}

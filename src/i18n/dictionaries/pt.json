@@ -523,7 +523,15 @@
     "stepPix": "Pagamento Pix",
     "backToCart": "Voltar ao Carrinho",
     "continueToPix": "Gerar Pix do Pedido",
-    "clearAndClose": "Concluir e Fechar"
+    "clearAndClose": "Concluir e Fechar",
+    "navHome": "Início",
+    "navShop": "Loja",
+    "navWishlist": "Favoritos",
+    "navCart": "Carrinho",
+    "navProfile": "Perfil",
+    "wishlistEmpty": "Você ainda não favoritou nenhum produto. Toque no coração para salvar!",
+    "recommendedTitle": "Produtos Recomendados",
+    "seeAll": "Ver todos"
   },
   "privacy": {
     "backHome": "Voltar ao Início",
