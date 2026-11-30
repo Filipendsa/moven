@@ -2,7 +2,7 @@
 
 import { Suspense, useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Compass, ShoppingBag, UserCheck } from "lucide-react";
 import InstagramIcon from "./InstagramIcon";
 import { useDictionary } from "@/i18n/DictionaryContext";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -12,7 +12,13 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { locale, dict } = useDictionary();
 
-  const navLinks = [
+  const desktopLinks = [
+    { href: `/${locale}#amazon`, label: dict.nav.amazon, icon: Compass },
+    { href: `/${locale}/store`, label: dict.nav.store, icon: ShoppingBag },
+    { href: `/${locale}/missionary`, label: dict.nav.panel, icon: UserCheck },
+  ];
+
+  const drawerLinks = [
     { href: `/${locale}#about`, label: dict.nav.about },
     { href: `/${locale}#school`, label: dict.nav.school },
     { href: `/${locale}#dates`, label: dict.nav.dates },
@@ -24,45 +30,58 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="sticky top-0 z-30 bg-[#072119]/95 backdrop-blur-md border-b border-[#8fa66a]/20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-5 min-h-[58px] flex items-center justify-between gap-3">
+      <nav className="sticky top-0 z-30 bg-[#072119]/95 backdrop-blur-md border-b border-[#8fa66a]/25 shadow-sm">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 min-h-[64px] flex items-center justify-between gap-4">
+          {/* Brand */}
           <Link
             href={`/${locale}`}
-            className="text-[#e9e1d0] font-heading font-bold text-lg tracking-wider flex items-center gap-2 flex-shrink-0"
+            className="text-[#e9e1d0] font-heading font-bold text-xl tracking-wider flex items-center gap-2.5 flex-shrink-0 group"
           >
-            <span className="text-[#8fa66a]">MOVEN</span>
-            <span className="text-xs text-[#8fa66a]/80 font-normal hidden sm:inline">
-              {dict.nav.subtitle}
+            <span className="text-[#8fa66a] group-hover:text-[#e9e1d0] transition-colors">
+              MOVEN
+            </span>
+            <span className="text-xs text-[#8fa66a]/80 font-normal hidden lg:inline border-l border-[#8fa66a]/25 pl-2.5">
+              {dict.nav.subtitle.replace(/^·\s*/, "")}
             </span>
           </Link>
 
-          {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-4 text-sm font-heading font-medium">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-[#e9e1d0]/85 hover:text-[#8fa66a] transition-colors whitespace-nowrap"
-              >
-                {link.label}
-              </Link>
-            ))}
+          {/* Desktop Primary Links */}
+          <div className="hidden md:flex items-center gap-2">
+            {desktopLinks.map((link) => {
+              const Icon = link.icon;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-heading font-medium text-[#e9e1d0]/90 hover:text-[#8fa66a] hover:bg-white/5 transition-colors whitespace-nowrap"
+                >
+                  <Icon className="w-4 h-4 text-[#8fa66a]" strokeWidth={1.75} />
+                  <span>{link.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Desktop Right Actions */}
+          <div className="hidden md:flex items-center gap-2.5 flex-shrink-0">
             <a
               href={publicEnv.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram MOVEN"
               title="@moven.nucleodemissoes"
-              className="text-[#e9e1d0]/85 hover:text-[#8fa66a] transition-colors p-1.5"
+              className="w-9 h-9 rounded-full border border-[#8fa66a]/35 flex items-center justify-center text-[#e9e1d0]/85 hover:text-[#8fa66a] hover:border-[#8fa66a] hover:bg-[#8fa66a]/10 transition-colors"
             >
               <InstagramIcon className="w-4 h-4" />
             </a>
+
             <Suspense fallback={null}>
               <LanguageSwitcher />
             </Suspense>
+
             <Link
               href={`/${locale}/enrollment`}
-              className="bg-[#8fa66a] text-[#072119] px-4 py-1.5 rounded-full font-semibold hover:bg-[#e9e1d0] transition-colors text-xs uppercase tracking-wide whitespace-nowrap"
+              className="bg-[#8fa66a] text-[#072119] px-5 py-2 rounded-full font-heading font-bold hover:bg-[#e9e1d0] transition-colors text-xs uppercase tracking-wider whitespace-nowrap shadow-md"
             >
               {dict.nav.enroll}
             </Link>
@@ -70,6 +89,9 @@ export default function Navbar() {
 
           {/* Mobile Actions */}
           <div className="flex md:hidden items-center gap-2">
+            <Suspense fallback={null}>
+              <LanguageSwitcher />
+            </Suspense>
             <Link
               href={`/${locale}/enrollment`}
               className="bg-[#8fa66a] text-[#072119] px-3.5 py-2 rounded-full font-semibold hover:bg-[#e9e1d0] transition-colors text-xs uppercase tracking-wide whitespace-nowrap"
@@ -137,7 +159,7 @@ export default function Navbar() {
 
             {/* Navigation Links */}
             <div className="p-3 flex flex-col gap-1 overflow-y-auto">
-              {navLinks.map((link) => (
+              {drawerLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -163,17 +185,9 @@ export default function Navbar() {
                 @moven.nucleodemissoes
               </a>
               <Suspense fallback={null}>
-                <LanguageSwitcher />
+                <LanguageSwitcher dropUp={true} />
               </Suspense>
             </div>
-
-            <Link
-              href={`/${locale}/enrollment`}
-              onClick={() => setMenuOpen(false)}
-              className="w-full inline-flex items-center justify-center bg-[#8fa66a] text-[#072119] py-2.5 px-4 rounded-full font-heading font-bold text-xs uppercase tracking-wide hover:bg-[#e9e1d0] transition-colors"
-            >
-              {dict.nav.enroll}
-            </Link>
           </div>
         </aside>
       </div>
