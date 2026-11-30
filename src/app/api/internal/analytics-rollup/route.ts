@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { publicEnv } from "@/shared/config/env";
 import { supabaseServer } from "@/shared/infrastructure/supabase/server";
-import { verifyObservatoryHmac } from "@/shared/infrastructure/observatory/observatoryServer";
+import { verifyObservatoryHmacDetailed } from "@/shared/infrastructure/observatory/observatoryServer";
 
 export async function GET(request: NextRequest) {
-  if (!verifyObservatoryHmac(request.headers)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = verifyObservatoryHmacDetailed(request.headers);
+  if (!auth.ok) {
+    return NextResponse.json({ error: "Unauthorized", code: auth.code }, { status: 401 });
   }
 
   if (!publicEnv.isSupabaseConfigured) {

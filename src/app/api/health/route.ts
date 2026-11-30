@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { publicEnv } from "@/shared/config/env";
 import { APP_COMMIT, APP_VERSION } from "@/shared/config/version";
 import { supabaseServer } from "@/shared/infrastructure/supabase/server";
-import { verifyObservatoryHmac } from "@/shared/infrastructure/observatory/observatoryServer";
+import { verifyObservatoryHmacDetailed } from "@/shared/infrastructure/observatory/observatoryServer";
 
 export async function GET(request: NextRequest) {
   const hasSignature = request.headers.has("x-observatory-signature");
@@ -17,9 +17,10 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  if (!verifyObservatoryHmac(request.headers)) {
+  const auth = verifyObservatoryHmacDetailed(request.headers);
+  if (!auth.ok) {
     return NextResponse.json(
-      { status: "error", error: "Unauthorized" },
+      { status: "error", code: auth.code, error: "Unauthorized" },
       { status: 401, headers: { "Cache-Control": "no-store" } }
     );
   }
