@@ -18,7 +18,7 @@ export default function HeroBackgroundVideo() {
   return (
     <video
       ref={videoRef}
-      src="/movies/bg.mp4"
+      src="/movies/background.mp4"
       autoPlay
       loop
       muted
