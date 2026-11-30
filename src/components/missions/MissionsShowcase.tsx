@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Anchor, Calendar, MapPin, Sparkles, Clock, ArrowRight } from "lucide-react";
 import { useDictionary } from "@/i18n/DictionaryContext";
 import { formatBrl } from "@/i18n/config";
+import { Skeleton } from "@/components/ui/Skeleton";
 
 export interface PublicMissionDto {
   id: string;
@@ -46,8 +47,21 @@ export default function MissionsShowcase() {
 
   if (loading) {
     return (
-      <div className="py-12 text-center text-sm text-[var(--mut)]">
-        {t.loading}
+      <div className="space-y-8" aria-busy="true" aria-label={t.loading}>
+        <div className="bg-[var(--card)] border-2 border-[#8fa66a]/25 rounded-3xl p-6 sm:p-10 space-y-5">
+          <div className="flex items-center justify-between gap-3">
+            <Skeleton className="h-6 w-32 rounded-full" />
+            <Skeleton className="h-6 w-36 rounded-full" />
+          </div>
+          <Skeleton className="h-8 w-2/3" />
+          <Skeleton className="h-4 w-full max-w-xl" />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <Skeleton className="h-16 rounded-2xl" />
+            <Skeleton className="h-16 rounded-2xl" />
+            <Skeleton className="h-16 rounded-2xl" />
+          </div>
+          <Skeleton className="h-12 w-48 rounded-full" />
+        </div>
       </div>
     );
   }

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { SupabaseFormRepository } from "@/modules/forms/infrastructure/persistence/SupabaseFormRepository";
 import { ExportFormResponsesCsvUseCase } from "@/modules/forms/application/use-cases/ExportFormResponsesCsvUseCase";
-import { serializeForm } from "../../route";
+import { serializeForm } from "@/modules/forms/application/serializeForm";
 
 const formRepo = new SupabaseFormRepository();
 

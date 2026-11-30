@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  compress: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   env: {
     NEXT_PUBLIC_APP_VERSION:
       process.env.NEXT_PUBLIC_APP_VERSION || gitVersion.version,

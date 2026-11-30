@@ -10,6 +10,7 @@
     "dates": "Dates",
     "pricing": "Pricing",
     "amazon": "Amazon Mission",
+    "store": "Store",
     "panel": "Missionary Area",
     "enroll": "Enroll",
     "openMenu": "Open menu",
@@ -23,10 +24,22 @@
     "ctaSecondary": "Enroll in Amazon Mission",
     "ctaCommunity": "Join the Community",
     "stats": [
-      { "value": "Nov 29, 2026", "label": "Opening class, at 4 PM" },
-      { "value": "8 sessions", "label": "Biweekly, on Sundays" },
-      { "value": "Jul 19–29, 2027", "label": "Amazon Mission" },
-      { "value": "28 spots", "label": "For the boat mission" }
+      {
+        "value": "Nov 29, 2026",
+        "label": "Opening class, at 4 PM"
+      },
+      {
+        "value": "8 sessions",
+        "label": "Biweekly, on Sundays"
+      },
+      {
+        "value": "Jul 19–29, 2027",
+        "label": "Amazon Mission"
+      },
+      {
+        "value": "28 spots",
+        "label": "For the boat mission"
+      }
     ]
   },
   "about": {
@@ -41,9 +54,18 @@
     ],
     "biblicalTitle": "Biblical foundation",
     "verses": [
-      { "ref": "2 Corinthians 5:14", "text": "Christ's love compels us." },
-      { "ref": "John 13:34-35", "text": "Love is the mark of Jesus' disciples." },
-      { "ref": "Matthew 28:19", "text": "We are called to go and make disciples." }
+      {
+        "ref": "2 Corinthians 5:14",
+        "text": "Christ's love compels us."
+      },
+      {
+        "ref": "John 13:34-35",
+        "text": "Love is the mark of Jesus' disciples."
+      },
+      {
+        "ref": "Matthew 28:19",
+        "text": "We are called to go and make disciples."
+      }
     ]
   },
   "school": {
@@ -51,7 +73,7 @@
     "subtitle": "100% in-person classes (no online modality). From November to June, you learn to serve hands-on: each session includes 30 minutes of mission practice and two blocks of theory and practice.",
     "howItWorksTitle": "How it works",
     "howItWorks": [
-      "100% in-person classes — 8 biweekly sessions on Sundays, from 4:00 PM to 6:30 PM",
+      "100% in-person classes — biweekly sessions on Sundays, from 4:00 PM to 7:00 PM",
       "Retreat, cross-cultural immersion visit, and graduation",
       "7 group volunteer outreaches on off-Sundays",
       "Bible study, Small Group, and personal mission activities",
@@ -72,9 +94,18 @@
     ],
     "certTitle": "Certification Requirements",
     "certItems": [
-      { "value": "70%", "label": "minimum overall grade" },
-      { "value": "80%", "label": "attendance in classes and activities" },
-      { "value": "In-Person", "label": "100% in-person classes and Passport to Mission book reading" }
+      {
+        "value": "70%",
+        "label": "minimum overall grade"
+      },
+      {
+        "value": "80%",
+        "label": "attendance in classes and activities"
+      },
+      {
+        "value": "In-Person",
+        "label": "100% in-person classes and Passport to Mission book reading"
+      }
     ]
   },
   "dates": {
@@ -82,16 +113,68 @@
     "subtitle": "From launch to the homecoming service, in nine months.",
     "scheduleNotice": "Notice: Class planning and dates are subject to change, and any adjustments will be communicated in advance.",
     "items": [
-      { "date": "Nov 14, 2026", "title": "Launch at Saturday service", "desc": "Registrations open after the service", "highlight": true },
-      { "date": "Nov 29, 2026", "title": "Opening class, at 4:00 PM", "desc": "Session 1", "highlight": true },
-      { "date": "Dec 13, 2026", "title": "Session 2" },
-      { "date": "Dec 14 – Jan 16", "title": "Year-end break", "desc": "Passport to Mission book reading and Christmas outreach (Dec 20)" },
-      { "date": "Jan 17 – Apr 4, 2027", "title": "Sessions 3 to 8", "desc": "Jan 17, Jan 31, Feb 14, Feb 28, Mar 14, and Apr 4" },
-      { "date": "Apr 30 – May 2", "title": "Communion & consecration retreat" },
-      { "date": "May 16, 2027", "title": "Cross-cultural immersion visit", "desc": "Mosque and Arab community" },
-      { "date": "Jun 12, 2027", "title": "Graduation & commissioning service", "highlight": true },
-      { "date": "Jul 19–29, 2027", "title": "Amazon Mission", "desc": "10 days of boat ministry across riverbank communities", "highlight": true },
-      { "date": "Aug 7, 2027", "title": "Homecoming service", "desc": "Report, photos, and testimonies" }
+      {
+        "date": "Nov 14, 2026",
+        "title": "Launch at Saturday service",
+        "desc": "Registrations open after the service",
+        "highlight": true
+      },
+      {
+        "date": "Nov 29, 2026",
+        "title": "Opening class (Session 1), 4:00 PM–7:00 PM · Pr. Rafa da Cunha",
+        "desc": "Theory: Why you are needed / Why you must be a missionary · Practice: DBS (Discovery Bible Study)",
+        "highlight": true
+      },
+      {
+        "date": "Dec 13, 2026",
+        "title": "Session 2, 4:00 PM–7:00 PM · Pr. Vinícius Caetano",
+        "desc": "Theory: I am a missionary because I believe / Doing the right thing for the right reasons · Practice: How to give a Bible study"
+      },
+      {
+        "date": "Dec 27 – Feb 6, 2027",
+        "title": "Break / Year-end vacation",
+        "desc": "Recess between December and early February"
+      },
+      {
+        "date": "Feb 7, 2027",
+        "title": "Session 3, 4:00 PM–7:00 PM · Pr. Alídio & Pr. Patrick Ferreira",
+        "desc": "Pr. Alídio — Theory: Opening the can · Practice: Fundraising | Pr. Patrick Ferreira — Theory: Understanding culture"
+      },
+      {
+        "date": "Feb 21, 2027",
+        "title": "Session 4, 4:00 PM–7:00 PM · Pr. Robson Meira & Pr. Rafael Cunha",
+        "desc": "Theory: Overcome your stereotypes / Incarnational contextualization model (Pr. Robson Meira) · Practice: Evangelism (Pr. Rafael Cunha)"
+      },
+      {
+        "date": "Mar 7, 2027",
+        "title": "Session 5, 4:00 PM–7:00 PM · Dr. Pablo Canalis & Dr. Albert",
+        "desc": "Theory: Mental health (Dr. Pablo Canalis) · Theory: First aid (Dr. Albert) · Practice: DBS (debates)"
+      },
+      {
+        "date": "Apr 30 – May 2",
+        "title": "Communion & consecration retreat"
+      },
+      {
+        "date": "May 16, 2027",
+        "title": "Cross-cultural immersion visit",
+        "desc": "Mosque and Arab community"
+      },
+      {
+        "date": "Jun 12, 2027",
+        "title": "Graduation & commissioning service",
+        "highlight": true
+      },
+      {
+        "date": "Jul 19–29, 2027",
+        "title": "Amazon Mission",
+        "desc": "10 days of boat ministry across riverbank communities",
+        "highlight": true
+      },
+      {
+        "date": "Aug 7, 2027",
+        "title": "Homecoming service",
+        "desc": "Report, photos, and testimonies"
+      }
     ]
   },
   "pricing": {
@@ -258,7 +341,11 @@
     "duplicateCpfDesc": "Only one enrollment per CPF is allowed. Sign in to the Missionary Area (with your email and the last 4 digits of your CPF) to check your approval, view your chosen payment method, and update your t-shirt or missions.",
     "goToPanelCta": "Open Missionary Area",
     "alreadyEnrolledPrompt": "Already enrolled?",
-    "alreadyEnrolledLink": "Open Missionary Area"
+    "alreadyEnrolledLink": "Open panel",
+    "slotGuaranteeTitle": "Spot Guarantee Campaign · Installment Pix (Mato Grosso)",
+    "slotGuaranteeEntryNote": "Fixed Pix entry of R$ 180.00 today to secure your spot in Amazon Mission (in Combo, includes R$ 170.00 for the School).",
+    "slotGuaranteeInstallmentsNote": "Remaining balance: 6 installments of R$ 380.00 via Pix.",
+    "slotGuaranteeRulesNote": "Pix-only modality · 1 redemption per CPF · Non-refundable: the R$ 180.00 spot guarantee is non-refundable in case of cancellation."
   },
   "success": {
     "waitlistTitle": "You are on the Waitlist!",
@@ -293,6 +380,8 @@
     "checkoutFallbackNote": "You will be redirected to checkout. If it does not open automatically, contact leadership via WhatsApp.",
     "talkLeadership": "Contact leadership on WhatsApp",
     "whatsappInitialMsg": "Olá! Acabei de fazer meu cadastro no MOVEN.",
+    "guaranteeBoxTitle": "Spot Guarantee · Installment Pix (Mato Grosso)",
+    "guaranteeBoxBody": "Upon paying this Pix entry, your Amazon Mission spot is secured. The remaining balance is paid in 6 installments of R$ 380.00 via Pix. Note: the R$ 180.00 spot guarantee is non-refundable.",
     "goToPanelCta": "Track in the Missionary Area",
     "backHome": "Back to MOVEN website"
   },
@@ -370,6 +459,90 @@
     "lookupAnotherCpf": "Sign in with another account",
     "newEnrollmentCta": "Not enrolled yet? Register now"
   },
+  "store": {
+    "backHome": "Back to Home",
+    "badge": "Official Store · Direct Pix",
+    "title": "MOVEN Store",
+    "subtitle": "Wear the mission! Get official MOVEN gear with fast Direct Pix payment.",
+    "loading": "Loading store products...",
+    "empty": "No products available at the moment.",
+    "likeButton": "Like",
+    "likedLabel": "Liked",
+    "likesSuffix": "likes",
+    "reviewsCountSuffix": "reviews",
+    "sizeLabel": "T-Shirt Size *",
+    "quantityLabel": "Quantity",
+    "pixOnlyBadge": "Direct Pix payment only",
+    "buyerTitle": "Your details for the Pix order",
+    "nameLabel": "Full Name *",
+    "namePlaceholder": "Ex: Gabriel Santos",
+    "emailLabel": "Email *",
+    "emailPlaceholder": "youremail@example.com",
+    "phoneLabel": "WhatsApp *",
+    "phonePlaceholder": "(11) 98765-4321",
+    "buyPixButton": "Generate Pix to Buy",
+    "generatingPix": "Generating Pix...",
+    "pixSuccessTitle": "Pix Order Generated!",
+    "protocolLabel": "Protocol",
+    "copyPixCode": "Copy Pix Code",
+    "copied": "Copied",
+    "sendReceiptWhatsapp": "Send Receipt on WhatsApp",
+    "newOrderButton": "Place another order",
+    "reviewsTitle": "Ratings & Comments",
+    "leaveReviewTitle": "Leave your review",
+    "ratingLabel": "Your rating:",
+    "reviewNamePlaceholder": "Your name",
+    "reviewCommentPlaceholder": "Share what you think about the product...",
+    "publishReview": "Post Review",
+    "publishingReview": "Posting...",
+    "reviewPublished": "Review posted! Thank you.",
+    "reviewThanksTitle": "Thank you so much for your review!",
+    "reviewThanksBody": "Your feedback strengthens the MOVEN mission and helps other missionaries!",
+    "reviewAuthorRequired": "Please enter your name (at least 2 letters).",
+    "reviewCommentRequired": "Please write a comment (at least 3 letters).",
+    "noReviewsYet": "No reviews for this product yet. Be the first!",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "highlightsTitle": "Highlights & Campaigns",
+    "viewProductCta": "View details",
+    "couponHighlightBadge": "Active Coupon",
+    "copyCouponCta": "Copy code",
+    "searchPlaceholder": "Search product...",
+    "filterAll": "All",
+    "filterShirts": "T-Shirts / Sizes",
+    "filterOthers": "Others",
+    "sortFeatured": "Featured",
+    "sortLowestPrice": "Lowest price",
+    "sortHighestPrice": "Highest price",
+    "sortMostLiked": "Most liked",
+    "addToCart": "Add to Cart",
+    "addedToCart": "Added!",
+    "buyNow": "Buy Now",
+    "cartTitle": "Your Cart",
+    "cartEmpty": "Your cart is empty.",
+    "cartSubtotal": "Order Total",
+    "goToCheckout": "Proceed to Payment (Pix)",
+    "stepCart": "Cart",
+    "stepDetails": "Your Details",
+    "stepPix": "Pix Payment",
+    "backToCart": "Back to Cart",
+    "continueToPix": "Generate Order Pix",
+    "clearAndClose": "Done & Close",
+    "navHome": "Home",
+    "navShop": "Shop",
+    "navWishlist": "Wishlist",
+    "navCart": "Cart",
+    "navProfile": "Profile",
+    "wishlistEmpty": "You haven't favorited any products yet. Tap the heart to save items!",
+    "recommendedTitle": "Recommended Styles",
+    "seeAll": "See All",
+    "toastAddedToCart": "Added to cart!",
+    "toastViewCart": "View cart",
+    "toastFavorited": "Saved to wishlist",
+    "toastUnfavorited": "Removed from wishlist",
+    "toastCouponCopied": "Coupon copied!",
+    "toastPixCopied": "Pix code copied!"
+  },
   "privacy": {
     "backHome": "Back to Home",
     "title": "Privacy Policy & Data Protection (LGPD)",
@@ -437,5 +610,15 @@
     "requiredFieldError": "Please answer the required question:",
     "invalidEmailError": "Please enter a valid email in:",
     "invalidPhoneError": "Please enter a valid phone number in:"
+  },
+  "seo": {
+    "storeTitle": "MOVEN Official Store",
+    "storeDescription": "Official MOVEN t-shirts, mission gear and campaigns · UNASP-HT Mission Hub with fast Pix checkout.",
+    "enrollmentTitle": "Enrollment · School of Missions & Amazon Mission 2027",
+    "enrollmentDescription": "Register for the MOVEN School of Missions 2026 and Amazon Mission 2027 at UNASP-HT Church.",
+    "privacyTitle": "Privacy Policy & Data Protection",
+    "privacyDescription": "Learn how MOVEN (UNASP-HT Mission Hub) protects and handles your personal data.",
+    "termsTitle": "Terms of Use & General Conditions",
+    "termsDescription": "Participation terms for MOVEN School of Missions and Amazon Mission 2027 · UNASP-HT Church."
   }
 }

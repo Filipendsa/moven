@@ -27,6 +27,7 @@ import {
   Ticket,
   AlertCircle,
   FileSpreadsheet,
+  ShoppingBag,
 } from "lucide-react";
 import { supabaseBrowser } from "@/shared/infrastructure/supabase/client";
 import { publicEnv } from "@/shared/config/env";
@@ -35,6 +36,7 @@ import AdminMissionsPanel from "@/components/admin/AdminMissionsPanel";
 import AdminTutorialPanel from "@/components/admin/AdminTutorialPanel";
 import AdminCouponsPanel from "@/components/admin/AdminCouponsPanel";
 import AdminFormsPanel from "@/components/admin/forms/AdminFormsPanel";
+import AdminStorePanel from "@/components/admin/AdminStorePanel";
 import ActionIconTooltip from "@/components/admin/ActionIconTooltip";
 import ModalityBadges from "@/components/admin/ModalityBadges";
 import {
@@ -86,7 +88,7 @@ interface Metrics {
   pendingRevenueCents: number;
 }
 
-type AdminTab = "registrations" | "missions" | "coupons" | "forms" | "tutorial";
+type AdminTab = "registrations" | "missions" | "store" | "coupons" | "forms" | "tutorial";
 
 export default function AdminDashboardPage() {
   const router = useRouter();
@@ -279,120 +281,136 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] flex flex-col">
-      {/* Header */}
+      {/* Compact Mobile-First Header */}
       <header className="bg-[#072119] text-[#e9e1d0] border-b border-[#8fa66a]/20 sticky top-0 z-20">
-        <div className="max-w-7xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
             <Link
               href="/"
-              className="text-[#8fa66a] font-heading font-bold text-xl tracking-wider hover:opacity-80"
+              className="text-[#8fa66a] font-heading font-bold text-lg tracking-wider hover:opacity-80"
             >
               MOVEN
             </Link>
-            <span className="text-xs bg-[#8fa66a]/20 text-[#8fa66a] px-2.5 py-0.5 rounded-full font-semibold">
-              Painel de Gestão
+            <span className="hidden sm:inline-block text-[11px] bg-[#8fa66a]/20 text-[#8fa66a] px-2 py-0.5 rounded-full font-semibold">
+              Admin
             </span>
             <span
-              className="text-[11px] font-mono text-[#cfc9b8]/80 bg-white/5 px-2 py-0.5 rounded-md border border-white/10"
+              className="text-[10px] font-mono text-[#cfc9b8]/80 bg-white/5 px-1.5 py-0.5 rounded border border-white/10"
               title={APP_VERSION_LABEL}
             >
               v{APP_VERSION}
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <Link
               href="/admin/change-password"
-              className="inline-flex items-center gap-1.5 text-xs text-[#cfc9b8] hover:text-[#e9e1d0] px-3 py-2 min-h-[40px] rounded-full border border-white/10 hover:border-white/30 transition-colors"
+              className="inline-flex items-center gap-1 text-xs text-[#cfc9b8] hover:text-[#e9e1d0] px-2.5 py-1.5 rounded-full border border-white/10 hover:border-white/30 transition-colors"
               title="Alterar senha de acesso"
             >
               <KeyRound className="w-3.5 h-3.5 text-[#8fa66a]" />
-              Alterar Senha
+              <span className="hidden sm:inline">Senha</span>
             </Link>
             <a
               href="/api/admin/registrations?action=csv"
-              className="inline-flex items-center gap-2 bg-[#8fa66a] text-[#072119] text-xs font-semibold px-4 py-2 min-h-[40px] rounded-full hover:bg-[#e9e1d0] transition-colors"
+              className="inline-flex items-center gap-1.5 bg-[#8fa66a] text-[#072119] text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-[#e9e1d0] transition-colors"
+              title="Exportar CSV"
             >
               <Download className="w-3.5 h-3.5" />
-              Exportar CSV
+              <span className="hidden sm:inline">CSV</span>
             </a>
             <button
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 text-xs text-[#cfc9b8] hover:text-[#e9e1d0] px-3 py-2 min-h-[40px] rounded-full border border-white/10 hover:border-white/30 transition-colors"
+              className="inline-flex items-center gap-1 text-xs text-[#cfc9b8] hover:text-[#e9e1d0] px-2.5 py-1.5 rounded-full border border-white/10 hover:border-white/30 transition-colors"
+              title="Sair"
             >
               <LogOut className="w-3.5 h-3.5" />
-              Sair
+              <span className="hidden sm:inline">Sair</span>
             </button>
           </div>
         </div>
 
-        {/* Navigation Tabs */}
-        <div className="max-w-7xl mx-auto px-5 flex flex-wrap gap-2 border-t border-white/10 pt-2.5 pb-3">
+        {/* Compact Horizontal Scrollable Tabs */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-5 flex items-center gap-1.5 overflow-x-auto border-t border-white/10 py-2">
           <button
             onClick={() => setActiveTab("registrations")}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full text-xs font-heading font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-heading font-semibold whitespace-nowrap transition-colors ${
               activeTab === "registrations"
                 ? "bg-[#8fa66a] text-[#072119]"
                 : "text-[#cfc9b8] bg-white/5 hover:bg-white/10"
             }`}
           >
-            <Users className="w-4 h-4 flex-shrink-0" />
-            <span>Inscritos & Lista de Espera</span>
+            <Users className="w-3.5 h-3.5 flex-shrink-0" />
+            <span>Inscritos</span>
           </button>
 
           <button
             onClick={() => setActiveTab("missions")}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full text-xs font-heading font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-heading font-semibold whitespace-nowrap transition-colors ${
               activeTab === "missions"
                 ? "bg-[#8fa66a] text-[#072119]"
                 : "text-[#cfc9b8] bg-white/5 hover:bg-white/10"
             }`}
           >
-            <Compass className="w-4 h-4 flex-shrink-0" />
-            <span>Missões & Expedições</span>
+            <Compass className="w-3.5 h-3.5 flex-shrink-0" />
+            <span>Missões</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab("store")}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-heading font-semibold whitespace-nowrap transition-colors ${
+              activeTab === "store"
+                ? "bg-[#8fa66a] text-[#072119]"
+                : "text-[#cfc9b8] bg-white/5 hover:bg-white/10"
+            }`}
+          >
+            <ShoppingBag className="w-3.5 h-3.5 flex-shrink-0" />
+            <span>Lojinha</span>
           </button>
 
           <button
             onClick={() => setActiveTab("coupons")}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full text-xs font-heading font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-heading font-semibold whitespace-nowrap transition-colors ${
               activeTab === "coupons"
                 ? "bg-[#8fa66a] text-[#072119]"
                 : "text-[#cfc9b8] bg-white/5 hover:bg-white/10"
             }`}
           >
-            <Ticket className="w-4 h-4 flex-shrink-0" />
-            <span>Cupons Pix</span>
+            <Ticket className="w-3.5 h-3.5 flex-shrink-0" />
+            <span>Cupons</span>
           </button>
 
           <button
             onClick={() => setActiveTab("forms")}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full text-xs font-heading font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-heading font-semibold whitespace-nowrap transition-colors ${
               activeTab === "forms"
                 ? "bg-[#8fa66a] text-[#072119]"
                 : "text-[#cfc9b8] bg-white/5 hover:bg-white/10"
             }`}
           >
-            <FileSpreadsheet className="w-4 h-4 flex-shrink-0" />
+            <FileSpreadsheet className="w-3.5 h-3.5 flex-shrink-0" />
             <span>Formulários</span>
           </button>
 
           <button
             onClick={() => setActiveTab("tutorial")}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full text-xs font-heading font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-heading font-semibold whitespace-nowrap transition-colors ${
               activeTab === "tutorial"
                 ? "bg-[#8fa66a] text-[#072119]"
                 : "text-[#cfc9b8] bg-white/5 hover:bg-white/10"
             }`}
           >
-            <BookOpen className="w-4 h-4 flex-shrink-0" />
-            <span>Guia de Uso</span>
+            <BookOpen className="w-3.5 h-3.5 flex-shrink-0" />
+            <span>Guia</span>
           </button>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto w-full px-5 py-8 flex-1 flex flex-col gap-8">
+      <main className="max-w-7xl mx-auto w-full px-4 sm:px-5 py-6 flex-1 flex flex-col gap-6">
         {activeTab === "missions" && <AdminMissionsPanel />}
+
+        {activeTab === "store" && <AdminStorePanel />}
 
         {activeTab === "coupons" && <AdminCouponsPanel />}
 

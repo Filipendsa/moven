@@ -7,7 +7,20 @@ import { publicEnv } from "@/shared/config/env";
 export class PixDirectGateway implements IPaymentGateway {
   readonly providerName = "PIX" as const;
 
+  private isSlotGuarantee(registration: Registration): boolean {
+    if (!registration.couponCode) return false;
+    return (
+      (registration.modality.type === "MISSION" &&
+        registration.amount.amountCents === 18000) ||
+      (registration.modality.type === "BOTH" &&
+        registration.amount.amountCents === 35000)
+    );
+  }
+
   private buildOfferMessage(registration: Registration): string {
+    if (this.isSlotGuarantee(registration)) {
+      return "Garantia de Vaga Missao Amazonas (R$ 180 + 6x R$ 380 Pix)";
+    }
     switch (registration.modality.type) {
       case "SCHOOL":
         return "Oferta de 100% para Escola de Missões";
@@ -44,6 +57,7 @@ export class PixDirectGateway implements IPaymentGateway {
       name: registration.fullName,
       pix_message: offerMessage,
       pix_code: payload ? payload.copyPasteCode : "",
+      guarantee: this.isSlotGuarantee(registration) ? "true" : "false",
     });
 
     if (registration.couponCode && registration.discountCents > 0) {

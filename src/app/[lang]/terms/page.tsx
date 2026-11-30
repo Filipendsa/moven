@@ -1,7 +1,26 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, FileText } from "lucide-react";
 import { isValidLocale, Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
+import { buildLocalizedMetadata } from "@/shared/seo/metadata";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const locale: Locale = isValidLocale(lang) ? lang : "pt";
+  const dict = getDictionary(locale);
+
+  return buildLocalizedMetadata({
+    locale,
+    path: "/terms",
+    title: dict.seo.termsTitle,
+    description: dict.seo.termsDescription,
+  });
+}
 
 export default async function TermsPage({
   params,

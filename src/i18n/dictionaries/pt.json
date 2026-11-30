@@ -10,6 +10,7 @@
     "dates": "Datas",
     "pricing": "Valores",
     "amazon": "Missão Amazonas",
+    "store": "Lojinha",
     "panel": "Área do Missionário",
     "enroll": "Inscrição",
     "openMenu": "Abrir menu",
@@ -23,10 +24,22 @@
     "ctaSecondary": "Inscrever na Missão Amazonas",
     "ctaCommunity": "Entrar na Comunidade",
     "stats": [
-      { "value": "29/11/2026", "label": "Aula inaugural, às 16h" },
-      { "value": "8 encontros", "label": "Quinzenais, aos domingos" },
-      { "value": "19 a 29/07/2027", "label": "Missão Amazonas" },
-      { "value": "28 vagas", "label": "Para a missão de barco" }
+      {
+        "value": "29/11/2026",
+        "label": "Aula inaugural, às 16h"
+      },
+      {
+        "value": "8 encontros",
+        "label": "Quinzenais, aos domingos"
+      },
+      {
+        "value": "19 a 29/07/2027",
+        "label": "Missão Amazonas"
+      },
+      {
+        "value": "28 vagas",
+        "label": "Para a missão de barco"
+      }
     ]
   },
   "about": {
@@ -41,9 +54,18 @@
     ],
     "biblicalTitle": "Base bíblica",
     "verses": [
-      { "ref": "2 Coríntios 5:14", "text": "O amor de Cristo nos impulsiona." },
-      { "ref": "João 13:34-35", "text": "O amor é a marca dos discípulos de Jesus." },
-      { "ref": "Mateus 28:19", "text": "Somos chamados a ir e fazer discípulos." }
+      {
+        "ref": "2 Coríntios 5:14",
+        "text": "O amor de Cristo nos impulsiona."
+      },
+      {
+        "ref": "João 13:34-35",
+        "text": "O amor é a marca dos discípulos de Jesus."
+      },
+      {
+        "ref": "Mateus 28:19",
+        "text": "Somos chamados a ir e fazer discípulos."
+      }
     ]
   },
   "school": {
@@ -51,7 +73,7 @@
     "subtitle": "Aulas 100% presenciais (sem modalidade online). De novembro a junho, você aprende a servir na prática: cada encontro tem 30 minutos de prática missionária e dois blocos de teoria e prática.",
     "howItWorksTitle": "Como funciona",
     "howItWorks": [
-      "Aulas 100% presenciais — 8 encontros quinzenais, aos domingos, das 16h às 18h30",
+      "Aulas 100% presenciais — encontros quinzenais, aos domingos, das 16h às 19h",
       "Retiro, visita de choque cultural e formatura",
       "7 ações voluntárias em grupo nos domingos sem aula",
       "Estudo bíblico, Pequeno Grupo e atividades missionárias pessoais",
@@ -72,9 +94,18 @@
     ],
     "certTitle": "Critérios para Certificação",
     "certItems": [
-      { "value": "70%", "label": "da nota total" },
-      { "value": "80%", "label": "de presença nas aulas e atividades" },
-      { "value": "Presencial", "label": "Aulas 100% presenciais e leitura do livro Passaporte para a Missão" }
+      {
+        "value": "70%",
+        "label": "da nota total"
+      },
+      {
+        "value": "80%",
+        "label": "de presença nas aulas e atividades"
+      },
+      {
+        "value": "Presencial",
+        "label": "Aulas 100% presenciais e leitura do livro Passaporte para a Missão"
+      }
     ]
   },
   "dates": {
@@ -82,16 +113,68 @@
     "subtitle": "Do lançamento ao culto de retorno, em nove meses.",
     "scheduleNotice": "Aviso: O planejamento e as datas das aulas podem sofrer alterações, mas qualquer mudança será comunicada com antecedência.",
     "items": [
-      { "date": "14/11/2026", "title": "Lançamento no culto de sábado", "desc": "Inscrições abertas na saída do culto", "highlight": true },
-      { "date": "29/11/2026", "title": "Aula inaugural, às 16h", "desc": "Encontro 1", "highlight": true },
-      { "date": "13/12/2026", "title": "Encontro 2" },
-      { "date": "14/12 a 16/01", "title": "Pausa de fim de ano", "desc": "Leitura do livro Passaporte para a Missão e ação de Natal (20/12)" },
-      { "date": "17/01 a 04/04/2027", "title": "Encontros 3 a 8", "desc": "17/01, 31/01, 14/02, 28/02, 14/03 e 04/04" },
-      { "date": "30/04 a 02/05", "title": "Retiro de comunhão e consagração" },
-      { "date": "16/05/2027", "title": "Visita de choque cultural", "desc": "Mesquita e comunidade árabe" },
-      { "date": "12/06/2027", "title": "Formatura e culto de envio", "highlight": true },
-      { "date": "19 a 29/07/2027", "title": "Missão Amazonas", "desc": "10 dias de serviço de barco pelas comunidades ribeirinhas", "highlight": true },
-      { "date": "07/08/2027", "title": "Culto de retorno", "desc": "Relatório, fotos e testemunhos" }
+      {
+        "date": "14/11/2026",
+        "title": "Lançamento no culto de sábado",
+        "desc": "Inscrições abertas na saída do culto",
+        "highlight": true
+      },
+      {
+        "date": "29/11/2026",
+        "title": "Aula inaugural (Encontro 1), das 16h às 19h · Pr. Rafa da Cunha",
+        "desc": "Teórica: Porque você é necessário / Porque você precisa ser um missionário · Prática: DBS (Estudo Bíblico por Descoberta)",
+        "highlight": true
+      },
+      {
+        "date": "13/12/2026",
+        "title": "Encontro 2, das 16h às 19h · Pr. Vinícius Caetano",
+        "desc": "Teórica: Sou um missionário porque creio / Fazendo a coisa certa pelos motivos certos · Prática: Como dar estudo bíblico"
+      },
+      {
+        "date": "27/12 a 06/02/2027",
+        "title": "Férias / Pausa de fim de ano",
+        "desc": "Recesso entre dezembro e início de fevereiro"
+      },
+      {
+        "date": "07/02/2027",
+        "title": "Encontro 3, das 16h às 19h · Pr. Alídio e Pr. Patrick Ferreira",
+        "desc": "Pr. Alídio — Teoria: Abrindo a lata · Prática: Arrecadação | Pr. Patrick Ferreira — Teoria: Entendendo o que é a cultura"
+      },
+      {
+        "date": "21/02/2027",
+        "title": "Encontro 4, das 16h às 19h · Pr. Robson Meira e Pr. Rafael Cunha",
+        "desc": "Teórica: Vença seus estereótipos / Modelo encarnacional de contextualização (Pr. Robson Meira) · Prática: Evangelismo (Pr. Rafael Cunha)"
+      },
+      {
+        "date": "07/03/2027",
+        "title": "Encontro 5, das 16h às 19h · Dr. Pablo Canalis e Dr. Albert",
+        "desc": "Teórica: Saúde mental (Dr. Pablo Canalis) · Teórica: Primeiros socorros (Dr. Albert) · Prática: DBS (debates)"
+      },
+      {
+        "date": "30/04 a 02/05",
+        "title": "Retiro de comunhão e consagração"
+      },
+      {
+        "date": "16/05/2027",
+        "title": "Visita de choque cultural",
+        "desc": "Mesquita e comunidade árabe"
+      },
+      {
+        "date": "12/06/2027",
+        "title": "Formatura e culto de envio",
+        "highlight": true
+      },
+      {
+        "date": "19 a 29/07/2027",
+        "title": "Missão Amazonas",
+        "desc": "10 dias de serviço de barco pelas comunidades ribeirinhas",
+        "highlight": true
+      },
+      {
+        "date": "07/08/2027",
+        "title": "Culto de retorno",
+        "desc": "Relatório, fotos e testemunhos"
+      }
     ]
   },
   "pricing": {
@@ -258,7 +341,11 @@
     "duplicateCpfDesc": "Permitimos apenas uma inscrição por CPF. Entre na Área do Missionário (com seu e-mail e os 4 últimos dígitos do CPF) para acompanhar sua aprovação, conferir o método de pagamento escolhido e alterar sua camisa ou missão.",
     "goToPanelCta": "Entrar na Área do Missionário",
     "alreadyEnrolledPrompt": "Já realizou sua inscrição?",
-    "alreadyEnrolledLink": "Acessar Área do Missionário"
+    "alreadyEnrolledLink": "Acessar painel",
+    "slotGuaranteeTitle": "Campanha Garantia de Vaga · Pix Parcelado (Mato Grosso)",
+    "slotGuaranteeEntryNote": "Entrada fixa de R$ 180,00 no Pix hoje para garantir sua vaga na Missão Amazonas (no Combo, inclui R$ 170,00 da Escola).",
+    "slotGuaranteeInstallmentsNote": "Saldo restante: 6 parcelas de R$ 380,00 via Pix parcelado.",
+    "slotGuaranteeRulesNote": "Modalidade exclusiva via Pix · 1 resgate por CPF · Sem devolução: o valor de R$ 180,00 da garantia de vaga não é reembolsável em caso de desistência."
   },
   "success": {
     "waitlistTitle": "Você está na Lista de Espera!",
@@ -293,6 +380,8 @@
     "checkoutFallbackNote": "Você será direcionado para o checkout. Caso não abra automaticamente, fale com a liderança pelo WhatsApp.",
     "talkLeadership": "Falar com a liderança no WhatsApp",
     "whatsappInitialMsg": "Olá! Acabei de fazer meu cadastro no MOVEN.",
+    "guaranteeBoxTitle": "Garantia de Vaga · Pix Parcelado (Mato Grosso)",
+    "guaranteeBoxBody": "Ao pagar esta entrada via Pix, sua vaga na Missão Amazonas fica garantida. O saldo restante será quitado em 6x de R$ 380,00 via Pix. Atenção: o valor da garantia de vaga (R$ 180,00) não possui devolução.",
     "goToPanelCta": "Acompanhar na Área do Missionário",
     "backHome": "Voltar para o site do MOVEN"
   },
@@ -370,6 +459,90 @@
     "lookupAnotherCpf": "Entrar com outra conta",
     "newEnrollmentCta": "Ainda não tem inscrição? Fazer cadastro"
   },
+  "store": {
+    "backHome": "Voltar ao Início",
+    "badge": "Lojinha Oficial · Pix Direto",
+    "title": "Lojinha MOVEN",
+    "subtitle": "Vista a missão! Adquira os produtos oficiais do MOVEN com pagamento rápido via Pix Direto.",
+    "loading": "Carregando produtos da lojinha...",
+    "empty": "Nenhum produto disponível no momento.",
+    "likeButton": "Curtir",
+    "likedLabel": "Curtido",
+    "likesSuffix": "curtidas",
+    "reviewsCountSuffix": "avaliações",
+    "sizeLabel": "Tamanho da Camisa *",
+    "quantityLabel": "Quantidade",
+    "pixOnlyBadge": "Pagamento exclusivo via Pix Direto",
+    "buyerTitle": "Seus dados para o pedido Pix",
+    "nameLabel": "Nome Completo *",
+    "namePlaceholder": "Ex: Gabriel Santos",
+    "emailLabel": "E-mail *",
+    "emailPlaceholder": "seuemail@exemplo.com",
+    "phoneLabel": "WhatsApp *",
+    "phonePlaceholder": "(11) 98765-4321",
+    "buyPixButton": "Gerar Pix para Comprar",
+    "generatingPix": "Gerando Pix...",
+    "pixSuccessTitle": "Pedido Pix Gerado!",
+    "protocolLabel": "Protocolo",
+    "copyPixCode": "Copiar Pix Copia e Cola",
+    "copied": "Copiado",
+    "sendReceiptWhatsapp": "Enviar Comprovante no WhatsApp",
+    "newOrderButton": "Fazer outro pedido",
+    "reviewsTitle": "Avaliações e Comentários",
+    "leaveReviewTitle": "Deixe sua avaliação",
+    "ratingLabel": "Sua nota:",
+    "reviewNamePlaceholder": "Seu nome",
+    "reviewCommentPlaceholder": "Conte o que achou do produto...",
+    "publishReview": "Publicar Avaliação",
+    "publishingReview": "Publicando...",
+    "reviewPublished": "Avaliação publicada! Obrigado.",
+    "reviewThanksTitle": "Muito obrigado pela sua avaliação!",
+    "reviewThanksBody": "Sua opinião fortalece a missão do MOVEN e ajuda outros missionários!",
+    "reviewAuthorRequired": "Informe seu nome (mínimo 2 letras).",
+    "reviewCommentRequired": "Escreva um comentário (mínimo 3 letras).",
+    "noReviewsYet": "Ainda não há avaliações para este produto. Seja o primeiro!",
+    "prevPhoto": "Foto anterior",
+    "nextPhoto": "Próxima foto",
+    "highlightsTitle": "Destaques & Campanhas",
+    "viewProductCta": "Ver detalhes",
+    "couponHighlightBadge": "Cupom Ativo",
+    "copyCouponCta": "Copiar código",
+    "searchPlaceholder": "Buscar produto...",
+    "filterAll": "Todos",
+    "filterShirts": "Camisas / Tamanhos",
+    "filterOthers": "Outros",
+    "sortFeatured": "Destaques",
+    "sortLowestPrice": "Menor preço",
+    "sortHighestPrice": "Maior preço",
+    "sortMostLiked": "Mais curtidos",
+    "addToCart": "Adicionar ao Carrinho",
+    "addedToCart": "Adicionado!",
+    "buyNow": "Comprar Agora",
+    "cartTitle": "Seu Carrinho",
+    "cartEmpty": "Seu carrinho está vazio.",
+    "cartSubtotal": "Total do Pedido",
+    "goToCheckout": "Ir para o Pagamento (Pix)",
+    "stepCart": "Carrinho",
+    "stepDetails": "Seus Dados",
+    "stepPix": "Pagamento Pix",
+    "backToCart": "Voltar ao Carrinho",
+    "continueToPix": "Gerar Pix do Pedido",
+    "clearAndClose": "Concluir e Fechar",
+    "navHome": "Início",
+    "navShop": "Loja",
+    "navWishlist": "Favoritos",
+    "navCart": "Carrinho",
+    "navProfile": "Perfil",
+    "wishlistEmpty": "Você ainda não favoritou nenhum produto. Toque no coração para salvar!",
+    "recommendedTitle": "Produtos Recomendados",
+    "seeAll": "Ver todos",
+    "toastAddedToCart": "Adicionado ao carrinho!",
+    "toastViewCart": "Ver carrinho",
+    "toastFavorited": "Salvo nos favoritos",
+    "toastUnfavorited": "Removido dos favoritos",
+    "toastCouponCopied": "Cupom copiado!",
+    "toastPixCopied": "Código Pix copiado!"
+  },
   "privacy": {
     "backHome": "Voltar ao Início",
     "title": "Política de Privacidade e Proteção de Dados (LGPD)",
@@ -437,5 +610,15 @@
     "requiredFieldError": "Preencha a pergunta obrigatória:",
     "invalidEmailError": "Informe um e-mail válido em:",
     "invalidPhoneError": "Informe um telefone válido em:"
+  },
+  "seo": {
+    "storeTitle": "Lojinha Oficial MOVEN",
+    "storeDescription": "Camisetas oficiais, itens missionários e campanhas do MOVEN · Núcleo de Missões UNASP-HT com pagamento rápido via Pix.",
+    "enrollmentTitle": "Inscrições · Escola de Missões e Missão Amazonas 2027",
+    "enrollmentDescription": "Faça sua inscrição na Escola de Missões 2026 e Missão Amazonas 2027 do MOVEN (Igreja UNASP-HT).",
+    "privacyTitle": "Política de Privacidade e LGPD",
+    "privacyDescription": "Saiba como o MOVEN (Núcleo de Missões UNASP-HT) protege e utiliza seus dados em conformidade com a LGPD.",
+    "termsTitle": "Termos de Uso e Condições",
+    "termsDescription": "Termos de participação da Escola de Missões e Missão Amazonas 2027 do MOVEN · Igreja UNASP-HT."
   }
 }

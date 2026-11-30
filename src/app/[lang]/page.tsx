@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { MessageCircle, ShieldCheck, Compass, Users } from "lucide-react";
@@ -5,10 +6,37 @@ import InstagramIcon from "@/components/common/InstagramIcon";
 import VisitorTracker from "@/components/common/VisitorTracker";
 import MissionsShowcase from "@/components/missions/MissionsShowcase";
 import Navbar from "@/components/common/Navbar";
+import Footer from "@/components/common/Footer";
+import HeroBackgroundVideo from "@/components/common/HeroBackgroundVideo";
+import JsonLd from "@/components/seo/JsonLd";
 import { isValidLocale, Locale, formatBrl } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
-import { publicEnv, buildPoweredByYesodeUrl } from "@/shared/config/env";
-import { APP_VERSION, APP_VERSION_LABEL } from "@/shared/config/version";
+import { publicEnv } from "@/shared/config/env";
+import { buildLocalizedMetadata } from "@/shared/seo/metadata";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const locale: Locale = isValidLocale(lang) ? lang : "pt";
+  const dict = getDictionary(locale);
+
+  return buildLocalizedMetadata({
+    locale,
+    path: "",
+    title: dict.metadata.title,
+    description: dict.metadata.description,
+    keywords: [
+      "MOVEN",
+      "Núcleo de Missões UNASP-HT",
+      "Escola de Missões",
+      "Missão Amazonas 2027",
+      "Salva-Vidas Amazônia",
+    ],
+  });
+}
 
 export default async function HomePage({
   params,
@@ -21,21 +49,90 @@ export default async function HomePage({
 
   const whatsappCommunityUrl = publicEnv.communityWhatsappGroupUrl;
   const instagramUrl = publicEnv.instagramUrl;
+  const baseUrl = publicEnv.appUrl.replace(/\/+$/, "");
+
+  const homeSchemas = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: "MOVEN · Núcleo de Missões · Igreja UNASP-HT",
+      url: `${baseUrl}/${locale}`,
+      logo: `${baseUrl}/images/moven-logo.jpg`,
+      sameAs: [instagramUrl],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "MOVEN · Núcleo de Missões",
+      url: baseUrl,
+      inLanguage: ["pt-BR", "es", "en"],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      name: dict.school.title,
+      description: dict.school.subtitle,
+      provider: {
+        "@type": "Organization",
+        name: "MOVEN · Igreja UNASP-HT",
+      },
+      offers: {
+        "@type": "Offer",
+        price: "170.00",
+        priceCurrency: "BRL",
+        url: `${baseUrl}/${locale}/enrollment?modality=SCHOOL`,
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      name: "Missão Amazonas 2027 · MOVEN",
+      startDate: "2027-07-19",
+      endDate: "2027-07-29",
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      eventStatus: "https://schema.org/EventScheduled",
+      location: {
+        "@type": "Place",
+        name: "Amazônia / Manaus, AM",
+      },
+      organizer: {
+        "@type": "Organization",
+        name: "MOVEN · Igreja UNASP-HT",
+        url: baseUrl,
+      },
+      offers: {
+        "@type": "Offer",
+        price: "2500.00",
+        priceCurrency: "BRL",
+        url: `${baseUrl}/${locale}/enrollment?modality=MISSION`,
+      },
+    },
+  ];
 
   return (
     <div className="flex flex-col min-h-screen">
+      <JsonLd data={homeSchemas} />
       {/* Fixed Navigation with Blur */}
       <Navbar />
 
       {/* Hero Section */}
-      <header className="bg-[#072119] text-[#e9e1d0] pt-12 pb-16 text-center border-b border-[#8fa66a]/20">
-        <div className="max-w-5xl mx-auto px-5">
+      <header className="relative overflow-hidden bg-[#072119] text-[#e9e1d0] pt-12 pb-16 text-center border-b border-[#8fa66a]/20">
+        {/* Layer 3: Background looping muted video */}
+        <HeroBackgroundVideo />
+        {/* Layer 2: MOVEN green overlay */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#072119]/45 via-[#072119]/55 to-[#072119]/75"
+        />
+
+        {/* Layer 1: Content */}
+        <div className="relative z-10 max-w-5xl mx-auto px-5">
           <div className="relative w-full max-w-[500px] h-48 mx-auto mb-4">
             <Image
               src="/images/moven-logo.jpg"
               alt="MOVEN · UNASP-HT"
               fill
-              className="object-contain"
+              className="object-contain mix-blend-lighten"
               priority
             />
           </div>
@@ -79,7 +176,7 @@ export default async function HomePage({
           {/* Key Facts */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-[1px] bg-[#e9e1d0]/20 rounded-2xl overflow-hidden border border-[#e9e1d0]/20 text-left">
             {dict.hero.stats.map((stat, idx) => (
-              <div key={idx} className="bg-[#072119] p-4 sm:p-5">
+              <div key={idx} className="bg-[#072119]/85 backdrop-blur-xs p-4 sm:p-5">
                 <b className="block text-xl sm:text-2xl font-heading text-[#8fa66a]">
                   {stat.value}
                 </b>
@@ -116,9 +213,8 @@ export default async function HomePage({
             {dict.about.verses.map((verse, idx) => (
               <div
                 key={idx}
-                className={`border-l-4 border-[var(--terra)] pl-4 ${
-                  idx < dict.about.verses.length - 1 ? "mb-4" : ""
-                }`}
+                className={`border-l-4 border-[var(--terra)] pl-4 ${idx < dict.about.verses.length - 1 ? "mb-4" : ""
+                  }`}
               >
                 <b className="block font-heading text-[var(--ink)]">
                   {verse.ref}
@@ -199,11 +295,10 @@ export default async function HomePage({
             {dict.dates.items.map((item, idx) => (
               <li key={idx} className="relative pl-6 sm:pl-8">
                 <span
-                  className={`absolute -left-[7px] top-1.5 rounded-full ${
-                    item.highlight
-                      ? "w-4 h-4 bg-[#8fa66a] -left-[9px] border-2 border-[var(--bg)]"
-                      : "w-3 h-3 bg-[var(--bg)] border-2 border-[#8fa66a]"
-                  }`}
+                  className={`absolute -left-[7px] top-1.5 rounded-full ${item.highlight
+                    ? "w-4 h-4 bg-[#8fa66a] -left-[9px] border-2 border-[var(--bg)]"
+                    : "w-3 h-3 bg-[var(--bg)] border-2 border-[#8fa66a]"
+                    }`}
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-1">
                   <span className="sm:col-span-3 font-heading font-semibold text-[var(--terra)] text-sm sm:text-base">
@@ -211,9 +306,8 @@ export default async function HomePage({
                   </span>
                   <div className="sm:col-span-9">
                     <span
-                      className={`block text-[var(--ink)] ${
-                        item.highlight ? "font-bold text-lg" : "font-medium"
-                      }`}
+                      className={`block text-[var(--ink)] ${item.highlight ? "font-bold text-lg" : "font-medium"
+                        }`}
                     >
                       {item.title}
                     </span>
@@ -407,67 +501,7 @@ export default async function HomePage({
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#072119] text-[#cfc9b8] py-8 border-t border-[#8fa66a]/20 text-center text-sm">
-        <div className="max-w-5xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-center sm:text-left">
-            <div className="font-semibold text-[#e9e1d0]">
-              {dict.footer.brand}
-            </div>
-            <div className="text-xs text-[#cfc9b8]/80">
-              {dict.footer.tagline}
-            </div>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
-            <a
-              href={instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 hover:text-[#8fa66a] transition-colors"
-            >
-              <InstagramIcon className="w-3.5 h-3.5" />
-              {dict.footer.instagram}
-            </a>
-            <span>•</span>
-            <Link
-              href={`/${locale}/privacy`}
-              className="hover:text-[#8fa66a] transition-colors"
-            >
-              {dict.footer.privacy}
-            </Link>
-            <span>•</span>
-            <Link
-              href={`/${locale}/terms`}
-              className="hover:text-[#8fa66a] transition-colors"
-            >
-              {dict.footer.terms}
-            </Link>
-            <span>•</span>
-            <Link
-              href="/admin/login"
-              className="hover:text-[#8fa66a] transition-colors opacity-70 hover:opacity-100"
-            >
-              {dict.footer.admin}
-            </Link>
-          </div>
-        </div>
-        <div className="max-w-5xl mx-auto px-5 mt-6 pt-4 border-t border-white/10 text-xs text-[#cfc9b8]/70 flex flex-wrap items-center justify-center gap-2">
-          <span>
-            {dict.footer.poweredBy}{" "}
-            <a
-              href={buildPoweredByYesodeUrl("footer")}
-              target="_blank"
-              rel="noopener"
-              className="text-[#8fa66a] font-semibold hover:underline"
-            >
-              Yesode
-            </a>
-          </span>
-          <span>•</span>
-          <span className="font-mono text-[11px] opacity-80" title={APP_VERSION_LABEL}>
-            v{APP_VERSION}
-          </span>
-        </div>
-      </footer>
-    </div>
+      <Footer />
+    </div >
   );
 }

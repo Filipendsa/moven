@@ -4,7 +4,7 @@ import {
   ManageFormsUseCase,
   FormLifecycleAction,
 } from "@/modules/forms/application/use-cases/ManageFormsUseCase";
-import { serializeForm } from "../route";
+import { serializeForm } from "@/modules/forms/application/serializeForm";
 
 const formRepo = new SupabaseFormRepository();
 const manageForms = new ManageFormsUseCase(formRepo);

@@ -16,6 +16,7 @@ export interface CreateCouponInput {
   applicableScope?: CouponScope;
   maxUses?: number | null;
   expiresAt?: string | null;
+  showInStore?: boolean;
 }
 
 export class ManageCouponsUseCase {
@@ -50,6 +51,7 @@ export class ManageCouponsUseCase {
       applicableScope: input.applicableScope || "SCHOOL_AND_COMBO",
       maxUses: input.maxUses,
       expiresAt,
+      showInStore: Boolean(input.showInStore),
     });
 
     if (!couponResult.success) {
@@ -70,6 +72,20 @@ export class ManageCouponsUseCase {
     }
 
     coupon.toggleActive(isActive);
+    await this.couponRepo.save(coupon);
+    return Result.ok(coupon);
+  }
+
+  async toggleShowInStore(
+    id: string,
+    showInStore: boolean
+  ): Promise<Result<DiscountCoupon, Error>> {
+    const coupon = await this.couponRepo.findById(id);
+    if (!coupon) {
+      return Result.fail(new Error("Cupom não encontrado."));
+    }
+
+    coupon.toggleShowInStore(showInStore);
     await this.couponRepo.save(coupon);
     return Result.ok(coupon);
   }

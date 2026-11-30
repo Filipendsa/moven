@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/git-version.mjs --write",
     "dev": "next dev",
     "prebuild": "node scripts/git-version.mjs --write",
     "build": "next build",
