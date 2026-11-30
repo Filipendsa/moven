@@ -7,7 +7,7 @@ import MissionsShowcase from "@/components/missions/MissionsShowcase";
 import Navbar from "@/components/common/Navbar";
 import { isValidLocale, Locale, formatBrl } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
-import { publicEnv } from "@/shared/config/env";
+import { publicEnv, buildPoweredByYesodeUrl } from "@/shared/config/env";
 import { APP_VERSION, APP_VERSION_LABEL } from "@/shared/config/version";
 
 export default async function HomePage({
@@ -454,9 +454,9 @@ export default async function HomePage({
           <span>
             {dict.footer.poweredBy}{" "}
             <a
-              href={publicEnv.poweredByUrl}
+              href={buildPoweredByYesodeUrl("footer")}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener"
               className="text-[#8fa66a] font-semibold hover:underline"
             >
               Yesode

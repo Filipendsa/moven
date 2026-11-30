@@ -86,6 +86,27 @@ export const publicEnv = {
   },
 };
 
+export function buildPoweredByYesodeUrl(
+  placement: "footer" | "admin_support" = "footer"
+): string {
+  const base = publicEnv.poweredByUrl.trim();
+  const ref =
+    placement === "admin_support"
+      ? "powered_by_moven_admin"
+      : "powered_by_moven";
+  try {
+    const url = new URL(base);
+    url.searchParams.set("utm_source", "moven");
+    url.searchParams.set("utm_medium", "powered_by");
+    url.searchParams.set("utm_campaign", placement);
+    url.searchParams.set("ref", ref);
+    return url.toString();
+  } catch {
+    const sep = base.includes("?") ? "&" : "?";
+    return `${base}${sep}utm_source=moven&utm_medium=powered_by&utm_campaign=${placement}&ref=${ref}`;
+  }
+}
+
 export const serverEnv = {
   get supabaseSecretKey(): string {
     const key =

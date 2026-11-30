@@ -1,6 +1,6 @@
 "use client";
 
-import { publicEnv } from "@/shared/config/env";
+import { publicEnv, buildPoweredByYesodeUrl } from "@/shared/config/env";
 import {
   BookOpen,
   Anchor,
@@ -121,9 +121,9 @@ export default function AdminTutorialPanel() {
           <span>
             Dúvidas técnicas? Suporte{" "}
             <a
-              href={publicEnv.poweredByUrl}
+              href={buildPoweredByYesodeUrl("admin_support")}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener"
               className="underline hover:text-[#8fa66a]"
             >
               Yesode
