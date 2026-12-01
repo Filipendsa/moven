@@ -5,7 +5,7 @@ import { ModalityType } from "@/modules/enrollment/domain/value-objects/Enrollme
 
 export type CouponKind = "SINGLE_USE" | "CAMPAIGN";
 export type DiscountType = "FIXED_AMOUNT" | "PERCENTAGE" | "SLOT_GUARANTEE";
-export type CouponScope = "SCHOOL" | "SCHOOL_AND_COMBO" | "ALL";
+export type CouponScope = "SCHOOL" | "SCHOOL_AND_COMBO" | "MISSION" | "ALL";
 
 export interface DiscountCouponProps {
   code: string;
@@ -115,6 +115,9 @@ export class DiscountCoupon extends Entity<DiscountCouponProps> {
       return modality === "MISSION" || modality === "BOTH";
     }
     if (this.props.applicableScope === "ALL") return true;
+    if (this.props.applicableScope === "MISSION") {
+      return modality === "MISSION";
+    }
     if (this.props.applicableScope === "SCHOOL_AND_COMBO") {
       return modality === "SCHOOL" || modality === "BOTH";
     }
@@ -153,7 +156,9 @@ export class DiscountCoupon extends Entity<DiscountCouponProps> {
             ? "O cupom de Garantia de Vaga é válido apenas para a Missão Amazonas (Missão ou Combo)."
             : this.props.applicableScope === "SCHOOL"
               ? "Este cupom é válido apenas para a Escola de Missões."
-              : "Este cupom não se aplica à modalidade selecionada."
+              : this.props.applicableScope === "MISSION"
+                ? "Este cupom é válido apenas para as Missões."
+                : "Este cupom não se aplica à modalidade selecionada."
         )
       );
     }
@@ -197,7 +202,8 @@ export class DiscountCoupon extends Entity<DiscountCouponProps> {
     }
 
     const discountableBaseCents =
-      this.props.applicableScope === "ALL"
+      this.props.applicableScope === "ALL" ||
+      this.props.applicableScope === "MISSION"
         ? totalBasePrice.amountCents
         : modality === "BOTH"
           ? Math.min(SCHOOL_PRICE_CENTS, totalBasePrice.amountCents)
@@ -288,7 +294,10 @@ export class DiscountCoupon extends Entity<DiscountCouponProps> {
           );
         }
         const scope = input.applicableScope || "SCHOOL_AND_COMBO";
-        if (scope !== "ALL" && input.discountValue > SCHOOL_PRICE_CENTS) {
+        if (
+          (scope === "SCHOOL" || scope === "SCHOOL_AND_COMBO") &&
+          input.discountValue > SCHOOL_PRICE_CENTS
+        ) {
           return Result.fail(
             new Error("O desconto máximo para a Escola de Missões é de R$ 170,00 (100%).")
           );

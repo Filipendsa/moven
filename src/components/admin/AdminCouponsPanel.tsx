@@ -22,7 +22,7 @@ interface AdminCouponDto {
   kind: "SINGLE_USE" | "CAMPAIGN";
   discountType: "FIXED_AMOUNT" | "PERCENTAGE" | "SLOT_GUARANTEE";
   discountValue: number;
-  applicableScope: "SCHOOL" | "SCHOOL_AND_COMBO" | "ALL";
+  applicableScope: "SCHOOL" | "SCHOOL_AND_COMBO" | "MISSION" | "ALL";
   maxUses: number | null;
   currentUses: number;
   expiresAt: string | null;
@@ -45,6 +45,7 @@ interface RedemptionDto {
 const SCOPE_LABELS: Record<AdminCouponDto["applicableScope"], string> = {
   SCHOOL: "Somente Escola (R$ 170)",
   SCHOOL_AND_COMBO: "Escola + Combo (desconta na Escola)",
+  MISSION: "Somente Missões (qualquer missão)",
   ALL: "Todas as Modalidades (Pix)",
 };
 
@@ -360,14 +361,22 @@ return (
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider mb-1">
                   {discountType === "FIXED_AMOUNT"
-                    ? "Valor do Desconto (R$ 1,00 a R$ 170,00) *"
+                    ? applicableScope === "MISSION" || applicableScope === "ALL"
+                      ? "Valor do Desconto (mín. R$ 1,00) *"
+                      : "Valor do Desconto (R$ 1,00 a R$ 170,00) *"
                     : "Porcentagem de Desconto (1% a 100%) *"}
                 </label>
                 <input
                   type="number"
                   required
                   min={1}
-                  max={discountType === "PERCENTAGE" ? 100 : 170}
+                  max={
+                    discountType === "PERCENTAGE"
+                      ? 100
+                      : applicableScope === "MISSION" || applicableScope === "ALL"
+                        ? 10000
+                        : 170
+                  }
                   step={discountType === "FIXED_AMOUNT" ? "0.01" : "1"}
                   value={discountAmountInput}
                   onChange={(e) => setDiscountAmountInput(e.target.value)}
@@ -393,6 +402,7 @@ return (
                     Escola de Missões e Combo (desconta na Escola)
                   </option>
                   <option value="SCHOOL">Somente Escola de Missões (R$ 170)</option>
+                  <option value="MISSION">Somente Missões (qualquer missão)</option>
                   <option value="ALL">Todas as Modalidades no Pix</option>
                 </select>
               </div>
