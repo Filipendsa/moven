@@ -29,6 +29,7 @@ import { CheckoutResult } from "@/modules/billing/domain/ports/IPaymentGateway";
 import { PublicMissionDto } from "@/components/missions/MissionsShowcase";
 import { publicEnv } from "@/shared/config/env";
 import ShirtSizeSelector from "./ShirtSizeSelector";
+import { ThemeToggle } from "@/components/theme";
 
 interface ParticipantRegistrationView {
   id: string;
@@ -55,6 +56,9 @@ interface ParticipantRegistrationView {
   createdAt: string;
   updatedAt: string;
 }
+
+const INPUT_CLASS =
+  "w-full min-h-[44px] bg-surface border border-line-strong rounded-xl px-4 py-2.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/70 focus:outline-none focus:border-moven-primary dark:focus:border-moven-olive transition-colors";
 
 export default function ParticipantPanel() {
   const searchParams = useSearchParams();
@@ -315,13 +319,13 @@ export default function ParticipantPanel() {
     switch (reg.paymentStatus) {
       case "PAID":
         return (
-          <div className="p-5 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 flex items-start gap-3.5">
-            <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
+          <div className="p-5 rounded-2xl bg-status-success/12 border border-status-success/35 flex items-start gap-3.5">
+            <CheckCircle2 className="w-6 h-6 text-status-success flex-shrink-0 mt-0.5" />
             <div>
-              <h2 className="font-heading font-bold text-base sm:text-lg text-emerald-800 dark:text-emerald-300">
+              <h2 className="font-heading font-bold text-base sm:text-lg text-status-success">
                 {t.statusApprovedTitle}
               </h2>
-              <p className="text-xs sm:text-sm text-emerald-900/80 dark:text-emerald-200/85 mt-1">
+              <p className="text-xs sm:text-sm text-ink-secondary mt-1">
                 {t.statusApprovedDesc}
               </p>
             </div>
@@ -329,13 +333,13 @@ export default function ParticipantPanel() {
         );
       case "WAITLIST":
         return (
-          <div className="p-5 rounded-2xl bg-purple-500/15 border border-purple-500/35 flex items-start gap-3.5">
-            <Clock className="w-6 h-6 text-purple-600 dark:text-purple-400 flex-shrink-0 mt-0.5" />
+          <div className="p-5 rounded-2xl bg-moven-secondary/12 border border-moven-secondary/35 dark:bg-moven-blue/12 dark:border-moven-blue/35 flex items-start gap-3.5">
+            <Clock className="w-6 h-6 text-moven-secondary dark:text-moven-blue flex-shrink-0 mt-0.5" />
             <div>
-              <h2 className="font-heading font-bold text-base sm:text-lg text-purple-900 dark:text-purple-300">
+              <h2 className="font-heading font-bold text-base sm:text-lg text-moven-secondary dark:text-moven-blue">
                 {t.statusWaitlistTitle}
               </h2>
-              <p className="text-xs sm:text-sm text-purple-900/80 dark:text-purple-200/85 mt-1">
+              <p className="text-xs sm:text-sm text-ink-secondary mt-1">
                 {t.statusWaitlistDesc}
               </p>
             </div>
@@ -343,13 +347,13 @@ export default function ParticipantPanel() {
         );
       case "CANCELED":
         return (
-          <div className="p-5 rounded-2xl bg-red-500/15 border border-red-500/35 flex items-start gap-3.5">
-            <XCircle className="w-6 h-6 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
+          <div className="p-5 rounded-2xl bg-status-danger/12 border border-status-danger/35 flex items-start gap-3.5">
+            <XCircle className="w-6 h-6 text-status-danger flex-shrink-0 mt-0.5" />
             <div>
-              <h2 className="font-heading font-bold text-base sm:text-lg text-red-800 dark:text-red-300">
+              <h2 className="font-heading font-bold text-base sm:text-lg text-status-danger">
                 {t.statusCanceledTitle}
               </h2>
-              <p className="text-xs sm:text-sm text-red-900/80 dark:text-red-200/85 mt-1">
+              <p className="text-xs sm:text-sm text-ink-secondary mt-1">
                 {t.statusCanceledDesc}
               </p>
             </div>
@@ -357,13 +361,13 @@ export default function ParticipantPanel() {
         );
       default:
         return (
-          <div className="p-5 rounded-2xl bg-amber-500/15 border border-amber-500/35 flex items-start gap-3.5">
-            <Clock className="w-6 h-6 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
+          <div className="p-5 rounded-2xl bg-status-warning/12 border border-status-warning/35 flex items-start gap-3.5">
+            <Clock className="w-6 h-6 text-status-warning flex-shrink-0 mt-0.5" />
             <div>
-              <h2 className="font-heading font-bold text-base sm:text-lg text-amber-900 dark:text-amber-300">
+              <h2 className="font-heading font-bold text-base sm:text-lg text-status-warning">
                 {t.statusPendingTitle}
               </h2>
-              <p className="text-xs sm:text-sm text-amber-900/85 dark:text-amber-200/85 mt-1">
+              <p className="text-xs sm:text-sm text-ink-secondary mt-1">
                 {t.statusPendingDesc}
               </p>
             </div>
@@ -404,40 +408,43 @@ export default function ParticipantPanel() {
     missions[0]?.id;
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] py-12 px-5 flex flex-col justify-center">
-      <div className="max-w-2xl mx-auto w-full bg-[var(--card)] p-7 sm:p-10 rounded-3xl border border-[var(--terra)]/20 shadow-2xl space-y-6">
+    <div className="min-h-screen bg-canvas text-ink py-10 px-4 sm:px-5 flex flex-col justify-center">
+      <div className="max-w-2xl mx-auto w-full bg-surface p-6 sm:p-10 rounded-3xl border border-line shadow-xl space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href={`/${locale}`}
-            className="inline-flex items-center gap-2 text-sm text-[var(--terra)] font-semibold hover:underline"
+            className="inline-flex items-center gap-2 min-h-[44px] text-sm text-moven-secondary dark:text-moven-blue font-semibold hover:underline"
           >
             <ArrowLeft className="w-4 h-4" /> {t.backHome}
           </Link>
 
-          <Link
-            href={`/${locale}/enrollment`}
-            className="text-xs font-semibold text-[#8fa66a] hover:underline"
-          >
-            {t.newEnrollmentCta}
-          </Link>
+          <div className="flex items-center gap-2.5">
+            <Link
+              href={`/${locale}/enrollment`}
+              className="text-xs font-semibold text-moven-olive-strong dark:text-moven-olive hover:underline"
+            >
+              {t.newEnrollmentCta}
+            </Link>
+            <ThemeToggle />
+          </div>
         </div>
 
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#8fa66a] mb-2">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-moven-olive-strong dark:text-moven-olive mb-2">
             <UserCheck className="w-4 h-4" />
             MOVEN
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-heading mb-2">
+          <h1 className="text-2xl sm:text-3xl font-bold font-heading mb-2 text-ink">
             {t.title}
           </h1>
-          <p className="text-sm text-[var(--mut)]">{t.subtitle}</p>
+          <p className="text-sm text-ink-muted">{t.subtitle}</p>
         </div>
 
         {/* Missionary Login Form (Email + Last 4 digits of CPF) */}
         <form onSubmit={handleSearchSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
             <div className="sm:col-span-8">
-              <label className="block text-xs font-semibold uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-ink-secondary">
                 {t.emailInputLabel}
               </label>
               <input
@@ -446,12 +453,12 @@ export default function ParticipantPanel() {
                 placeholder={t.emailInputPlaceholder}
                 value={emailInput}
                 onChange={(e) => setEmailInput(e.target.value)}
-                className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:border-[#8fa66a]"
+                className={INPUT_CLASS}
               />
             </div>
 
             <div className="sm:col-span-4">
-              <label className="block text-xs font-semibold uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-ink-secondary">
                 {t.cpfLast4Label}
               </label>
               <input
@@ -464,7 +471,7 @@ export default function ParticipantPanel() {
                 onChange={(e) =>
                   setCpfLast4Input(e.target.value.replace(/\D/g, "").slice(0, 4))
                 }
-                className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-4 py-2.5 text-base sm:text-sm font-mono tracking-widest text-center focus:outline-none focus:border-[#8fa66a]"
+                className={`${INPUT_CLASS} font-mono tracking-widest text-center`}
               />
             </div>
           </div>
@@ -472,7 +479,7 @@ export default function ParticipantPanel() {
           <button
             type="submit"
             disabled={searching}
-            className="w-full bg-[#8fa66a] hover:bg-[#8fa66a]/90 text-[#072119] font-heading font-bold px-6 py-3 rounded-xl transition-colors flex items-center justify-center gap-2 shadow-md disabled:opacity-50"
+            className="w-full min-h-[48px] bg-moven-primary hover:bg-moven-primary-hover text-moven-light dark:bg-moven-olive dark:hover:bg-[#9fb86b] dark:text-[#0B2422] font-heading font-bold px-6 py-3 rounded-xl transition-colors flex items-center justify-center gap-2 shadow-sm disabled:opacity-50 cursor-pointer"
           >
             {searching ? (
               <>
@@ -489,7 +496,10 @@ export default function ParticipantPanel() {
         </form>
 
         {errorMessage && (
-          <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-400 text-sm flex items-start gap-3">
+          <div
+            role="alert"
+            className="p-4 rounded-xl bg-status-danger/10 border border-status-danger/35 text-status-danger text-sm flex items-start gap-3"
+          >
             <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
             <span>{errorMessage}</span>
           </div>
@@ -501,78 +511,78 @@ export default function ParticipantPanel() {
             {renderStatusBanner(registration)}
 
             {/* Details Grid */}
-            <div className="bg-black/5 dark:bg-white/5 rounded-2xl border border-black/10 dark:border-white/10 p-5 space-y-4">
-              <div className="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-3">
-                <h3 className="font-heading font-bold text-base">
+            <div className="bg-surface-sunken rounded-2xl border border-line p-5 space-y-4">
+              <div className="flex items-center justify-between border-b border-line pb-3">
+                <h3 className="font-heading font-bold text-base text-ink">
                   {t.detailsTitle}
                 </h3>
-                <span className="font-mono text-xs bg-[#8fa66a]/20 text-[var(--ink)] px-2.5 py-1 rounded-full font-semibold">
+                <span className="font-mono text-xs bg-surface text-ink border border-line px-2.5 py-1 rounded-full font-semibold">
                   {t.protocolLabel}: #{registration.protocol}
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
                 <div>
-                  <span className="block text-xs text-[var(--mut)]">
+                  <span className="block text-xs text-ink-muted">
                     {t.participantLabel}
                   </span>
-                  <span className="font-semibold">{registration.fullName}</span>
+                  <span className="font-semibold text-ink">{registration.fullName}</span>
                 </div>
                 <div>
-                  <span className="block text-xs text-[var(--mut)]">
+                  <span className="block text-xs text-ink-muted">
                     {t.cpfDetailLabel}
                   </span>
-                  <span className="font-mono font-semibold">
+                  <span className="font-mono font-semibold text-ink">
                     {registration.cpfMasked}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-xs text-[var(--mut)]">
+                  <span className="block text-xs text-ink-muted">
                     {t.emailLabel}
                   </span>
-                  <span className="font-medium break-all">
+                  <span className="font-medium break-all text-ink">
                     {registration.email}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-xs text-[var(--mut)]">
+                  <span className="block text-xs text-ink-muted">
                     {t.phoneLabel}
                   </span>
-                  <span className="font-medium">
+                  <span className="font-medium text-ink">
                     {registration.phoneFormatted}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-xs text-[var(--mut)]">
+                  <span className="block text-xs text-ink-muted">
                     {t.modalityLabel}
                   </span>
-                  <span className="font-semibold">
+                  <span className="font-semibold text-ink">
                     {registration.modalityTitle}
                   </span>
                 </div>
                 {registration.missionTitle && (
                   <div>
-                    <span className="block text-xs text-[var(--mut)]">
+                    <span className="block text-xs text-ink-muted">
                       {t.missionLabel}
                     </span>
-                    <span className="font-semibold">
+                    <span className="font-semibold text-ink">
                       {registration.missionTitle}
                     </span>
                   </div>
                 )}
                 <div>
-                  <span className="block text-xs text-[var(--mut)]">
+                  <span className="block text-xs text-ink-muted">
                     {t.amountLabel}
                   </span>
-                  <span className="font-bold text-[#8fa66a]">
+                  <span className="font-bold text-moven-primary dark:text-moven-olive">
                     {registration.amountFormatted}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-xs text-[var(--mut)]">
+                  <span className="block text-xs text-ink-muted">
                     {t.dateLabel}
                   </span>
-                  <span className="font-medium">
+                  <span className="font-medium text-ink">
                     {new Date(registration.createdAt).toLocaleDateString(
                       locale === "pt"
                         ? "pt-BR"
@@ -584,10 +594,10 @@ export default function ParticipantPanel() {
                 </div>
                 {registration.birthDateFormatted && (
                   <div>
-                    <span className="block text-xs text-[var(--mut)]">
+                    <span className="block text-xs text-ink-muted">
                       {t.birthDateLabel}
                     </span>
-                    <span className="font-medium">
+                    <span className="font-medium text-ink">
                       {registration.birthDateFormatted}
                       {registration.age !== null
                         ? ` (${registration.age} ${t.birthDateYearsSuffix})`
@@ -602,15 +612,15 @@ export default function ParticipantPanel() {
             {!registration.birthDate && registration.paymentStatus !== "CANCELED" && (
               <form
                 onSubmit={handleSaveBirthDate}
-                className="p-5 rounded-2xl bg-amber-500/15 border-2 border-amber-500/40 space-y-3"
+                className="p-5 rounded-2xl bg-status-warning/12 border-2 border-status-warning/40 space-y-3"
               >
-                <div className="flex items-start gap-2.5 text-amber-950 dark:text-amber-200">
-                  <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5 text-amber-600 dark:text-amber-300" />
+                <div className="flex items-start gap-2.5 text-ink">
+                  <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5 text-status-warning" />
                   <div>
                     <h3 className="font-heading font-bold text-sm">
                       {t.birthDateMissingTitle}
                     </h3>
-                    <p className="text-xs opacity-90 mt-0.5">
+                    <p className="text-xs text-ink-secondary mt-0.5">
                       {t.birthDateMissingDesc}
                     </p>
                   </div>
@@ -622,12 +632,12 @@ export default function ParticipantPanel() {
                     max={new Date().toISOString().slice(0, 10)}
                     value={birthDateInput}
                     onChange={(e) => setBirthDateInput(e.target.value)}
-                    className="flex-1 bg-white/80 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3.5 py-2 text-base sm:text-sm focus:outline-none focus:border-[#8fa66a]"
+                    className={`flex-1 ${INPUT_CLASS}`}
                   />
                   <button
                     type="submit"
                     disabled={savingBirthDate || !birthDateInput}
-                    className="bg-[#072119] text-[#e9e1d0] hover:bg-[var(--terra)] font-heading font-bold text-xs px-5 py-2.5 rounded-xl transition-colors disabled:opacity-50"
+                    className="min-h-[44px] bg-moven-primary text-moven-light dark:bg-moven-olive dark:text-[#0B2422] hover:opacity-90 font-heading font-bold text-xs px-5 py-2.5 rounded-xl transition-opacity disabled:opacity-50 cursor-pointer"
                   >
                     {savingBirthDate ? t.birthDateSaving : t.birthDateSaveButton}
                   </button>
@@ -636,39 +646,39 @@ export default function ParticipantPanel() {
             )}
 
             {birthDateSuccessMessage && (
-              <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">
+              <div className="p-3.5 rounded-xl bg-status-success/12 border border-status-success/35 text-status-success text-xs flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
                 <span>{birthDateSuccessMessage}</span>
               </div>
             )}
 
             {/* Payment Method Card */}
-            <div className="bg-black/5 dark:bg-white/5 rounded-2xl border border-black/10 dark:border-white/10 p-5 space-y-4">
-              <div className="flex items-center gap-2 font-heading font-bold text-base">
+            <div className="bg-surface-sunken rounded-2xl border border-line p-5 space-y-4">
+              <div className="flex items-center gap-2 font-heading font-bold text-base text-ink">
                 {registration.paymentMethod === "PIX" ? (
-                  <QrCode className="w-5 h-5 text-[#8fa66a]" />
+                  <QrCode className="w-5 h-5 text-moven-primary dark:text-moven-olive" />
                 ) : (
-                  <CreditCard className="w-5 h-5 text-[#8fa66a]" />
+                  <CreditCard className="w-5 h-5 text-moven-primary dark:text-moven-olive" />
                 )}
                 <h3>{t.paymentTitle}</h3>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                 <div>
-                  <span className="block text-xs text-[var(--mut)]">
+                  <span className="block text-xs text-ink-muted">
                     {t.paymentMethodLabel}
                   </span>
-                  <span className="font-semibold">
+                  <span className="font-semibold text-ink">
                     {registration.paymentMethod === "PIX"
                       ? t.paymentMethodPix
                       : t.paymentMethodCard}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-xs text-[var(--mut)]">
+                  <span className="block text-xs text-ink-muted">
                     {t.paymentProviderLabel}
                   </span>
-                  <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-[#8fa66a]/20 inline-block mt-0.5">
+                  <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-surface border border-line text-ink inline-block mt-0.5">
                     {registration.paymentProvider}
                   </span>
                 </div>
@@ -680,7 +690,7 @@ export default function ParticipantPanel() {
                     (pendingCheckoutHref.startsWith("/") ? (
                       <Link
                         href={pendingCheckoutHref}
-                        className="flex-1 inline-flex items-center justify-center gap-2 bg-[#8fa66a] text-[#072119] font-heading font-bold py-2.5 px-4 rounded-xl hover:bg-[#8fa66a]/90 transition-colors text-xs sm:text-sm"
+                        className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 bg-moven-primary text-moven-light dark:bg-moven-olive dark:text-[#0B2422] font-heading font-bold py-2.5 px-4 rounded-xl hover:opacity-90 transition-opacity text-xs sm:text-sm"
                       >
                         <QrCode className="w-4 h-4" />
                         {registration.paymentMethod === "PIX"
@@ -692,7 +702,7 @@ export default function ParticipantPanel() {
                         href={pendingCheckoutHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-2 bg-[#8fa66a] text-[#072119] font-heading font-bold py-2.5 px-4 rounded-xl hover:bg-[#8fa66a]/90 transition-colors text-xs sm:text-sm"
+                        className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 bg-moven-primary text-moven-light dark:bg-moven-olive dark:text-[#0B2422] font-heading font-bold py-2.5 px-4 rounded-xl hover:opacity-90 transition-opacity text-xs sm:text-sm"
                       >
                         <ExternalLink className="w-4 h-4" />
                         {t.paymentActionCard}
@@ -703,9 +713,9 @@ export default function ParticipantPanel() {
                     href={treasuryWhatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-2 bg-[#072119] text-[#e9e1d0] font-heading font-semibold py-2.5 px-4 rounded-xl hover:bg-[var(--terra)] transition-colors text-xs sm:text-sm"
+                    className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 bg-surface text-ink border border-line-strong font-heading font-semibold py-2.5 px-4 rounded-xl hover:bg-line transition-colors text-xs sm:text-sm"
                   >
-                    <MessageCircle className="w-4 h-4 text-[#8fa66a]" />
+                    <MessageCircle className="w-4 h-4 text-moven-primary dark:text-moven-olive" />
                     {t.sendReceiptCta}
                   </a>
                 </div>
@@ -713,26 +723,28 @@ export default function ParticipantPanel() {
             </div>
 
             {/* Missions & Modality Management Card (only when NOT paid and NOT canceled) */}
-            <div className="bg-black/5 dark:bg-white/5 rounded-2xl border border-[#8fa66a]/30 p-5 space-y-4">
-              <div className="flex items-center gap-2 font-heading font-bold text-base">
-                <Compass className="w-5 h-5 text-[#8fa66a]" />
+            <div className="bg-surface-sunken rounded-2xl border border-line-strong p-5 space-y-4">
+              <div className="flex items-center gap-2 font-heading font-bold text-base text-ink">
+                <Compass className="w-5 h-5 text-moven-olive-strong dark:text-moven-olive" />
                 <h3>{t.missionManageTitle}</h3>
               </div>
 
               {missionSuccessMessage && (
-                <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2">
+                <div className="p-3 rounded-xl bg-status-success/12 border border-status-success/35 text-status-success text-xs font-semibold flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
                   <span>{missionSuccessMessage}</span>
                 </div>
               )}
 
               {registration.paymentStatus === "PAID" ? (
-                <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-3">
-                  <div className="flex items-start gap-2.5 text-amber-900 dark:text-amber-300">
-                    <Lock className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                <div className="p-4 rounded-xl bg-status-warning/10 border border-status-warning/30 space-y-3">
+                  <div className="flex items-start gap-2.5 text-ink">
+                    <Lock className="w-4 h-4 flex-shrink-0 mt-0.5 text-status-warning" />
                     <div>
-                      <p className="text-xs font-bold">{t.missionLockedPaidTitle}</p>
-                      <p className="text-xs mt-1 opacity-90">
+                      <p className="text-xs font-bold text-status-warning">
+                        {t.missionLockedPaidTitle}
+                      </p>
+                      <p className="text-xs mt-1 text-ink-secondary">
                         {t.missionLockedPaidDesc}
                       </p>
                     </div>
@@ -741,33 +753,33 @@ export default function ParticipantPanel() {
                     href={treasuryWhatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-[#072119] text-[#e9e1d0] font-heading font-semibold py-2 px-4 rounded-xl hover:bg-[var(--terra)] transition-colors text-xs"
+                    className="min-h-[40px] inline-flex items-center gap-2 bg-moven-primary text-moven-light dark:bg-moven-olive dark:text-[#0B2422] font-heading font-semibold py-2 px-4 rounded-xl hover:opacity-90 transition-opacity text-xs"
                   >
-                    <MessageCircle className="w-4 h-4 text-[#8fa66a]" />
+                    <MessageCircle className="w-4 h-4" />
                     {t.contactAdminCta}
                   </a>
                 </div>
               ) : registration.paymentStatus === "CANCELED" ? (
-                <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/25 text-xs text-red-700 dark:text-red-300 flex items-start gap-2.5">
+                <div className="p-4 rounded-xl bg-status-danger/10 border border-status-danger/25 text-xs text-status-danger flex items-start gap-2.5">
                   <Lock className="w-4 h-4 flex-shrink-0 mt-0.5" />
                   <span>{t.missionLockedCanceledDesc}</span>
                 </div>
               ) : canModifyMissions ? (
                 <div className="space-y-4">
-                  <p className="text-xs text-[var(--mut)]">
+                  <p className="text-xs text-ink-muted">
                     {t.missionManageDesc}
                   </p>
 
                   {missions.length > 0 && (
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider mb-1.5">
+                      <label className="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-ink-secondary">
                         {t.selectMissionLabel}
                       </label>
                       <select
                         value={targetMissionId || ""}
                         onChange={(e) => setSelectedMissionId(e.target.value)}
                         disabled={updatingMission || cancelingUnpaid}
-                        className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#8fa66a]"
+                        className={INPUT_CLASS}
                       >
                         {missions.map((m) => (
                           <option key={m.id} value={m.id}>
@@ -784,7 +796,7 @@ export default function ParticipantPanel() {
                         type="button"
                         disabled={updatingMission || !targetMissionId}
                         onClick={() => handleUpdateModality("BOTH", targetMissionId)}
-                        className="flex-1 inline-flex items-center justify-center gap-2 bg-[#8fa66a] hover:bg-[#8fa66a]/90 text-[#072119] font-heading font-bold py-2.5 px-4 rounded-xl transition-colors text-xs sm:text-sm disabled:opacity-50"
+                        className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 bg-moven-primary hover:bg-moven-primary-hover text-moven-light dark:bg-moven-olive dark:text-[#0B2422] font-heading font-bold py-2.5 px-4 rounded-xl transition-colors text-xs sm:text-sm disabled:opacity-50 cursor-pointer"
                       >
                         {updatingMission ? (
                           <Loader2 className="w-4 h-4 animate-spin" />
@@ -806,7 +818,7 @@ export default function ParticipantPanel() {
                               onClick={() =>
                                 handleUpdateModality("BOTH", targetMissionId)
                               }
-                              className="flex-1 inline-flex items-center justify-center gap-2 bg-[#8fa66a] hover:bg-[#8fa66a]/90 text-[#072119] font-heading font-bold py-2.5 px-4 rounded-xl transition-colors text-xs sm:text-sm disabled:opacity-50"
+                              className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 bg-moven-primary hover:bg-moven-primary-hover text-moven-light dark:bg-moven-olive dark:text-[#0B2422] font-heading font-bold py-2.5 px-4 rounded-xl transition-colors text-xs sm:text-sm disabled:opacity-50 cursor-pointer"
                             >
                               {updatingMission && (
                                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -818,7 +830,7 @@ export default function ParticipantPanel() {
                           type="button"
                           disabled={updatingMission}
                           onClick={() => handleUpdateModality("SCHOOL", undefined)}
-                          className="flex-1 inline-flex items-center justify-center gap-2 bg-amber-600/15 hover:bg-amber-600/25 text-amber-900 dark:text-amber-300 border border-amber-600/30 font-heading font-bold py-2.5 px-4 rounded-xl transition-colors text-xs sm:text-sm disabled:opacity-50"
+                          className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 bg-status-warning/15 hover:bg-status-warning/25 text-status-warning border border-status-warning/35 font-heading font-bold py-2.5 px-4 rounded-xl transition-colors text-xs sm:text-sm disabled:opacity-50 cursor-pointer"
                         >
                           {updatingMission ? (
                             <Loader2 className="w-4 h-4 animate-spin" />
@@ -838,7 +850,7 @@ export default function ParticipantPanel() {
                           onClick={() =>
                             handleUpdateModality("BOTH", targetMissionId)
                           }
-                          className="flex-1 inline-flex items-center justify-center gap-2 bg-[#8fa66a] hover:bg-[#8fa66a]/90 text-[#072119] font-heading font-bold py-2.5 px-4 rounded-xl transition-colors text-xs sm:text-sm disabled:opacity-50"
+                          className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 bg-moven-primary hover:bg-moven-primary-hover text-moven-light dark:bg-moven-olive dark:text-[#0B2422] font-heading font-bold py-2.5 px-4 rounded-xl transition-colors text-xs sm:text-sm disabled:opacity-50 cursor-pointer"
                         >
                           {updatingMission ? (
                             <Loader2 className="w-4 h-4 animate-spin" />
@@ -856,7 +868,7 @@ export default function ParticipantPanel() {
                               onClick={() =>
                                 handleUpdateModality("MISSION", targetMissionId)
                               }
-                              className="flex-1 inline-flex items-center justify-center gap-2 bg-[#072119] text-[#e9e1d0] hover:bg-[var(--terra)] font-heading font-bold py-2.5 px-4 rounded-xl transition-colors text-xs sm:text-sm disabled:opacity-50"
+                              className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 bg-moven-secondary text-moven-light hover:opacity-90 font-heading font-bold py-2.5 px-4 rounded-xl transition-opacity text-xs sm:text-sm disabled:opacity-50 cursor-pointer"
                             >
                               {t.switchMissionButton}
                             </button>
@@ -865,7 +877,7 @@ export default function ParticipantPanel() {
                           type="button"
                           disabled={updatingMission}
                           onClick={() => handleUpdateModality("SCHOOL", undefined)}
-                          className="flex-1 inline-flex items-center justify-center gap-2 bg-amber-600/15 hover:bg-amber-600/25 text-amber-900 dark:text-amber-300 border border-amber-600/30 font-heading font-bold py-2.5 px-4 rounded-xl transition-colors text-xs sm:text-sm disabled:opacity-50"
+                          className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 bg-status-warning/15 hover:bg-status-warning/25 text-status-warning border border-status-warning/35 font-heading font-bold py-2.5 px-4 rounded-xl transition-colors text-xs sm:text-sm disabled:opacity-50 cursor-pointer"
                         >
                           <Minus className="w-4 h-4" />
                           {t.removeMissionButton}
@@ -875,10 +887,12 @@ export default function ParticipantPanel() {
                   </div>
 
                   {/* Cancel unpaid enrollment */}
-                  <div className="pt-3 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="pt-3 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <p className="text-xs font-semibold">{t.cancelUnpaidTitle}</p>
-                      <p className="text-[11px] text-[var(--mut)]">
+                      <p className="text-xs font-semibold text-ink">
+                        {t.cancelUnpaidTitle}
+                      </p>
+                      <p className="text-[11px] text-ink-muted">
                         {t.cancelUnpaidDesc}
                       </p>
                     </div>
@@ -886,7 +900,7 @@ export default function ParticipantPanel() {
                       type="button"
                       disabled={cancelingUnpaid || updatingMission}
                       onClick={handleCancelUnpaid}
-                      className="inline-flex items-center justify-center gap-1.5 bg-red-500/15 hover:bg-red-500/25 text-red-700 dark:text-red-300 border border-red-500/30 font-heading font-bold py-2 px-4 rounded-xl transition-colors text-xs flex-shrink-0 disabled:opacity-50"
+                      className="min-h-[40px] inline-flex items-center justify-center gap-1.5 bg-status-danger/12 hover:bg-status-danger/20 text-status-danger border border-status-danger/35 font-heading font-bold py-2 px-4 rounded-xl transition-colors text-xs flex-shrink-0 disabled:opacity-50 cursor-pointer"
                     >
                       {cancelingUnpaid ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -901,22 +915,22 @@ export default function ParticipantPanel() {
             </div>
 
             {/* Shirt Size Editor Card */}
-            <div className="bg-black/5 dark:bg-white/5 rounded-2xl border border-[#8fa66a]/30 p-5 space-y-4">
+            <div className="bg-surface-sunken rounded-2xl border border-line-strong p-5 space-y-4">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <div className="flex items-center gap-2 font-heading font-bold text-base">
-                  <Shirt className="w-5 h-5 text-[#8fa66a]" />
+                <div className="flex items-center gap-2 font-heading font-bold text-base text-ink">
+                  <Shirt className="w-5 h-5 text-moven-olive-strong dark:text-moven-olive" />
                   <h3>{t.shirtTitle}</h3>
                 </div>
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#8fa66a]/20 text-[var(--ink)]">
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-surface border border-line text-ink">
                   {t.shirtCurrentLabel}{" "}
                   <strong className="font-mono">{registration.shirtSize}</strong>
                 </span>
               </div>
 
-              <p className="text-xs text-[var(--mut)]">{t.shirtDesc}</p>
+              <p className="text-xs text-ink-muted">{t.shirtDesc}</p>
 
               {registration.paymentStatus === "CANCELED" ? (
-                <p className="text-xs text-red-600 dark:text-red-400 font-medium">
+                <p className="text-xs text-status-danger font-medium">
                   {t.shirtCanceledNote}
                 </p>
               ) : (
@@ -931,7 +945,7 @@ export default function ParticipantPanel() {
                   />
 
                   {shirtSuccessMessage && (
-                    <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2">
+                    <div className="p-3 rounded-xl bg-status-success/12 border border-status-success/35 text-status-success text-xs font-semibold flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
                       <span>{shirtSuccessMessage}</span>
                     </div>
@@ -945,7 +959,7 @@ export default function ParticipantPanel() {
                       !selectedShirtSize ||
                       selectedShirtSize === registration.shirtSize
                     }
-                    className="w-full sm:w-auto bg-[#072119] hover:bg-[var(--terra)] text-[#e9e1d0] font-heading font-bold py-2.5 px-6 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="w-full sm:w-auto min-h-[44px] bg-moven-primary hover:bg-moven-primary-hover text-moven-light dark:bg-moven-olive dark:text-[#0B2422] font-heading font-bold py-2.5 px-6 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     {savingShirt ? (
                       <>
@@ -971,7 +985,7 @@ export default function ParticipantPanel() {
                   setShirtSuccessMessage(null);
                   setMissionSuccessMessage(null);
                 }}
-                className="text-xs text-[var(--mut)] hover:text-[var(--ink)] underline"
+                className="text-xs text-ink-muted hover:text-ink underline cursor-pointer"
               >
                 {t.lookupAnotherCpf}
               </button>

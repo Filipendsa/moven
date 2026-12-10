@@ -89,7 +89,7 @@ export class SupabaseStoreRepository implements IStoreRepository {
         description:
           "Camisa oficial do MOVEN · Núcleo de Missões UNASP-HT. Tecido confortável, estampa exclusiva da primeira turma e acabamento premium para você vestir a missão no dia a dia.",
         price_cents: 7000,
-        images: ["/images/moven-logo.jpg"],
+        images: ["/images/moven-logo.png"],
         has_sizes: true,
         likes_count: 0,
         is_active: true,
@@ -112,7 +112,7 @@ export class SupabaseStoreRepository implements IStoreRepository {
         title: row.title,
         description: row.description,
         price,
-        images: Array.isArray(row.images) && row.images.length > 0 ? row.images : ["/images/moven-logo.jpg"],
+        images: Array.isArray(row.images) && row.images.length > 0 ? row.images : ["/images/moven-logo.png"],
         hasSizes: Boolean(row.has_sizes),
         likesCount: Number(row.likes_count || 0),
         isActive: Boolean(row.is_active),

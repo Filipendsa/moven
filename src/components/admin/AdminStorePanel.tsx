@@ -217,8 +217,8 @@ export default function AdminStorePanel() {
 
   if (loading) {
     return (
-      <div className="py-12 text-center text-sm text-[var(--mut)] flex items-center justify-center gap-2">
-        <Loader2 className="w-5 h-5 animate-spin text-[#8fa66a]" />
+      <div className="py-12 text-center text-sm text-ink-muted flex items-center justify-center gap-2">
+        <Loader2 className="w-5 h-5 animate-spin text-moven-olive-strong dark:text-moven-olive" />
         Carregando Lojinha...
       </div>
     );
@@ -230,10 +230,10 @@ export default function AdminStorePanel() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-xl font-bold font-heading flex items-center gap-2">
-            <ShoppingBag className="w-5 h-5 text-[#8fa66a]" />
+            <ShoppingBag className="w-5 h-5 text-moven-olive-strong dark:text-moven-olive" />
             Produtos da Lojinha (Pix)
           </h2>
-          <p className="text-xs text-[var(--mut)]">
+          <p className="text-xs text-ink-muted">
             Cadastre produtos, valores, descrições e fotos para o carrossel.
           </p>
         </div>
@@ -243,7 +243,7 @@ export default function AdminStorePanel() {
             resetForm();
             setShowForm(true);
           }}
-          className="inline-flex items-center gap-1.5 bg-[#8fa66a] text-[#072119] font-heading font-bold text-xs px-4 py-2.5 rounded-full hover:bg-[#e9e1d0] transition-colors"
+          className="inline-flex items-center gap-1.5 bg-moven-olive text-[#0B2422] font-heading font-bold text-xs px-4 py-2.5 rounded-full hover:bg-moven-light transition-colors"
         >
           <Plus className="w-4 h-4" />
           Adicionar Produto
@@ -254,14 +254,14 @@ export default function AdminStorePanel() {
       {showForm && (
         <form
           onSubmit={handleSaveProduct}
-          className="bg-[var(--card)] border border-[#8fa66a]/30 rounded-2xl p-5 space-y-4 shadow-md"
+          className="bg-surface border border-moven-primary dark:border-moven-olive/30 rounded-2xl p-5 space-y-4 shadow-md"
         >
           <div className="flex items-center justify-between">
             <h3 className="font-heading font-bold text-base">
               {editingId ? "Editar Produto" : "Novo Produto"}
             </h3>
             <button type="button" onClick={resetForm}>
-              <X className="w-5 h-5 text-[var(--mut)]" />
+              <X className="w-5 h-5 text-ink-muted" />
             </button>
           </div>
 
@@ -327,7 +327,7 @@ export default function AdminStorePanel() {
               >
                 Adicionar URL
               </button>
-              <label className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#8fa66a]/20 text-xs font-semibold cursor-pointer hover:bg-[#8fa66a]/30">
+              <label className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-moven-olive/20 text-xs font-semibold cursor-pointer hover:bg-moven-olive/30">
                 <ImagePlus className="w-4 h-4" />
                 Upload Foto
                 <input
@@ -373,7 +373,7 @@ export default function AdminStorePanel() {
                 type="checkbox"
                 checked={hasSizes}
                 onChange={(e) => setHasSizes(e.target.checked)}
-                className="accent-[#8fa66a]"
+                className="accent-moven-primary dark:accent-moven-olive"
               />
               Possui tamanhos (PP a XG)
             </label>
@@ -382,7 +382,7 @@ export default function AdminStorePanel() {
                 type="checkbox"
                 checked={isActive}
                 onChange={(e) => setIsActive(e.target.checked)}
-                className="accent-[#8fa66a]"
+                className="accent-moven-primary dark:accent-moven-olive"
               />
               Visível na lojinha
             </label>
@@ -391,7 +391,7 @@ export default function AdminStorePanel() {
           <button
             type="submit"
             disabled={saving}
-            className="bg-[#072119] text-[#e9e1d0] font-heading font-bold text-xs px-6 py-2.5 rounded-full hover:bg-[var(--terra)] transition-colors disabled:opacity-50"
+            className="bg-moven-primary dark:bg-[#071917] text-moven-light font-heading font-bold text-xs px-6 py-2.5 rounded-full hover:opacity-90 transition-colors disabled:opacity-50"
           >
             {saving ? "Salvando..." : "Salvar Produto"}
           </button>
@@ -403,25 +403,25 @@ export default function AdminStorePanel() {
         {products.map((p) => (
           <div
             key={p.id}
-            className="bg-[var(--card)] border border-[var(--terra)]/20 rounded-2xl p-4 flex gap-4 items-start"
+            className="bg-surface border border-line rounded-2xl p-4 flex gap-4 items-start"
           >
             <img
-              src={p.images[0] || "/images/moven-logo.jpg"}
+              src={p.images[0] || "/images/moven-logo.png"}
               alt={p.title}
               className="w-20 h-20 rounded-xl object-cover flex-shrink-0 border border-black/10"
             />
             <div className="flex-1 min-w-0 space-y-1">
               <div className="flex items-start justify-between gap-2">
                 <h4 className="font-bold text-sm truncate">{p.title}</h4>
-                <span className="font-bold text-xs text-[#8fa66a] whitespace-nowrap">
+                <span className="font-bold text-xs text-moven-olive-strong dark:text-moven-olive whitespace-nowrap">
                   {p.priceFormatted}
                 </span>
               </div>
-              <p className="text-xs text-[var(--mut)] line-clamp-2">
+              <p className="text-xs text-ink-muted line-clamp-2">
                 {p.description}
               </p>
               <div className="flex items-center justify-between pt-2">
-                <span className="text-[11px] text-[var(--mut)]">
+                <span className="text-[11px] text-ink-muted">
                   {p.images.length} foto(s) · {p.likesCount} curtida(s)
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -454,7 +454,7 @@ export default function AdminStorePanel() {
           Pedidos da Lojinha ({orders.length})
         </h3>
         {orders.length === 0 ? (
-          <p className="text-xs text-[var(--mut)]">
+          <p className="text-xs text-ink-muted">
             Nenhum pedido realizado na lojinha ainda.
           </p>
         ) : (
@@ -462,14 +462,14 @@ export default function AdminStorePanel() {
             {orders.map((o) => (
               <div
                 key={o.id}
-                className="bg-[var(--card)] border border-[var(--terra)]/20 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs"
+                className="bg-surface border border-line rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs"
               >
                 <div>
                   <div className="font-bold text-sm">
                     {o.buyerName} ·{" "}
-                    <span className="text-[#8fa66a]">{o.amountFormatted}</span>
+                    <span className="text-moven-olive-strong dark:text-moven-olive">{o.amountFormatted}</span>
                   </div>
-                  <div className="text-[var(--mut)]">
+                  <div className="text-ink-muted">
                     #{o.protocol} · {o.productTitle}
                     {o.shirtSize ? ` (${o.shirtSize})` : ""} × {o.quantity} ·{" "}
                     {o.buyerPhoneFormatted}
@@ -518,14 +518,14 @@ export default function AdminStorePanel() {
             {reviews.map((r) => (
               <div
                 key={r.id}
-                className="bg-[var(--card)] border border-black/10 dark:border-white/10 rounded-xl p-3 flex items-center justify-between gap-3 text-xs"
+                className="bg-surface border border-black/10 dark:border-white/10 rounded-xl p-3 flex items-center justify-between gap-3 text-xs"
               >
                 <div>
                   <span className="font-bold">{r.authorName}</span>{" "}
                   <span className="inline-flex items-center gap-0.5 text-amber-500 ml-1">
                     <Star className="w-3 h-3 fill-amber-500" /> {r.rating}
                   </span>
-                  <p className="text-[var(--mut)] mt-0.5">{r.comment}</p>
+                  <p className="text-ink-muted mt-0.5">{r.comment}</p>
                 </div>
                 <button
                   type="button"
@@ -551,7 +551,7 @@ export default function AdminStorePanel() {
             {reviewEvents.map((ev) => (
               <div
                 key={ev.id}
-                className="bg-[var(--card)] border border-black/10 dark:border-white/10 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 text-xs"
+                className="bg-surface border border-black/10 dark:border-white/10 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 text-xs"
               >
                 <div className="space-y-0.5 min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -574,11 +574,11 @@ export default function AdminStorePanel() {
                         ? "Falhou"
                         : "Pendente"}
                     </span>
-                    <span className="text-[10px] text-[var(--mut)]">
+                    <span className="text-[10px] text-ink-muted">
                       Tentativas: {ev.attempts}
                     </span>
                   </div>
-                  <p className="text-[var(--mut)]">{ev.comment}</p>
+                  <p className="text-ink-muted">{ev.comment}</p>
                   {ev.errorMessage && (
                     <p className="text-[11px] text-red-600 dark:text-red-400">
                       Erro: {ev.errorMessage}
@@ -606,7 +606,7 @@ export default function AdminStorePanel() {
                         setRepublishingId(null);
                       }
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#072119] text-[#e9e1d0] font-bold hover:bg-[#8fa66a] hover:text-[#072119] transition-colors disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-moven-primary dark:bg-[#071917] text-moven-light font-bold hover:bg-moven-olive hover:text-[#0B2422] transition-colors disabled:opacity-50"
                   >
                     {republishingId === ev.id ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />

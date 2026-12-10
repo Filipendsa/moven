@@ -51,7 +51,7 @@ export default async function StorePage({
       name: dict.seo.storeTitle,
       description: dict.seo.storeDescription,
       url: `${baseUrl}/${locale}/store`,
-      image: `${baseUrl}/images/moven-logo.jpg`,
+      image: `${baseUrl}/images/moven-logo.png`,
       currenciesAccepted: "BRL",
       paymentAccepted: "Pix",
     },
@@ -78,13 +78,13 @@ export default async function StorePage({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#faf8f3]">
-          <Loader2 className="w-8 h-8 animate-spin text-[#8fa66a]" />
+        <div className="min-h-screen flex items-center justify-center bg-canvas">
+          <Loader2 className="w-8 h-8 animate-spin text-moven-primary dark:text-moven-olive" />
         </div>
       }
     >
       <JsonLd data={storeJsonLd} />
-      <div className="flex flex-col min-h-screen">
+      <div className="flex flex-col min-h-screen bg-canvas text-ink">
         <Navbar />
         <main className="flex-1">
           <StoreShowcase />

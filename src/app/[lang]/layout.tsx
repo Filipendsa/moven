@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { locales, isValidLocale, Locale } from "@/i18n/config";
@@ -24,7 +25,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function LangLayout({
+async function LangShell({
   children,
   params,
 }: {
@@ -44,5 +45,19 @@ export default async function LangLayout({
       {children}
       <CookieConsentBanner />
     </DictionaryProvider>
+  );
+}
+
+export default function LangLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ lang: string }>;
+}) {
+  return (
+    <Suspense fallback={null}>
+      <LangShell params={params}>{children}</LangShell>
+    </Suspense>
   );
 }

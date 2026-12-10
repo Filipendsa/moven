@@ -18,6 +18,7 @@ import { ShirtSizeType } from "@/modules/enrollment/domain/value-objects/ShirtSi
 import { Skeleton } from "@/components/ui/Skeleton";
 import ProgressiveImage from "@/components/ui/ProgressiveImage";
 import { useToast } from "@/components/ui/ToastProvider";
+import { ThemeToggle } from "@/components/theme";
 import {
   CartItem,
   StoreHighlightDto,
@@ -219,7 +220,7 @@ export default function StoreShowcase() {
             key,
             productId: product.id,
             title: product.title,
-            image: product.images[0] || "/images/moven-logo.jpg",
+            image: product.images[0] || "/images/moven-logo.png",
             priceCents: product.priceCents,
             shirtSize,
             quantity,
@@ -325,7 +326,7 @@ export default function StoreShowcase() {
   const wishlistCount = Object.values(likedIds).filter(Boolean).length;
 
   return (
-    <div className="bg-[#faf8f3] text-[#072119] pt-5 pb-12 px-4 sm:px-6">
+    <div className="bg-canvas text-ink pt-5 pb-12 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto space-y-5 sm:space-y-6">
         {/* App-Style Top Bar */}
         <header className="flex items-center justify-between gap-3">
@@ -333,40 +334,42 @@ export default function StoreShowcase() {
             <Link
               href={`/${locale}`}
               aria-label={t.backHome}
-              className="w-10 h-10 flex-shrink-0 rounded-full bg-white border border-[#e9e1d0] flex items-center justify-center text-[#072119] hover:border-[#8fa66a] transition-colors shadow-2xs"
+              className="w-11 h-11 flex-shrink-0 rounded-full bg-surface border border-line flex items-center justify-center text-ink hover:border-line-strong transition-colors shadow-2xs"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
             <div className="min-w-0">
-              <h1 className="text-lg sm:text-2xl font-extrabold font-heading tracking-tight text-[#072119] leading-none truncate">
+              <h1 className="text-lg sm:text-2xl font-extrabold font-heading tracking-tight text-ink leading-none truncate">
                 MOVEN STORE
               </h1>
-              <p className="text-[11px] sm:text-xs text-[#5b6a5f] mt-0.5 truncate">
+              <p className="text-[11px] sm:text-xs text-ink-muted mt-0.5 truncate">
                 {t.subtitle}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2 flex-shrink-0">
+            <ThemeToggle className="hidden sm:inline-flex" />
+
             <button
               type="button"
               onClick={() =>
                 setActiveTab((prev) => (prev === "WISHLIST" ? "SHOP" : "WISHLIST"))
               }
               aria-label={t.navWishlist}
-              className={`hidden sm:inline-flex relative w-10 h-10 rounded-full border items-center justify-center transition-colors ${
+              className={`hidden sm:inline-flex relative w-11 h-11 rounded-full border items-center justify-center transition-colors cursor-pointer ${
                 activeTab === "WISHLIST"
-                  ? "bg-[#8fa66a] border-[#8fa66a] text-[#072119]"
-                  : "bg-white border-[#e9e1d0] text-[#072119] hover:border-[#8fa66a]"
+                  ? "bg-moven-primary border-moven-primary text-moven-light dark:bg-moven-olive dark:border-moven-olive dark:text-[#0B2422]"
+                  : "bg-surface border-line text-ink hover:border-line-strong"
               }`}
             >
               <Heart
                 className={`w-4 h-4 ${
-                  activeTab === "WISHLIST" ? "fill-[#072119]" : ""
+                  activeTab === "WISHLIST" ? "fill-current" : ""
                 }`}
               />
               {wishlistCount > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#d9483b] text-white text-[10px] font-bold flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-status-danger text-white text-[10px] font-bold flex items-center justify-center">
                   {wishlistCount}
                 </span>
               )}
@@ -376,11 +379,11 @@ export default function StoreShowcase() {
               type="button"
               onClick={() => setCartOpen(true)}
               aria-label={t.cartTitle}
-              className="relative w-10 h-10 rounded-full bg-white border border-[#e9e1d0] hover:border-[#8fa66a] text-[#072119] flex items-center justify-center transition-colors shadow-2xs"
+              className="relative w-11 h-11 rounded-full bg-surface border border-line hover:border-line-strong text-ink flex items-center justify-center transition-colors shadow-2xs cursor-pointer"
             >
               <ShoppingCart className="w-4 h-4" />
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#8fa66a] text-[#072119] font-mono text-[10px] font-bold flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-moven-olive text-[#0B2422] font-mono text-[10px] font-bold flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
@@ -389,25 +392,25 @@ export default function StoreShowcase() {
             <Link
               href={`/${locale}/missionary`}
               aria-label={t.navProfile}
-              className="hidden sm:inline-flex w-10 h-10 rounded-full bg-[#072119] text-[#faf8f3] items-center justify-center hover:bg-[#12302a] transition-colors"
+              className="hidden sm:inline-flex w-11 h-11 rounded-full bg-moven-primary text-moven-light dark:bg-moven-olive dark:text-[#0B2422] items-center justify-center hover:opacity-90 transition-opacity"
             >
-              <User className="w-4 h-4 text-[#8fa66a]" />
+              <User className="w-4 h-4" />
             </Link>
           </div>
         </header>
 
         {/* Pill Search Bar + Filter Toggle */}
         <div className="relative flex items-center gap-2.5">
-          <div className="flex-1 flex items-center bg-white border border-[#e9e1d0] rounded-full pl-4 pr-1.5 py-1.5 shadow-2xs focus-within:border-[#8fa66a] transition-colors">
-            <Search className="w-4 h-4 text-[#5b6a5f] flex-shrink-0 mr-2.5" />
+          <div className="flex-1 flex items-center bg-surface border border-line rounded-full pl-4 pr-1.5 py-1.5 shadow-2xs focus-within:border-moven-primary dark:focus-within:border-moven-olive transition-colors">
+            <Search className="w-4 h-4 text-ink-muted flex-shrink-0 mr-2.5" />
             <input
               type="text"
               placeholder={t.searchPlaceholder}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-transparent text-sm text-[#072119] placeholder:text-[#5b6a5f] focus:outline-none"
+              className="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
             />
-            <span className="w-8 h-8 rounded-full bg-[#8fa66a] text-[#072119] flex items-center justify-center flex-shrink-0">
+            <span className="w-8 h-8 rounded-full bg-moven-primary text-moven-light dark:bg-moven-olive dark:text-[#0B2422] flex items-center justify-center flex-shrink-0">
               <Search className="w-4 h-4" />
             </span>
           </div>
@@ -416,17 +419,17 @@ export default function StoreShowcase() {
             type="button"
             onClick={() => setShowSortMenu((prev) => !prev)}
             aria-label="Sort options"
-            className={`w-11 h-11 rounded-full border flex items-center justify-center transition-colors shadow-2xs flex-shrink-0 ${
+            className={`w-11 h-11 rounded-full border flex items-center justify-center transition-colors shadow-2xs flex-shrink-0 cursor-pointer ${
               showSortMenu || sortBy !== "FEATURED"
-                ? "bg-[#072119] border-[#072119] text-[#faf8f3]"
-                : "bg-white border-[#e9e1d0] text-[#072119] hover:border-[#8fa66a]"
+                ? "bg-moven-primary border-moven-primary text-moven-light dark:bg-moven-olive dark:border-moven-olive dark:text-[#0B2422]"
+                : "bg-surface border-line text-ink hover:border-line-strong"
             }`}
           >
             <SlidersHorizontal className="w-4 h-4" />
           </button>
 
           {showSortMenu && (
-            <div className="absolute right-0 top-13 z-30 w-48 bg-white rounded-2xl border border-[#e9e1d0] shadow-xl p-1.5 space-y-0.5">
+            <div className="absolute right-0 top-13 z-30 w-48 bg-surface rounded-2xl border border-line shadow-xl p-1.5 space-y-0.5">
               {(
                 [
                   { id: "FEATURED", label: t.sortFeatured },
@@ -442,10 +445,10 @@ export default function StoreShowcase() {
                     setSortBy(opt.id);
                     setShowSortMenu(false);
                   }}
-                  className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
+                  className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                     sortBy === opt.id
-                      ? "bg-[#8fa66a] text-[#072119]"
-                      : "text-[#072119] hover:bg-[#f4efe3]"
+                      ? "bg-moven-primary text-moven-light dark:bg-moven-olive dark:text-[#0B2422]"
+                      : "text-ink hover:bg-surface-sunken"
                   }`}
                 >
                   {opt.label}
@@ -468,10 +471,10 @@ export default function StoreShowcase() {
               key={chip.id}
               type="button"
               onClick={() => setCategoryFilter(chip.id)}
-              className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+              className={`min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                 categoryFilter === chip.id
-                  ? "bg-[#8fa66a] text-[#072119] font-bold shadow-2xs"
-                  : "bg-white text-[#5b6a5f] border border-[#e9e1d0] hover:border-[#8fa66a]"
+                  ? "bg-moven-primary text-moven-light dark:bg-moven-olive dark:text-[#0B2422] font-bold shadow-2xs"
+                  : "bg-surface text-ink-muted border border-line hover:border-line-strong"
               }`}
             >
               {chip.label}
@@ -492,14 +495,14 @@ export default function StoreShowcase() {
 
         {/* Section Title Row */}
         <div className="flex items-center justify-between pt-1">
-          <h2 className="font-heading font-bold text-base sm:text-lg text-[#072119]">
+          <h2 className="font-heading font-bold text-base sm:text-lg text-ink">
             {activeTab === "WISHLIST" ? t.navWishlist : t.recommendedTitle}
           </h2>
           {activeTab === "WISHLIST" ? (
             <button
               type="button"
               onClick={() => setActiveTab("SHOP")}
-              className="text-xs font-semibold text-[#7b5a40] hover:underline"
+              className="text-xs font-semibold text-moven-secondary dark:text-moven-blue hover:underline cursor-pointer"
             >
               {t.seeAll} ›
             </button>
@@ -510,14 +513,14 @@ export default function StoreShowcase() {
                 setCategoryFilter("ALL");
                 setSearchQuery("");
               }}
-              className="text-xs font-semibold text-[#5b6a5f] hover:text-[#072119]"
+              className="text-xs font-semibold text-ink-muted hover:text-ink cursor-pointer"
             >
               {t.seeAll} ›
             </button>
           )}
         </div>
 
-        {/* Product Catalog Grid (2-col mobile app style) */}
+        {/* Product Catalog Grid */}
         {loading ? (
           <div
             aria-busy="true"
@@ -527,7 +530,7 @@ export default function StoreShowcase() {
             {Array.from({ length: 4 }).map((_, i) => (
               <div
                 key={i}
-                className="bg-white rounded-[24px] border border-[#e9e1d0] p-2.5 sm:p-3 space-y-3"
+                className="bg-surface rounded-[24px] border border-line p-2.5 sm:p-3 space-y-3"
               >
                 <Skeleton className="aspect-square rounded-[18px]" />
                 <div className="space-y-2 px-1">
@@ -542,7 +545,7 @@ export default function StoreShowcase() {
             ))}
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="bg-white p-10 rounded-[24px] border border-[#e9e1d0] text-center text-sm text-[#5b6a5f]">
+          <div className="bg-surface p-10 rounded-[24px] border border-line text-center text-sm text-ink-muted">
             {activeTab === "WISHLIST" ? t.wishlistEmpty : t.empty}
           </div>
         ) : (
@@ -554,11 +557,11 @@ export default function StoreShowcase() {
                 <div
                   key={p.id}
                   onClick={() => setDetailProductId(p.id)}
-                  className="cursor-pointer bg-white rounded-[24px] border border-[#e9e1d0] p-2.5 sm:p-3 shadow-2xs hover:shadow-lg active:scale-[0.98] transition-all flex flex-col justify-between group"
+                  className="cursor-pointer bg-surface rounded-[24px] border border-line p-2.5 sm:p-3 shadow-2xs hover:shadow-lg active:scale-[0.98] transition-all flex flex-col justify-between group"
                 >
-                  <div className="aspect-square rounded-[18px] bg-[#f4efe3] relative overflow-hidden">
+                  <div className="aspect-square rounded-[18px] bg-surface-sunken relative overflow-hidden">
                     <ProgressiveImage
-                      src={p.images[0] || "/images/moven-logo.jpg"}
+                      src={p.images[0] || "/images/moven-logo.png"}
                       alt={p.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
@@ -569,11 +572,11 @@ export default function StoreShowcase() {
                         e.stopPropagation();
                         handleToggleFavorite(p.id);
                       }}
-                      className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs text-[#072119] flex items-center justify-center shadow-xs hover:scale-110 active:scale-90 transition-transform"
+                      className="absolute top-2 right-2 w-9 h-9 rounded-full bg-surface/90 backdrop-blur-xs text-ink flex items-center justify-center shadow-xs hover:scale-110 active:scale-90 transition-transform cursor-pointer"
                     >
                       <Heart
                         className={`w-4 h-4 ${
-                          isFav ? "fill-[#d9483b] text-[#d9483b]" : ""
+                          isFav ? "fill-status-danger text-status-danger" : ""
                         }`}
                       />
                     </button>
@@ -581,12 +584,12 @@ export default function StoreShowcase() {
 
                   <div className="pt-2.5 px-1 space-y-1 flex-1 flex flex-col justify-between">
                     <div>
-                      <h3 className="font-heading font-bold text-sm sm:text-base text-[#072119] line-clamp-1">
+                      <h3 className="font-heading font-bold text-sm sm:text-base text-ink line-clamp-1">
                         {p.title}
                       </h3>
-                      <div className="flex items-center gap-1 text-[11px] sm:text-xs text-[#5b6a5f] mt-0.5">
+                      <div className="flex items-center gap-1 text-[11px] sm:text-xs text-ink-muted mt-0.5">
                         <Star className="w-3 h-3 fill-amber-500 text-amber-500 flex-shrink-0" />
-                        <span className="font-semibold text-[#072119]">
+                        <span className="font-semibold text-ink">
                           {p.averageRating}
                         </span>
                         <span>({p.reviewCount})</span>
@@ -594,17 +597,17 @@ export default function StoreShowcase() {
                     </div>
 
                     <div className="flex items-center justify-between pt-2">
-                      <span className="font-heading font-extrabold text-sm sm:text-base text-[#072119]">
+                      <span className="font-heading font-extrabold text-sm sm:text-base text-ink">
                         {formatBrl(p.priceCents, locale)}
                       </span>
                       <button
                         type="button"
                         aria-label={t.addToCart}
                         onClick={(e) => handleQuickCartClick(e, p)}
-                        className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-colors ${
+                        className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                           inCart
-                            ? "bg-[#8fa66a] text-[#072119]"
-                            : "bg-[#f4efe3] hover:bg-[#8fa66a] text-[#072119]"
+                            ? "bg-moven-primary text-moven-light dark:bg-moven-olive dark:text-[#0B2422]"
+                            : "bg-surface-sunken hover:bg-moven-primary hover:text-moven-light dark:hover:bg-moven-olive dark:hover:text-[#0B2422] text-ink"
                         }`}
                       >
                         <ShoppingCart className="w-4 h-4" />

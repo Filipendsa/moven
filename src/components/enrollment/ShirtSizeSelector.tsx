@@ -27,10 +27,10 @@ export default function ShirtSizeSelector({
             disabled={disabled}
             onClick={() => onChange(size)}
             aria-pressed={isSelected}
-            className={`py-2.5 px-3 rounded-xl border-2 font-heading font-bold text-sm transition-all ${
+            className={`min-h-[44px] py-2.5 px-3 rounded-xl border-2 font-heading font-bold text-sm transition-all cursor-pointer ${
               isSelected
-                ? "border-[#8fa66a] bg-[#8fa66a] text-[#072119] shadow-sm"
-                : "border-black/15 dark:border-white/15 bg-white/70 dark:bg-black/30 text-[var(--ink)] hover:border-[#8fa66a]/60"
+                ? "border-moven-primary bg-moven-primary text-moven-light dark:border-moven-olive dark:bg-moven-olive dark:text-[#0B2422] shadow-sm"
+                : "border-line bg-surface text-ink hover:border-moven-primary/60 dark:hover:border-moven-olive/60"
             } disabled:opacity-50 disabled:cursor-not-allowed`}
           >
             {size}

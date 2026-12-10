@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ShieldCheck, Lock, ArrowLeft, Loader2, AlertCircle } from "lucide-react";
 import { supabaseBrowser } from "@/shared/infrastructure/supabase/client";
 import { publicEnv } from "@/shared/config/env";
+import { ThemeToggle } from "@/components/theme";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -22,7 +23,6 @@ export default function AdminLoginPage() {
     try {
       let mustChangePassword = false;
 
-      // Autenticação com Supabase Auth
       if (publicEnv.isSupabaseConfigured) {
         const { data, error } = await supabaseBrowser.auth.signInWithPassword({
           email,
@@ -33,7 +33,6 @@ export default function AdminLoginPage() {
           throw error;
         }
 
-        // Verifica se é primeiro acesso (senha não alterada pelo usuário)
         const hasChangedPassword = Boolean(data.user?.user_metadata?.password_changed);
         if (!hasChangedPassword) {
           mustChangePassword = true;
@@ -49,41 +48,49 @@ export default function AdminLoginPage() {
       } else {
         router.push("/admin");
       }
-    } catch (err: any) {
-      setErrorMessage(
-        err.message || "E-mail ou senha incorretos. Acesso restrito à liderança."
-      );
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : "E-mail ou senha incorretos. Acesso restrito à liderança.";
+      setErrorMessage(message);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] flex items-center justify-center py-12 px-5">
-      <div className="max-w-md w-full bg-[var(--card)] p-8 sm:p-10 rounded-3xl border border-[var(--terra)]/20 shadow-2xl">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm text-[var(--terra)] font-semibold mb-6 hover:underline"
-        >
-          <ArrowLeft className="w-4 h-4" /> Voltar ao Início
-        </Link>
+    <div className="min-h-screen bg-canvas text-ink flex items-center justify-center py-12 px-5">
+      <div className="max-w-md w-full bg-surface p-8 sm:p-10 rounded-3xl border border-line shadow-xl">
+        <div className="flex items-center justify-between gap-3 mb-6">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 min-h-[44px] text-sm text-moven-secondary dark:text-moven-blue font-semibold hover:underline"
+          >
+            <ArrowLeft className="w-4 h-4" /> Voltar ao Início
+          </Link>
+          <ThemeToggle />
+        </div>
 
         <div className="flex items-center gap-3 mb-2">
-          <div className="p-2.5 rounded-2xl bg-[#8fa66a]/20 text-[#8fa66a]">
+          <div className="p-2.5 rounded-2xl bg-moven-primary/10 text-moven-primary dark:bg-moven-olive/20 dark:text-moven-olive">
             <Lock className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold font-heading">
+            <h1 className="text-2xl font-bold font-heading text-ink">
               Painel Admin · MOVEN
             </h1>
-            <p className="text-xs text-[var(--mut)]">
+            <p className="text-xs text-ink-muted">
               Acesso restrito à liderança do núcleo
             </p>
           </div>
         </div>
 
         {errorMessage && (
-          <div className="mt-4 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-400 text-xs flex items-start gap-2">
+          <div
+            role="alert"
+            className="mt-4 p-4 rounded-xl bg-status-danger/10 border border-status-danger/35 text-status-danger text-xs flex items-start gap-2"
+          >
             <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
             <span>{errorMessage}</span>
           </div>
@@ -91,7 +98,7 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handleLogin} className="mt-6 space-y-4">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
               E-mail Autorizado
             </label>
             <input
@@ -100,12 +107,12 @@ export default function AdminLoginPage() {
               placeholder="lideranca@moven.org"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#8fa66a]"
+              className="w-full min-h-[44px] bg-surface-sunken border border-line-strong rounded-xl px-4 py-2.5 text-sm text-ink focus:outline-none focus:border-moven-primary dark:focus:border-moven-olive"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
               Senha
             </label>
             <input
@@ -114,14 +121,14 @@ export default function AdminLoginPage() {
               placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#8fa66a]"
+              className="w-full min-h-[44px] bg-surface-sunken border border-line-strong rounded-xl px-4 py-2.5 text-sm text-ink focus:outline-none focus:border-moven-primary dark:focus:border-moven-olive"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#072119] text-[#e9e1d0] font-heading font-semibold py-3 rounded-full hover:bg-[var(--terra)] transition-colors flex items-center justify-center gap-2 text-sm disabled:opacity-50 mt-2 shadow-lg"
+            className="w-full min-h-[48px] bg-moven-primary hover:bg-moven-primary-hover text-moven-light dark:bg-moven-olive dark:hover:bg-[#9fb86b] dark:text-[#0B2422] font-heading font-bold py-3 rounded-full transition-colors flex items-center justify-center gap-2 text-sm disabled:opacity-50 mt-2 shadow-md cursor-pointer"
           >
             {loading ? (
               <>
@@ -130,7 +137,7 @@ export default function AdminLoginPage() {
               </>
             ) : (
               <>
-                <ShieldCheck className="w-4 h-4 text-[#8fa66a]" />
+                <ShieldCheck className="w-4 h-4" />
                 Entrar no Painel
               </>
             )}

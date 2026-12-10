@@ -171,20 +171,20 @@ export default function VisitorTracker({
   }
 
   return (
-    <div className="inline-flex flex-wrap items-center justify-center gap-3 bg-white/5 border border-[#8fa66a]/30 rounded-2xl px-4 py-2.5 text-xs text-[#d5cfbf]">
+    <div className="inline-flex flex-wrap items-center justify-center gap-3 bg-white/10 border border-white/25 rounded-2xl px-4 py-2.5 text-xs text-moven-light/90">
       <span className="inline-flex items-center gap-1.5">
-        <Eye className="w-3.5 h-3.5 text-[#8fa66a]" />
-        <strong className="text-[#e9e1d0]">
+        <Eye className="w-3.5 h-3.5 text-moven-olive" />
+        <strong className="text-moven-light">
           {uniqueVisits !== null ? uniqueVisits.toLocaleString() : "—"}
         </strong>{" "}
         {t.visitsLabel}
       </span>
 
-      <span className="text-[#8fa66a]/40">•</span>
+      <span className="text-moven-olive/50">•</span>
 
       <span className="inline-flex items-center gap-1.5">
-        <Heart className="w-3.5 h-3.5 text-[#8fa66a]" />
-        <strong className="text-[#e9e1d0]">
+        <Heart className="w-3.5 h-3.5 text-moven-olive" />
+        <strong className="text-moven-light">
           {interestedCount !== null ? interestedCount.toLocaleString() : "—"}
         </strong>{" "}
         {t.interestedLabel}
@@ -194,10 +194,10 @@ export default function VisitorTracker({
         type="button"
         onClick={handleManualInterest}
         disabled={interestSent}
-        className={`inline-flex items-center gap-1 px-3 py-1 rounded-full font-semibold transition-colors ${
+        className={`inline-flex items-center gap-1 px-3 py-1 rounded-full font-semibold transition-colors cursor-pointer ${
           interestSent
-            ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 cursor-default"
-            : "bg-[#8fa66a] text-[#072119] hover:bg-[#e9e1d0]"
+            ? "bg-status-success/20 text-moven-light border border-status-success/40 cursor-default"
+            : "bg-moven-olive text-[#0B2422] hover:bg-moven-light"
         }`}
       >
         {interestSent ? (

@@ -228,11 +228,11 @@ return (
     {/* Header */}
     <div className="flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h2 className="text-xl sm:text-2xl font-bold font-heading text-[var(--ink)] flex items-center gap-2">
-          <Ticket className="w-6 h-6 text-[#8fa66a]" />
+        <h2 className="text-xl sm:text-2xl font-bold font-heading text-ink flex items-center gap-2">
+          <Ticket className="w-6 h-6 text-moven-olive-strong dark:text-moven-olive" />
           Cupons de Desconto no Pix
         </h2>
-        <p className="text-xs sm:text-sm text-[var(--mut)] mt-1">
+        <p className="text-xs sm:text-sm text-ink-muted mt-1">
           Crie cupons unitários (1 uso) ou de campanha (com data de término). Limitado a 1 uso por CPF.
         </p>
       </div>
@@ -243,7 +243,7 @@ return (
           setShowForm((v) => !v);
           setErrorMsg(null);
         }}
-        className="inline-flex items-center gap-2 bg-[#8fa66a] text-[#072119] font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full hover:bg-[#e9e1d0] transition-colors shadow-sm"
+        className="inline-flex items-center gap-2 bg-moven-olive text-[#0B2422] font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full hover:bg-moven-light transition-colors shadow-sm"
       >
         {showForm ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
         {showForm ? "Fechar Formulário" : "Novo Cupom Pix"}
@@ -254,9 +254,9 @@ return (
     {showForm && (
       <form
         onSubmit={handleCreate}
-        className="bg-[var(--card)] border border-[#8fa66a]/40 rounded-2xl p-5 sm:p-6 space-y-5 shadow-md"
+        className="bg-surface border border-moven-primary dark:border-moven-olive/40 rounded-2xl p-5 sm:p-6 space-y-5 shadow-md"
       >
-        <h3 className="font-heading font-bold text-base text-[var(--ink)]">
+        <h3 className="font-heading font-bold text-base text-ink">
           Criar Novo Cupom de Desconto
         </h3>
 
@@ -279,15 +279,15 @@ return (
                 placeholder="Ex: ESCOLA25 ou MOVEN-7K9P"
                 value={code}
                 onChange={(e) => setCode(e.target.value.toUpperCase())}
-                className="flex-1 bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-mono uppercase focus:outline-none focus:border-[#8fa66a]"
+                className="flex-1 bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-mono uppercase focus:outline-none focus:border-moven-primary dark:border-moven-olive"
               />
               <button
                 type="button"
                 onClick={generateRandomCode}
-                className="inline-flex items-center gap-1 text-xs font-semibold bg-black/10 dark:bg-white/10 px-3 py-2 rounded-xl hover:bg-[#8fa66a]/20 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1 text-xs font-semibold bg-black/10 dark:bg-white/10 px-3 py-2 rounded-xl hover:bg-moven-olive/20 transition-colors whitespace-nowrap"
                 title="Gerar código aleatório"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#8fa66a]" />
+                <Sparkles className="w-3.5 h-3.5 text-moven-olive-strong dark:text-moven-olive" />
                 Gerar
               </button>
             </div>
@@ -303,7 +303,7 @@ return (
               onChange={(e) =>
                 setKind(e.target.value as "SINGLE_USE" | "CAMPAIGN")
               }
-              className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#8fa66a]"
+              className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-moven-primary dark:border-moven-olive"
             >
               <option value="SINGLE_USE">Unitário (uso único · 1 pessoa)</option>
               <option value="CAMPAIGN">Campanha (com data de término)</option>
@@ -330,7 +330,7 @@ return (
                   setDiscountAmountInput(next === "FIXED_AMOUNT" ? "25" : "5");
                 }
               }}
-              className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#8fa66a]"
+              className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-moven-primary dark:border-moven-olive"
             >
               <option value="FIXED_AMOUNT">Valor Bruto / Fixo (R$)</option>
               <option value="PERCENTAGE">Porcentagem (%)</option>
@@ -380,7 +380,7 @@ return (
                   step={discountType === "FIXED_AMOUNT" ? "0.01" : "1"}
                   value={discountAmountInput}
                   onChange={(e) => setDiscountAmountInput(e.target.value)}
-                  className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#8fa66a]"
+                  className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-moven-primary dark:border-moven-olive"
                 />
               </div>
 
@@ -396,7 +396,7 @@ return (
                       e.target.value as AdminCouponDto["applicableScope"]
                     )
                   }
-                  className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#8fa66a]"
+                  className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-moven-primary dark:border-moven-olive"
                 >
                   <option value="SCHOOL_AND_COMBO">
                     Escola de Missões e Combo (desconta na Escola)
@@ -419,7 +419,7 @@ return (
               required={kind === "CAMPAIGN"}
               value={expiresAt}
               onChange={(e) => setExpiresAt(e.target.value)}
-              className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#8fa66a]"
+              className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-moven-primary dark:border-moven-olive"
             />
           </div>
 
@@ -434,7 +434,7 @@ return (
                 placeholder="Vazio = ilimitado até vencer"
                 value={maxUses}
                 onChange={(e) => setMaxUses(e.target.value)}
-                className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#8fa66a]"
+                className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-moven-primary dark:border-moven-olive"
               />
             </div>
           )}
@@ -448,7 +448,7 @@ return (
               placeholder="Ex: Campanha culto de lançamento"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#8fa66a]"
+              className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-moven-primary dark:border-moven-olive"
             />
           </div>
         </div>
@@ -458,13 +458,13 @@ return (
             type="checkbox"
             checked={showInStore}
             onChange={(e) => setShowInStore(e.target.checked)}
-            className="w-4 h-4 rounded accent-[#8fa66a]"
+            className="w-4 h-4 rounded accent-moven-primary dark:accent-moven-olive"
           />
           <span>Exibir este cupom no carrossel de destaques da Lojinha</span>
         </label>
 
         {/* Live Preview */}
-        <div className="p-3.5 rounded-xl bg-[#8fa66a]/15 border border-[#8fa66a]/40 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div className="p-3.5 rounded-xl bg-moven-olive/15 border border-moven-primary dark:border-moven-olive/40 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
           <span>
             <strong>Prévia na Escola de Missões:</strong> de{" "}
             <span className="line-through opacity-70">R$ 170,00</span> por{" "}
@@ -485,7 +485,7 @@ return (
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 bg-[#072119] text-[#e9e1d0] font-heading font-bold px-5 py-2.5 rounded-full hover:bg-[var(--terra)] transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-2 bg-moven-primary dark:bg-[#071917] text-moven-light font-heading font-bold px-5 py-2.5 rounded-full hover:opacity-90 transition-colors disabled:opacity-50"
           >
             {saving && <Loader2 className="w-4 h-4 animate-spin" />}
             Salvar Cupom
@@ -496,11 +496,11 @@ return (
 
     {/* Coupons List */}
     {loading ? (
-      <div className="py-12 text-center text-sm text-[var(--mut)]">
+      <div className="py-12 text-center text-sm text-ink-muted">
         Carregando cupons...
       </div>
     ) : coupons.length === 0 ? (
-      <div className="bg-[var(--card)] border border-[var(--terra)]/20 rounded-2xl p-10 text-center text-sm text-[var(--mut)]">
+      <div className="bg-surface border border-line rounded-2xl p-10 text-center text-sm text-ink-muted">
         Nenhum cupom cadastrado ainda. Clique em <strong>Novo Cupom Pix</strong> para criar o primeiro.
       </div>
     ) : (
@@ -527,18 +527,18 @@ return (
           return (
             <div
               key={c.id}
-              className="bg-[var(--card)] border border-[var(--terra)]/20 rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4"
+              className="bg-surface border border-line rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4"
             >
               <div className="space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-mono font-bold text-base bg-[#072119] text-[#8fa66a] px-3 py-1 rounded-lg">
+                    <span className="font-mono font-bold text-base bg-moven-primary dark:bg-[#071917] text-moven-olive-strong dark:text-moven-olive px-3 py-1 rounded-lg">
                       {c.code}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleCopy(c)}
-                      className="p-1.5 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-[#8fa66a]/20 transition-colors"
+                      className="p-1.5 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-moven-olive/20 transition-colors"
                       title="Copiar código"
                     >
                       {copiedId === c.id ? (
@@ -547,7 +547,7 @@ return (
                         <Copy className="w-3.5 h-3.5" />
                       )}
                     </button>
-                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#8fa66a]/20 text-[var(--ink)]">
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-moven-olive/20 text-ink">
                       {discountLabel}
                     </span>
                   </div>
@@ -558,10 +558,10 @@ return (
                 </div>
 
                 {c.description && (
-                  <p className="text-xs text-[var(--mut)]">{c.description}</p>
+                  <p className="text-xs text-ink-muted">{c.description}</p>
                 )}
 
-                <div className="text-xs text-[var(--mut)] space-y-1 pt-1">
+                <div className="text-xs text-ink-muted space-y-1 pt-1">
                   <div>
                     <strong>Tipo:</strong>{" "}
                     {c.kind === "SINGLE_USE" ? "Unitário (1 uso)" : "Campanha"} ·{" "}
@@ -573,7 +573,7 @@ return (
                   </div>
                   {c.expiresAt && (
                     <div className="inline-flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5 text-[#8fa66a]" />
+                      <Calendar className="w-3.5 h-3.5 text-moven-olive-strong dark:text-moven-olive" />
                       <strong>Expira em:</strong>{" "}
                       {new Date(c.expiresAt).toLocaleDateString("pt-BR")}
                     </div>
@@ -585,9 +585,9 @@ return (
                 <button
                   type="button"
                   onClick={() => openRedemptionsModal(c)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-[#8fa66a]/20 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-moven-olive/20 transition-colors"
                 >
-                  <Users className="w-3.5 h-3.5 text-[#8fa66a]" />
+                  <Users className="w-3.5 h-3.5 text-moven-olive-strong dark:text-moven-olive" />
                   Ver Resgates ({c.currentUses})
                 </button>
 
@@ -605,11 +605,11 @@ return (
                   onClick={() => handleToggleShowInStore(c)}
                   className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl transition-colors ${
                     c.showInStore
-                      ? "bg-[#8fa66a]/25 text-[#072119] dark:text-[#e9e1d0] border border-[#8fa66a]/50"
-                      : "bg-black/5 dark:bg-white/10 hover:bg-[#8fa66a]/20"
+                      ? "bg-moven-olive/25 text-[#0B2422] dark:text-moven-light border border-moven-primary dark:border-moven-olive/50"
+                      : "bg-black/5 dark:bg-white/10 hover:bg-moven-olive/20"
                   }`}
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#8fa66a]" />
+                  <Sparkles className="w-3.5 h-3.5 text-moven-olive-strong dark:text-moven-olive" />
                   {c.showInStore ? "Na Lojinha" : "Exibir na Lojinha"}
                 </button>
 
@@ -633,7 +633,7 @@ return (
     {/* Redemptions Modal */}
     {redemptionsModalCoupon && (
       <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div className="bg-[var(--card)] border border-[var(--terra)]/30 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+        <div className="bg-surface border border-line rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="font-heading font-bold text-base">
               Resgates · {redemptionsModalCoupon.code}
@@ -648,11 +648,11 @@ return (
           </div>
 
           {loadingRedemptions ? (
-            <p className="text-xs text-[var(--mut)] py-6 text-center">
+            <p className="text-xs text-ink-muted py-6 text-center">
               Carregando...
             </p>
           ) : redemptions.length === 0 ? (
-            <p className="text-xs text-[var(--mut)] py-6 text-center">
+            <p className="text-xs text-ink-muted py-6 text-center">
               Nenhum CPF utilizou este cupom ainda.
             </p>
           ) : (
@@ -664,7 +664,7 @@ return (
                 >
                   <div>
                     <div className="font-mono font-bold">{r.cpf}</div>
-                    <div className="text-[var(--mut)]">
+                    <div className="text-ink-muted">
                       {new Date(r.redeemedAt).toLocaleString("pt-BR")}
                     </div>
                   </div>
@@ -675,7 +675,7 @@ return (
                         currency: "BRL",
                       })}
                     </div>
-                    <div className="text-[var(--mut)]">
+                    <div className="text-ink-muted">
                       Desc:{" "}
                       {(r.discountCents / 100).toLocaleString("pt-BR", {
                         style: "currency",

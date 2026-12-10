@@ -19,6 +19,7 @@ import {
   FormStatus,
   FormAnswersMap,
 } from "@/modules/forms/domain/entities/FormTypes";
+import { ThemeToggle } from "@/components/theme";
 
 interface PublicFormDto {
   id: string;
@@ -50,6 +51,9 @@ function getOrCreateDeviceId(): string {
   }
   return id;
 }
+
+const INPUT_CLASS =
+  "w-full min-h-[44px] bg-surface border border-line-strong rounded-xl px-4 py-2.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/70 focus:outline-none focus:border-moven-primary dark:focus:border-moven-olive transition-colors";
 
 export default function PublicFormClient({ slug }: { slug: string }) {
   const { locale, dict } = useDictionary();
@@ -238,21 +242,21 @@ export default function PublicFormClient({ slug }: { slug: string }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[var(--bg)]">
-        <Loader2 className="w-8 h-8 animate-spin text-[#8fa66a]" />
+      <div className="min-h-screen flex items-center justify-center bg-canvas">
+        <Loader2 className="w-8 h-8 animate-spin text-moven-primary dark:text-moven-olive" />
       </div>
     );
   }
 
   if (notFound || !form) {
     return (
-      <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] py-16 px-5 flex items-center justify-center">
-        <div className="max-w-md w-full bg-[var(--card)] p-8 rounded-3xl border border-[var(--terra)]/20 shadow-xl text-center space-y-4">
-          <AlertCircle className="w-12 h-12 text-amber-500 mx-auto" />
+      <div className="min-h-screen bg-canvas text-ink py-16 px-5 flex items-center justify-center">
+        <div className="max-w-md w-full bg-surface p-8 rounded-3xl border border-line shadow-xl text-center space-y-4">
+          <AlertCircle className="w-12 h-12 text-status-warning mx-auto" />
           <h1 className="text-xl font-bold font-heading">{t.notFoundTitle}</h1>
           <Link
             href={`/${locale}`}
-            className="inline-flex items-center gap-2 text-sm text-[#8fa66a] font-semibold hover:underline"
+            className="inline-flex items-center gap-2 text-sm text-moven-secondary dark:text-moven-blue font-semibold hover:underline"
           >
             <ArrowLeft className="w-4 h-4" /> {t.backHome}
           </Link>
@@ -264,20 +268,20 @@ export default function PublicFormClient({ slug }: { slug: string }) {
   if (form.status === "PAUSED" || form.status === "CLOSED") {
     const isPaused = form.status === "PAUSED";
     return (
-      <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] py-16 px-5 flex items-center justify-center">
-        <div className="max-w-md w-full bg-[var(--card)] p-8 rounded-3xl border border-[var(--terra)]/20 shadow-xl text-center space-y-4">
+      <div className="min-h-screen bg-canvas text-ink py-16 px-5 flex items-center justify-center">
+        <div className="max-w-md w-full bg-surface p-8 rounded-3xl border border-line shadow-xl text-center space-y-4">
           {isPaused ? (
-            <PauseCircle className="w-12 h-12 text-amber-500 mx-auto" />
+            <PauseCircle className="w-12 h-12 text-status-warning mx-auto" />
           ) : (
-            <Lock className="w-12 h-12 text-red-500 mx-auto" />
+            <Lock className="w-12 h-12 text-status-danger mx-auto" />
           )}
           <h1 className="text-xl font-bold font-heading">{form.title}</h1>
-          <p className="text-sm text-[var(--mut)]">
+          <p className="text-sm text-ink-muted">
             {isPaused ? t.pausedDesc : t.closedDesc}
           </p>
           <Link
             href={`/${locale}`}
-            className="inline-flex items-center gap-2 text-sm text-[#8fa66a] font-semibold hover:underline"
+            className="inline-flex items-center gap-2 text-sm text-moven-secondary dark:text-moven-blue font-semibold hover:underline"
           >
             <ArrowLeft className="w-4 h-4" /> {t.backHome}
           </Link>
@@ -288,16 +292,16 @@ export default function PublicFormClient({ slug }: { slug: string }) {
 
   if (submittedMessage) {
     return (
-      <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] py-16 px-5 flex items-center justify-center">
-        <div className="max-w-lg w-full bg-[var(--card)] border-t-4 border-[#8fa66a] p-8 sm:p-10 rounded-3xl border-x border-b border-[var(--terra)]/20 shadow-2xl text-center space-y-4">
-          <CheckCircle2 className="w-14 h-14 text-[#8fa66a] mx-auto" />
+      <div className="min-h-screen bg-canvas text-ink py-16 px-5 flex items-center justify-center">
+        <div className="max-w-lg w-full bg-surface border-t-4 border-moven-primary dark:border-moven-olive p-8 sm:p-10 rounded-3xl border-x border-b border-line shadow-2xl text-center space-y-4">
+          <CheckCircle2 className="w-14 h-14 text-status-success mx-auto" />
           <h1 className="text-2xl font-bold font-heading">{form.title}</h1>
-          <p className="text-sm sm:text-base text-[var(--ink)] whitespace-pre-line leading-relaxed">
+          <p className="text-sm sm:text-base text-ink-secondary whitespace-pre-line leading-relaxed">
             {submittedMessage}
           </p>
           <Link
             href={`/${locale}`}
-            className="inline-flex items-center gap-2 text-sm text-[#8fa66a] font-semibold hover:underline pt-2"
+            className="inline-flex items-center gap-2 text-sm text-moven-secondary dark:text-moven-blue font-semibold hover:underline pt-2"
           >
             <ArrowLeft className="w-4 h-4" /> {t.backHome}
           </Link>
@@ -311,38 +315,39 @@ export default function PublicFormClient({ slug }: { slug: string }) {
   const isLastSection = currentSectionIdx >= sections.length - 1;
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] py-10 px-4 sm:px-5">
+    <div className="min-h-screen bg-canvas text-ink py-10 px-4 sm:px-5">
       <div className="max-w-2xl mx-auto space-y-4">
         {/* Header Card */}
-        <div className="bg-[var(--card)] border-t-8 border-[#8fa66a] rounded-3xl border-x border-b border-[var(--terra)]/20 p-6 sm:p-8 shadow-lg space-y-2">
+        <div className="bg-surface border-t-8 border-moven-primary dark:border-moven-olive rounded-3xl border-x border-b border-line p-6 sm:p-8 shadow-lg space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-heading font-bold uppercase tracking-wider text-[#8fa66a]">
+            <span className="text-xs font-heading font-bold uppercase tracking-wider text-moven-olive-strong dark:text-moven-olive">
               MOVEN · Formulário
             </span>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               {sections.length > 1 && (
-                <span className="text-xs font-semibold text-[var(--mut)]">
+                <span className="text-xs font-semibold text-ink-muted">
                   {t.sectionLabel} {currentSectionIdx + 1} {t.ofLabel}{" "}
                   {sections.length}
                 </span>
               )}
-              <span className="text-[11px] text-red-500 font-semibold">
+              <span className="text-[11px] text-status-danger font-semibold">
                 * {t.requiredNotice}
               </span>
+              <ThemeToggle />
             </div>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-heading">
+          <h1 className="text-2xl sm:text-3xl font-bold font-heading text-ink">
             {form.title}
           </h1>
           {isFirstSection && form.description && (
-            <p className="text-sm text-[var(--mut)] leading-relaxed">
+            <p className="text-sm text-ink-muted leading-relaxed">
               {form.description}
             </p>
           )}
           {sections.length > 1 && (
-            <div className="w-full h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden pt-0">
+            <div className="w-full h-1.5 rounded-full bg-surface-sunken overflow-hidden">
               <div
-                className="h-full bg-[#8fa66a] transition-all duration-300"
+                className="h-full bg-moven-primary dark:bg-moven-olive transition-all duration-300"
                 style={{
                   width: `${Math.round(
                     ((currentSectionIdx + 1) / sections.length) * 100
@@ -355,12 +360,12 @@ export default function PublicFormClient({ slug }: { slug: string }) {
 
         {/* Section Banner */}
         {activeSection.title && (
-          <div className="bg-[#072119] text-[#e9e1d0] rounded-2xl border-l-4 border-[#8fa66a] p-5 sm:p-6 shadow-md space-y-1.5">
+          <div className="bg-moven-primary dark:bg-surface-raised text-moven-light rounded-2xl border-l-4 border-moven-olive p-5 sm:p-6 shadow-md space-y-1.5">
             <h2 className="font-heading font-bold text-lg sm:text-xl">
               {activeSection.title}
             </h2>
             {activeSection.description && (
-              <p className="text-xs sm:text-sm text-[#d5cfbf] leading-relaxed">
+              <p className="text-xs sm:text-sm text-moven-light/85 leading-relaxed">
                 {activeSection.description}
               </p>
             )}
@@ -368,7 +373,10 @@ export default function PublicFormClient({ slug }: { slug: string }) {
         )}
 
         {errorMsg && (
-          <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-400 text-sm flex items-start gap-2.5">
+          <div
+            role="alert"
+            className="p-4 rounded-2xl bg-status-danger/10 border border-status-danger/35 text-status-danger text-sm flex items-start gap-2.5"
+          >
             <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
           </div>
@@ -389,15 +397,15 @@ export default function PublicFormClient({ slug }: { slug: string }) {
             return (
               <div
                 key={q.id}
-                className="bg-[var(--card)] rounded-2xl border border-[var(--terra)]/20 p-5 sm:p-6 shadow-sm space-y-3"
+                className="bg-surface rounded-2xl border border-line p-5 sm:p-6 shadow-xs space-y-3"
               >
                 <div>
-                  <label className="block font-heading font-semibold text-sm sm:text-base">
+                  <label className="block font-heading font-semibold text-sm sm:text-base text-ink">
                     {q.title}
-                    {q.required && <span className="text-red-500 ml-1">*</span>}
+                    {q.required && <span className="text-status-danger ml-1">*</span>}
                   </label>
                   {q.description && (
-                    <p className="text-xs text-[var(--mut)] mt-0.5">
+                    <p className="text-xs text-ink-muted mt-0.5">
                       {q.description}
                     </p>
                   )}
@@ -421,7 +429,7 @@ export default function PublicFormClient({ slug }: { slug: string }) {
                     placeholder={t.shortAnswerPlaceholder}
                     value={String(answers[q.id] || "")}
                     onChange={(e) => setAnswer(q.id, e.target.value)}
-                    className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:border-[#8fa66a]"
+                    className={INPUT_CLASS}
                   />
                 )}
 
@@ -432,7 +440,7 @@ export default function PublicFormClient({ slug }: { slug: string }) {
                     placeholder={t.paragraphPlaceholder}
                     value={String(answers[q.id] || "")}
                     onChange={(e) => setAnswer(q.id, e.target.value)}
-                    className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:border-[#8fa66a]"
+                    className={INPUT_CLASS}
                   />
                 )}
 
@@ -452,12 +460,12 @@ export default function PublicFormClient({ slug }: { slug: string }) {
                             quizLocked ? "cursor-default" : "cursor-pointer"
                           } ${
                             isCorrectOpt
-                              ? "border-emerald-500 bg-emerald-500/15 font-semibold"
+                              ? "border-status-success bg-status-success/12 font-semibold"
                               : isWrongSelected
-                              ? "border-amber-500 bg-amber-500/15"
+                              ? "border-status-warning bg-status-warning/12"
                               : isSelected
-                              ? "border-[#8fa66a] bg-[#8fa66a]/15"
-                              : "border-transparent hover:bg-black/5 dark:hover:bg-white/5"
+                              ? "border-moven-primary bg-moven-primary/8 dark:border-moven-olive dark:bg-moven-olive/12"
+                              : "border-transparent hover:bg-surface-sunken"
                           }`}
                         >
                           <input
@@ -467,7 +475,7 @@ export default function PublicFormClient({ slug }: { slug: string }) {
                             disabled={quizLocked}
                             checked={isSelected}
                             onChange={() => setAnswer(q.id, opt)}
-                            className="accent-[#8fa66a] w-4 h-4 flex-shrink-0"
+                            className="accent-moven-primary dark:accent-moven-olive w-4 h-4 flex-shrink-0"
                           />
                           <span>{opt}</span>
                         </label>
@@ -481,7 +489,7 @@ export default function PublicFormClient({ slug }: { slug: string }) {
                           disabled={quizLocked}
                           checked={selectedAnswer === "__OTHER__"}
                           onChange={() => setAnswer(q.id, "__OTHER__")}
-                          className="accent-[#8fa66a] w-4 h-4"
+                          className="accent-moven-primary dark:accent-moven-olive w-4 h-4"
                         />
                         <span className="text-sm">{t.otherLabel}:</span>
                         <input
@@ -496,7 +504,7 @@ export default function PublicFormClient({ slug }: { slug: string }) {
                               [q.id]: e.target.value,
                             }));
                           }}
-                          className="flex-1 bg-transparent border-b border-black/20 dark:border-white/20 px-2 py-1 text-base sm:text-sm focus:outline-none focus:border-[#8fa66a]"
+                          className="flex-1 bg-transparent border-b border-line-strong px-2 py-1 text-base sm:text-sm focus:outline-none focus:border-moven-primary dark:focus:border-moven-olive"
                         />
                       </div>
                     )}
@@ -506,19 +514,19 @@ export default function PublicFormClient({ slug }: { slug: string }) {
                       <div
                         className={`mt-2 p-4 rounded-xl border text-xs sm:text-sm space-y-1.5 ${
                           quizIsCorrect
-                            ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-950 dark:text-emerald-200"
-                            : "bg-amber-500/15 border-amber-500/40 text-amber-950 dark:text-amber-200"
+                            ? "bg-status-success/12 border-status-success/35 text-ink"
+                            : "bg-status-warning/12 border-status-warning/35 text-ink"
                         }`}
                       >
                         <div className="font-heading font-bold flex items-center gap-1.5">
-                          <Sparkles className="w-4 h-4 flex-shrink-0" />
+                          <Sparkles className="w-4 h-4 flex-shrink-0 text-moven-olive-strong dark:text-moven-olive" />
                           <span>
                             {quizIsCorrect ? `${t.correctBadge} · ` : ""}
                             {t.correctAnswerLabel} {q.correctOption}
                           </span>
                         </div>
                         {q.explanation && (
-                          <p className="leading-relaxed opacity-95">
+                          <p className="leading-relaxed text-ink-secondary">
                             <strong>{t.explanationLabel}</strong> {q.explanation}
                           </p>
                         )}
@@ -536,13 +544,13 @@ export default function PublicFormClient({ slug }: { slug: string }) {
                       return (
                         <label
                           key={opt}
-                          className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer text-sm"
+                          className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-surface-sunken cursor-pointer text-sm"
                         >
                           <input
                             type="checkbox"
                             checked={checked}
                             onChange={() => toggleCheckbox(q.id, opt)}
-                            className="accent-[#8fa66a] w-4 h-4 rounded"
+                            className="accent-moven-primary dark:accent-moven-olive w-4 h-4 rounded"
                           />
                           <span>{opt}</span>
                         </label>
@@ -557,7 +565,7 @@ export default function PublicFormClient({ slug }: { slug: string }) {
                             (answers[q.id] as string[]).includes("__OTHER__")
                           }
                           onChange={() => toggleCheckbox(q.id, "__OTHER__")}
-                          className="accent-[#8fa66a] w-4 h-4 rounded"
+                          className="accent-moven-primary dark:accent-moven-olive w-4 h-4 rounded"
                         />
                         <span className="text-sm">{t.otherLabel}:</span>
                         <input
@@ -569,7 +577,7 @@ export default function PublicFormClient({ slug }: { slug: string }) {
                               [q.id]: e.target.value,
                             }))
                           }
-                          className="flex-1 bg-transparent border-b border-black/20 dark:border-white/20 px-2 py-1 text-base sm:text-sm focus:outline-none focus:border-[#8fa66a]"
+                          className="flex-1 bg-transparent border-b border-line-strong px-2 py-1 text-base sm:text-sm focus:outline-none focus:border-moven-primary dark:focus:border-moven-olive"
                         />
                       </div>
                     )}
@@ -581,7 +589,7 @@ export default function PublicFormClient({ slug }: { slug: string }) {
                     required={q.required}
                     value={String(answers[q.id] || "")}
                     onChange={(e) => setAnswer(q.id, e.target.value)}
-                    className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:border-[#8fa66a]"
+                    className={INPUT_CLASS}
                   >
                     <option value="">{t.selectPlaceholder}</option>
                     {(q.options || []).map((opt) => (
@@ -605,10 +613,10 @@ export default function PublicFormClient({ slug }: { slug: string }) {
                             key={val}
                             type="button"
                             onClick={() => setAnswer(q.id, val)}
-                            className={`min-w-[44px] min-h-[44px] rounded-full border-2 font-heading font-bold text-sm transition-all ${
+                            className={`min-w-[44px] min-h-[44px] rounded-full border-2 font-heading font-bold text-sm transition-all cursor-pointer ${
                               active
-                                ? "bg-[#8fa66a] border-[#8fa66a] text-[#072119]"
-                                : "border-black/15 dark:border-white/15 hover:border-[#8fa66a]"
+                                ? "bg-moven-primary border-moven-primary text-moven-light dark:bg-moven-olive dark:border-moven-olive dark:text-[#0B2422]"
+                                : "border-line-strong text-ink hover:border-moven-primary dark:hover:border-moven-olive"
                             }`}
                           >
                             {val}
@@ -617,7 +625,7 @@ export default function PublicFormClient({ slug }: { slug: string }) {
                       })}
                     </div>
                     {(q.scaleMinLabel || q.scaleMaxLabel) && (
-                      <div className="flex justify-between text-xs text-[var(--mut)]">
+                      <div className="flex justify-between text-xs text-ink-muted">
                         <span>{q.scaleMinLabel || ""}</span>
                         <span>{q.scaleMaxLabel || ""}</span>
                       </div>
@@ -634,7 +642,7 @@ export default function PublicFormClient({ slug }: { slug: string }) {
                 <button
                   type="button"
                   onClick={handlePrevSection}
-                  className="bg-black/10 dark:bg-white/10 hover:bg-black/20 text-[var(--ink)] font-heading font-semibold px-6 py-3.5 rounded-full transition-colors inline-flex items-center gap-2"
+                  className="min-h-[48px] bg-surface-sunken hover:bg-line text-ink border border-line font-heading font-semibold px-6 py-3 rounded-full transition-colors inline-flex items-center gap-2 cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   {t.prevButton}
@@ -645,7 +653,7 @@ export default function PublicFormClient({ slug }: { slug: string }) {
                 <button
                   type="button"
                   onClick={handleNextSection}
-                  className="bg-[#8fa66a] hover:bg-[#8fa66a]/90 text-[#072119] font-heading font-bold px-8 py-3.5 rounded-full transition-colors inline-flex items-center gap-2 shadow-lg"
+                  className="min-h-[48px] bg-moven-primary hover:bg-moven-primary-hover text-moven-light dark:bg-moven-olive dark:hover:bg-[#9fb86b] dark:text-[#0B2422] font-heading font-bold px-8 py-3 rounded-full transition-colors inline-flex items-center gap-2 shadow-md cursor-pointer"
                 >
                   {t.nextButton}
                   <ArrowRight className="w-4 h-4" />
@@ -654,7 +662,7 @@ export default function PublicFormClient({ slug }: { slug: string }) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="bg-[#8fa66a] hover:bg-[#8fa66a]/90 text-[#072119] font-heading font-bold px-8 py-3.5 rounded-full transition-colors inline-flex items-center gap-2 shadow-lg disabled:opacity-50"
+                  className="min-h-[48px] bg-moven-primary hover:bg-moven-primary-hover text-moven-light dark:bg-moven-olive dark:hover:bg-[#9fb86b] dark:text-[#0B2422] font-heading font-bold px-8 py-3 rounded-full transition-colors inline-flex items-center gap-2 shadow-md disabled:opacity-50 cursor-pointer"
                 >
                   {submitting ? (
                     <>
@@ -673,7 +681,7 @@ export default function PublicFormClient({ slug }: { slug: string }) {
 
             <Link
               href={`/${locale}`}
-              className="text-xs text-[var(--mut)] hover:text-[var(--ink)]"
+              className="text-xs text-ink-muted hover:text-ink"
             >
               {t.backHome}
             </Link>

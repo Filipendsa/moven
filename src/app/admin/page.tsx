@@ -39,6 +39,7 @@ import AdminFormsPanel from "@/components/admin/forms/AdminFormsPanel";
 import AdminStorePanel from "@/components/admin/AdminStorePanel";
 import ActionIconTooltip from "@/components/admin/ActionIconTooltip";
 import ModalityBadges from "@/components/admin/ModalityBadges";
+import { ThemeToggle } from "@/components/theme";
 import {
   ALLOWED_SHIRT_SIZES,
   ShirtSizeType,
@@ -89,6 +90,15 @@ interface Metrics {
 }
 
 type AdminTab = "registrations" | "missions" | "store" | "coupons" | "forms" | "tutorial";
+
+const ADMIN_TABS: Array<{ id: AdminTab; label: string }> = [
+  { id: "registrations", label: "Inscritos" },
+  { id: "missions", label: "Missões" },
+  { id: "store", label: "Lojinha" },
+  { id: "coupons", label: "Cupons" },
+  { id: "forms", label: "Formulários" },
+  { id: "tutorial", label: "Guia" },
+];
 
 export default function AdminDashboardPage() {
   const router = useRouter();
@@ -279,23 +289,40 @@ export default function AdminDashboardPage() {
     router.push("/admin/login");
   };
 
+  const renderTabIcon = (id: AdminTab) => {
+    switch (id) {
+      case "registrations":
+        return <Users className="w-3.5 h-3.5 flex-shrink-0" />;
+      case "missions":
+        return <Compass className="w-3.5 h-3.5 flex-shrink-0" />;
+      case "store":
+        return <ShoppingBag className="w-3.5 h-3.5 flex-shrink-0" />;
+      case "coupons":
+        return <Ticket className="w-3.5 h-3.5 flex-shrink-0" />;
+      case "forms":
+        return <FileSpreadsheet className="w-3.5 h-3.5 flex-shrink-0" />;
+      case "tutorial":
+        return <BookOpen className="w-3.5 h-3.5 flex-shrink-0" />;
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] flex flex-col">
-      {/* Compact Mobile-First Header */}
-      <header className="bg-[#072119] text-[#e9e1d0] border-b border-[#8fa66a]/20 sticky top-0 z-20">
+    <div className="min-h-screen bg-canvas text-ink flex flex-col">
+      {/* Admin Shell Header */}
+      <header className="bg-moven-primary dark:bg-[#071917] text-moven-light border-b border-white/15 sticky top-0 z-20 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-5 py-2.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <Link
               href="/"
-              className="text-[#8fa66a] font-heading font-bold text-lg tracking-wider hover:opacity-80"
+              className="text-moven-olive font-heading font-bold text-lg tracking-wider hover:opacity-85"
             >
               MOVEN
             </Link>
-            <span className="hidden sm:inline-block text-[11px] bg-[#8fa66a]/20 text-[#8fa66a] px-2 py-0.5 rounded-full font-semibold">
+            <span className="hidden sm:inline-block text-[11px] bg-moven-olive/20 text-moven-olive px-2 py-0.5 rounded-full font-semibold">
               Admin
             </span>
             <span
-              className="text-[10px] font-mono text-[#cfc9b8]/80 bg-white/5 px-1.5 py-0.5 rounded border border-white/10"
+              className="text-[10px] font-mono text-moven-light/75 bg-white/10 px-1.5 py-0.5 rounded border border-white/15"
               title={APP_VERSION_LABEL}
             >
               v{APP_VERSION}
@@ -303,25 +330,28 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="flex items-center gap-1.5">
+            <ThemeToggle tone="on-dark" />
             <Link
               href="/admin/change-password"
-              className="inline-flex items-center gap-1 text-xs text-[#cfc9b8] hover:text-[#e9e1d0] px-2.5 py-1.5 rounded-full border border-white/10 hover:border-white/30 transition-colors"
+              className="inline-flex items-center gap-1 min-h-[40px] text-xs text-moven-light/85 hover:text-moven-light px-2.5 py-1.5 rounded-full border border-white/15 hover:border-white/35 transition-colors"
               title="Alterar senha de acesso"
             >
-              <KeyRound className="w-3.5 h-3.5 text-[#8fa66a]" />
+              <KeyRound className="w-3.5 h-3.5 text-moven-olive" />
               <span className="hidden sm:inline">Senha</span>
             </Link>
             <a
               href="/api/admin/registrations?action=csv"
-              className="inline-flex items-center gap-1.5 bg-[#8fa66a] text-[#072119] text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-[#e9e1d0] transition-colors"
+              download="moven-inscricoes.csv"
+              className="inline-flex items-center gap-1.5 min-h-[40px] bg-moven-olive text-[#0B2422] text-xs font-bold px-3 py-1.5 rounded-full hover:bg-moven-light transition-colors"
               title="Exportar CSV"
             >
               <Download className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">CSV</span>
             </a>
             <button
+              type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1 text-xs text-[#cfc9b8] hover:text-[#e9e1d0] px-2.5 py-1.5 rounded-full border border-white/10 hover:border-white/30 transition-colors"
+              className="inline-flex items-center gap-1 min-h-[40px] text-xs text-moven-light/85 hover:text-moven-light px-2.5 py-1.5 rounded-full border border-white/15 hover:border-white/35 transition-colors cursor-pointer"
               title="Sair"
             >
               <LogOut className="w-3.5 h-3.5" />
@@ -330,79 +360,43 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        {/* Compact Horizontal Scrollable Tabs */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-5 flex items-center gap-1.5 overflow-x-auto border-t border-white/10 py-2">
-          <button
-            onClick={() => setActiveTab("registrations")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-heading font-semibold whitespace-nowrap transition-colors ${
-              activeTab === "registrations"
-                ? "bg-[#8fa66a] text-[#072119]"
-                : "text-[#cfc9b8] bg-white/5 hover:bg-white/10"
-            }`}
-          >
-            <Users className="w-3.5 h-3.5 flex-shrink-0" />
-            <span>Inscritos</span>
-          </button>
+        {/* Mobile Section Selector + Desktop Horizontal Tabs */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-5 border-t border-white/10 py-2">
+          <div className="sm:hidden">
+            <label htmlFor="admin-mobile-tab" className="sr-only">
+              Seção do painel
+            </label>
+            <select
+              id="admin-mobile-tab"
+              value={activeTab}
+              onChange={(e) => setActiveTab(e.target.value as AdminTab)}
+              className="w-full min-h-[42px] bg-white/10 text-moven-light border border-white/20 rounded-xl px-3 py-2 text-sm font-heading font-semibold focus:outline-none"
+            >
+              {ADMIN_TABS.map((tab) => (
+                <option key={tab.id} value={tab.id} className="text-ink bg-surface">
+                  {tab.label}
+                </option>
+              ))}
+            </select>
+          </div>
 
-          <button
-            onClick={() => setActiveTab("missions")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-heading font-semibold whitespace-nowrap transition-colors ${
-              activeTab === "missions"
-                ? "bg-[#8fa66a] text-[#072119]"
-                : "text-[#cfc9b8] bg-white/5 hover:bg-white/10"
-            }`}
-          >
-            <Compass className="w-3.5 h-3.5 flex-shrink-0" />
-            <span>Missões</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab("store")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-heading font-semibold whitespace-nowrap transition-colors ${
-              activeTab === "store"
-                ? "bg-[#8fa66a] text-[#072119]"
-                : "text-[#cfc9b8] bg-white/5 hover:bg-white/10"
-            }`}
-          >
-            <ShoppingBag className="w-3.5 h-3.5 flex-shrink-0" />
-            <span>Lojinha</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab("coupons")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-heading font-semibold whitespace-nowrap transition-colors ${
-              activeTab === "coupons"
-                ? "bg-[#8fa66a] text-[#072119]"
-                : "text-[#cfc9b8] bg-white/5 hover:bg-white/10"
-            }`}
-          >
-            <Ticket className="w-3.5 h-3.5 flex-shrink-0" />
-            <span>Cupons</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab("forms")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-heading font-semibold whitespace-nowrap transition-colors ${
-              activeTab === "forms"
-                ? "bg-[#8fa66a] text-[#072119]"
-                : "text-[#cfc9b8] bg-white/5 hover:bg-white/10"
-            }`}
-          >
-            <FileSpreadsheet className="w-3.5 h-3.5 flex-shrink-0" />
-            <span>Formulários</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab("tutorial")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-heading font-semibold whitespace-nowrap transition-colors ${
-              activeTab === "tutorial"
-                ? "bg-[#8fa66a] text-[#072119]"
-                : "text-[#cfc9b8] bg-white/5 hover:bg-white/10"
-            }`}
-          >
-            <BookOpen className="w-3.5 h-3.5 flex-shrink-0" />
-            <span>Guia</span>
-          </button>
+          <div className="hidden sm:flex items-center gap-1.5 overflow-x-auto">
+            {ADMIN_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-heading font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                  activeTab === tab.id
+                    ? "bg-moven-olive text-[#0B2422] font-bold"
+                    : "text-moven-light/80 bg-white/8 hover:bg-white/15"
+                }`}
+              >
+                {renderTabIcon(tab.id)}
+                <span>{tab.label}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </header>
 
@@ -423,39 +417,39 @@ export default function AdminDashboardPage() {
             {/* KPIs */}
             {metrics && (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-[var(--card)] p-5 rounded-2xl border border-[var(--terra)]/20 shadow-sm flex items-center justify-between">
+                <div className="bg-surface p-5 rounded-2xl border border-line shadow-xs flex items-center justify-between">
                   <div>
-                    <span className="text-xs text-[var(--mut)] font-semibold uppercase tracking-wider block mb-1">
+                    <span className="text-xs text-ink-muted font-semibold uppercase tracking-wider block mb-1">
                       Total de Inscritos
                     </span>
-                    <span className="text-3xl font-heading font-bold text-[var(--ink)]">
+                    <span className="text-3xl font-heading font-bold text-ink">
                       {metrics.totalRegistrations}
                     </span>
-                    <span className="text-xs text-[var(--mut)] block mt-1">
+                    <span className="text-xs text-ink-muted block mt-1">
                       Escola: {metrics.escolaTotal} · Missão: {metrics.missaoTotal} · Ambos: {metrics.ambosTotal}
                     </span>
                   </div>
-                  <div className="p-3 bg-[#8fa66a]/20 text-[#8fa66a] rounded-2xl">
+                  <div className="p-3 bg-moven-primary/10 text-moven-primary dark:bg-moven-olive/20 dark:text-moven-olive rounded-2xl">
                     <Users className="w-6 h-6" />
                   </div>
                 </div>
 
-                <div className="bg-[var(--card)] p-5 rounded-2xl border border-[var(--terra)]/20 shadow-sm flex items-center justify-between">
+                <div className="bg-surface p-5 rounded-2xl border border-line shadow-xs flex items-center justify-between">
                   <div className="w-full pr-2">
-                    <span className="text-xs text-[var(--mut)] font-semibold uppercase tracking-wider block mb-1">
+                    <span className="text-xs text-ink-muted font-semibold uppercase tracking-wider block mb-1">
                       Vagas Missão Amazonas
                     </span>
                     <div className="flex items-baseline gap-2">
-                      <span className="text-3xl font-heading font-bold text-[var(--ink)]">
+                      <span className="text-3xl font-heading font-bold text-ink">
                         {metrics.missaoPaidSlots}
                       </span>
-                      <span className="text-sm text-[var(--mut)]">
+                      <span className="text-sm text-ink-muted">
                         / {metrics.missaoMaxSlots} mínimas
                       </span>
                     </div>
-                    <div className="w-full bg-black/10 dark:bg-white/10 h-2 rounded-full mt-2 overflow-hidden">
+                    <div className="w-full bg-surface-sunken h-2 rounded-full mt-2 overflow-hidden">
                       <div
-                        className="bg-[#8fa66a] h-full rounded-full transition-all"
+                        className="bg-moven-olive h-full rounded-full transition-all"
                         style={{
                           width: `${Math.min(
                             (metrics.missaoPaidSlots / metrics.missaoMaxSlots) * 100,
@@ -465,41 +459,41 @@ export default function AdminDashboardPage() {
                       />
                     </div>
                   </div>
-                  <div className="p-3 bg-[var(--terra)]/20 text-[var(--terra)] rounded-2xl flex-shrink-0">
+                  <div className="p-3 bg-moven-secondary/12 text-moven-secondary dark:bg-moven-blue/15 dark:text-moven-blue rounded-2xl flex-shrink-0">
                     <Anchor className="w-6 h-6" />
                   </div>
                 </div>
 
-                <div className="bg-[var(--card)] p-5 rounded-2xl border border-[var(--terra)]/20 shadow-sm flex items-center justify-between">
+                <div className="bg-surface p-5 rounded-2xl border border-line shadow-xs flex items-center justify-between">
                   <div>
-                    <span className="text-xs text-[var(--mut)] font-semibold uppercase tracking-wider block mb-1">
+                    <span className="text-xs text-ink-muted font-semibold uppercase tracking-wider block mb-1">
                       Pagos / Confirmados
                     </span>
-                    <span className="text-3xl font-heading font-bold text-emerald-700 dark:text-emerald-400">
+                    <span className="text-3xl font-heading font-bold text-status-success">
                       {metrics.totalPaid}
                     </span>
-                    <span className="text-xs text-[var(--mut)] block mt-1">
+                    <span className="text-xs text-ink-muted block mt-1">
                       R$ {(metrics.totalRevenueCents / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
                     </span>
                   </div>
-                  <div className="p-3 bg-emerald-500/20 text-emerald-600 rounded-2xl">
+                  <div className="p-3 bg-status-success/15 text-status-success rounded-2xl">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
                 </div>
 
-                <div className="bg-[var(--card)] p-5 rounded-2xl border border-[var(--terra)]/20 shadow-sm flex items-center justify-between">
+                <div className="bg-surface p-5 rounded-2xl border border-line shadow-xs flex items-center justify-between">
                   <div>
-                    <span className="text-xs text-[var(--mut)] font-semibold uppercase tracking-wider block mb-1">
+                    <span className="text-xs text-ink-muted font-semibold uppercase tracking-wider block mb-1">
                       Pendentes & Lista de Espera
                     </span>
-                    <span className="text-3xl font-heading font-bold text-amber-600 dark:text-amber-400">
+                    <span className="text-3xl font-heading font-bold text-status-warning">
                       {metrics.totalPending + metrics.totalWaitlist}
                     </span>
-                    <span className="text-xs text-[var(--mut)] block mt-1">
+                    <span className="text-xs text-ink-muted block mt-1">
                       {metrics.totalPending} pendentes · {metrics.totalWaitlist} lista de espera
                     </span>
                   </div>
-                  <div className="p-3 bg-amber-500/20 text-amber-500 rounded-2xl">
+                  <div className="p-3 bg-status-warning/15 text-status-warning rounded-2xl">
                     <Clock className="w-6 h-6" />
                   </div>
                 </div>
@@ -508,46 +502,46 @@ export default function AdminDashboardPage() {
 
             {/* Anti-Bot Traffic & Interest KPIs */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="bg-[var(--card)] p-5 rounded-2xl border border-[#8fa66a]/30 shadow-sm flex items-center justify-between">
+              <div className="bg-surface p-5 rounded-2xl border border-line shadow-xs flex items-center justify-between">
                 <div>
-                  <span className="text-xs text-[var(--mut)] font-semibold uppercase tracking-wider block mb-1">
+                  <span className="text-xs text-ink-muted font-semibold uppercase tracking-wider block mb-1">
                     Visitas Reais (Sem Bots)
                   </span>
-                  <span className="text-3xl font-heading font-bold text-[var(--ink)]">
+                  <span className="text-3xl font-heading font-bold text-ink">
                     {analytics.uniqueVisits.toLocaleString("pt-BR")}
                   </span>
-                  <span className="text-xs text-[var(--mut)] block mt-1">
+                  <span className="text-xs text-ink-muted block mt-1">
                     Visitantes humanos únicos
                   </span>
                 </div>
-                <div className="p-3 bg-[#8fa66a]/20 text-[#8fa66a] rounded-2xl">
+                <div className="p-3 bg-moven-primary/10 text-moven-primary dark:bg-moven-olive/20 dark:text-moven-olive rounded-2xl">
                   <Eye className="w-6 h-6" />
                 </div>
               </div>
 
-              <div className="bg-[var(--card)] p-5 rounded-2xl border border-[#8fa66a]/30 shadow-sm flex items-center justify-between">
+              <div className="bg-surface p-5 rounded-2xl border border-line shadow-xs flex items-center justify-between">
                 <div>
-                  <span className="text-xs text-[var(--mut)] font-semibold uppercase tracking-wider block mb-1">
+                  <span className="text-xs text-ink-muted font-semibold uppercase tracking-wider block mb-1">
                     Pessoas Interessadas
                   </span>
-                  <span className="text-3xl font-heading font-bold text-[var(--ink)]">
+                  <span className="text-3xl font-heading font-bold text-ink">
                     {analytics.interestedCount.toLocaleString("pt-BR")}
                   </span>
-                  <span className="text-xs text-[var(--mut)] block mt-1">
+                  <span className="text-xs text-ink-muted block mt-1">
                     Cliques em inscrição, grupo ou interesse
                   </span>
                 </div>
-                <div className="p-3 bg-rose-500/15 text-rose-500 rounded-2xl">
+                <div className="p-3 bg-status-danger/12 text-status-danger rounded-2xl">
                   <Heart className="w-6 h-6" />
                 </div>
               </div>
 
-              <div className="bg-[var(--card)] p-5 rounded-2xl border border-[#8fa66a]/30 shadow-sm flex items-center justify-between">
+              <div className="bg-surface p-5 rounded-2xl border border-line shadow-xs flex items-center justify-between">
                 <div>
-                  <span className="text-xs text-[var(--mut)] font-semibold uppercase tracking-wider block mb-1">
+                  <span className="text-xs text-ink-muted font-semibold uppercase tracking-wider block mb-1">
                     Taxa de Interesse
                   </span>
-                  <span className="text-3xl font-heading font-bold text-emerald-700 dark:text-emerald-400">
+                  <span className="text-3xl font-heading font-bold text-status-success">
                     {analytics.uniqueVisits > 0
                       ? `${Math.min(
                           Math.round(
@@ -558,26 +552,26 @@ export default function AdminDashboardPage() {
                         )}%`
                       : "0%"}
                   </span>
-                  <span className="text-xs text-[var(--mut)] block mt-1">
+                  <span className="text-xs text-ink-muted block mt-1">
                     Interessados / visitas únicas
                   </span>
                 </div>
-                <div className="p-3 bg-emerald-500/20 text-emerald-600 rounded-2xl">
+                <div className="p-3 bg-status-success/15 text-status-success rounded-2xl">
                   <TrendingUp className="w-6 h-6" />
                 </div>
               </div>
             </div>
 
             {/* Filters */}
-            <div className="bg-[var(--card)] p-4 rounded-2xl border border-[var(--terra)]/20 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div className="bg-surface p-4 rounded-2xl border border-line shadow-xs flex flex-wrap items-center justify-between gap-4">
               <div className="flex-1 min-w-[240px] relative">
-                <Search className="w-4 h-4 text-[var(--mut)] absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder="Buscar por nome, CPF ou e-mail..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full bg-white/70 dark:bg-black/30 border border-black/10 dark:border-white/10 rounded-xl pl-9 pr-4 py-2 text-sm focus:outline-none focus:border-[#8fa66a]"
+                  className="w-full min-h-[42px] bg-surface-sunken border border-line-strong rounded-xl pl-9 pr-4 py-2 text-sm text-ink focus:outline-none focus:border-moven-primary dark:focus:border-moven-olive"
                 />
               </div>
 
@@ -585,7 +579,7 @@ export default function AdminDashboardPage() {
                 <select
                   value={modalityFilter}
                   onChange={(e) => setModalityFilter(e.target.value)}
-                  className="bg-white/70 dark:bg-black/30 border border-black/10 dark:border-white/10 rounded-xl px-3 py-2 text-sm focus:outline-none"
+                  className="min-h-[42px] bg-surface-sunken border border-line-strong rounded-xl px-3 py-2 text-sm text-ink focus:outline-none"
                 >
                   <option value="">Todas Modalidades</option>
                   <option value="SCHOOL">Escola de Missões</option>
@@ -596,7 +590,7 @@ export default function AdminDashboardPage() {
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="bg-white/70 dark:bg-black/30 border border-black/10 dark:border-white/10 rounded-xl px-3 py-2 text-sm focus:outline-none"
+                  className="min-h-[42px] bg-surface-sunken border border-line-strong rounded-xl px-3 py-2 text-sm text-ink focus:outline-none"
                 >
                   <option value="">Todos os Status</option>
                   <option value="PAID">Confirmado (Pago)</option>
@@ -606,18 +600,20 @@ export default function AdminDashboardPage() {
                 </select>
 
                 <button
+                  type="button"
                   onClick={handleTriggerReminders}
                   disabled={sendingReminders}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#8fa66a]/20 hover:bg-[#8fa66a]/30 text-[var(--ink)] rounded-xl text-xs font-semibold transition-colors disabled:opacity-50"
+                  className="min-h-[42px] inline-flex items-center gap-1.5 px-3 py-2 bg-surface-sunken hover:bg-line text-ink border border-line rounded-xl text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
                   title="Enviar lembrete por e-mail para pendentes há 7+ dias"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#8fa66a]" />
+                  <Mail className="w-3.5 h-3.5 text-moven-olive-strong dark:text-moven-olive" />
                   {sendingReminders ? "Enviando..." : "Lembretes (+7d)"}
                 </button>
 
                 <button
+                  type="button"
                   onClick={loadData}
-                  className="p-2 bg-black/5 dark:bg-white/10 rounded-xl hover:bg-black/10 transition-colors"
+                  className="min-w-[42px] min-h-[42px] flex items-center justify-center bg-surface-sunken border border-line rounded-xl hover:bg-line transition-colors cursor-pointer"
                   title="Recarregar dados"
                 >
                   <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
@@ -626,12 +622,12 @@ export default function AdminDashboardPage() {
             </div>
 
             {reminderNotice && (
-              <div className="p-3.5 rounded-xl bg-[#8fa66a]/15 border border-[#8fa66a]/40 text-xs font-medium text-[var(--ink)] flex items-center justify-between gap-2">
+              <div className="p-3.5 rounded-xl bg-moven-primary/10 dark:bg-moven-olive/15 border border-line-strong text-xs font-medium text-ink flex items-center justify-between gap-2">
                 <span>{reminderNotice}</span>
                 <button
                   type="button"
                   onClick={() => setReminderNotice(null)}
-                  className="text-[var(--mut)] hover:text-[var(--ink)]"
+                  className="text-ink-muted hover:text-ink cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -641,7 +637,7 @@ export default function AdminDashboardPage() {
             {/* Mobile Cards View */}
             <div className="md:hidden flex flex-col gap-3">
               {registrations.length === 0 ? (
-                <div className="bg-[var(--card)] rounded-2xl border border-[var(--terra)]/20 p-8 text-center text-sm text-[var(--mut)]">
+                <div className="bg-surface rounded-2xl border border-line p-8 text-center text-sm text-ink-muted">
                   {loading
                     ? "Carregando inscrições..."
                     : "Nenhuma inscrição encontrada com os filtros aplicados."}
@@ -650,24 +646,27 @@ export default function AdminDashboardPage() {
                 registrations.map((item) => (
                   <div
                     key={item.id}
-                    className="bg-[var(--card)] rounded-2xl border border-[var(--terra)]/20 p-4 shadow-sm space-y-3"
+                    className="bg-surface rounded-2xl border border-line p-4 shadow-xs space-y-3"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="font-semibold text-[var(--ink)] truncate">
+                        <div className="font-semibold text-ink truncate">
                           {item.fullName}
                         </div>
-                        <div className="text-xs text-[var(--mut)] break-all">
+                        <div className="text-xs text-ink-muted break-all">
                           {item.email}
                         </div>
-                        <div className="text-xs text-[var(--mut)] mt-0.5 flex flex-wrap items-center gap-1.5">
-                          <span>{item.phoneFormatted} · CPF: <span className="font-mono">{item.cpf}</span></span>
+                        <div className="text-xs text-ink-muted mt-0.5 flex flex-wrap items-center gap-1.5">
+                          <span>
+                            {item.phoneFormatted} · CPF:{" "}
+                            <span className="font-mono">{item.cpf}</span>
+                          </span>
                           {item.age !== null ? (
                             <span
                               className={`inline-flex items-center px-1.5 py-0.5 rounded font-semibold ${
                                 item.isMinor
-                                  ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
-                                  : "bg-black/5 dark:bg-white/10 text-[var(--ink)]"
+                                  ? "bg-status-warning/15 text-status-warning"
+                                  : "bg-surface-sunken text-ink"
                               }`}
                               title={`Nasc.: ${item.birthDateFormatted}`}
                             >
@@ -675,7 +674,7 @@ export default function AdminDashboardPage() {
                             </span>
                           ) : (
                             <span
-                              className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400 font-semibold"
+                              className="inline-flex items-center gap-1 text-status-warning font-semibold"
                               title="Data de nascimento não informada"
                             >
                               <AlertCircle className="w-3.5 h-3.5" />
@@ -686,35 +685,35 @@ export default function AdminDashboardPage() {
                       </div>
                       <div className="flex-shrink-0">
                         {item.paymentStatus === "PAID" && (
-                          <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-400 px-2.5 py-0.5 rounded-full">
+                          <span className="inline-flex items-center gap-1 text-xs font-bold text-status-success bg-status-success/12 px-2.5 py-0.5 rounded-full">
                             <CheckCircle2 className="w-3 h-3" /> Pago
                           </span>
                         )}
                         {item.paymentStatus === "PENDING" && (
-                          <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 bg-amber-100 dark:bg-amber-950/40 dark:text-amber-400 px-2.5 py-0.5 rounded-full">
+                          <span className="inline-flex items-center gap-1 text-xs font-bold text-status-warning bg-status-warning/12 px-2.5 py-0.5 rounded-full">
                             <Clock className="w-3 h-3" /> Pendente
                           </span>
                         )}
                         {item.paymentStatus === "WAITLIST" && (
-                          <span className="inline-flex items-center gap-1 text-xs font-bold text-purple-700 bg-purple-100 dark:bg-purple-950/40 dark:text-purple-300 px-2.5 py-0.5 rounded-full">
+                          <span className="inline-flex items-center gap-1 text-xs font-bold text-moven-secondary dark:text-moven-blue bg-moven-secondary/12 dark:bg-moven-blue/15 px-2.5 py-0.5 rounded-full">
                             <Clock className="w-3 h-3" /> Lista de Espera
                           </span>
                         )}
                         {item.paymentStatus === "CANCELED" && (
-                          <span className="inline-block text-xs font-bold text-red-700 bg-red-100 dark:bg-red-950/40 dark:text-red-400 px-2.5 py-0.5 rounded-full">
+                          <span className="inline-block text-xs font-bold text-status-danger bg-status-danger/12 px-2.5 py-0.5 rounded-full">
                             Cancelado
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/10 dark:border-white/10 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-line text-xs">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <ModalityBadges
                           modality={item.modality}
                           missionTitle={item.missionTitle}
                         />
-                        <span className="inline-block font-mono font-bold px-2 py-0.5 rounded-full bg-black/10 dark:bg-white/10 text-[var(--ink)]">
+                        <span className="inline-block font-mono font-bold px-2 py-0.5 rounded-full bg-surface-sunken text-ink border border-line">
                           Camisa: {item.shirtSize}
                         </span>
                       </div>
@@ -722,17 +721,17 @@ export default function AdminDashboardPage() {
                         <span
                           className={`px-2 py-0.5 rounded-md font-mono font-semibold ${
                             item.paymentProvider === "PIX"
-                              ? "bg-teal-500/15 text-teal-700 dark:text-teal-300"
-                              : "text-[var(--mut)]"
+                              ? "bg-moven-primary/12 text-moven-primary dark:bg-moven-olive/20 dark:text-moven-olive"
+                              : "text-ink-muted"
                           }`}
                         >
                           {item.paymentProvider}
                         </span>
-                        <span className="font-bold text-[var(--ink)]">
+                        <span className="font-bold text-ink">
                           {item.amountFormatted}
                         </span>
                         {item.couponCode && (
-                          <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">
+                          <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-status-success/12 text-status-success">
                             {item.couponCode}
                           </span>
                         )}
@@ -742,23 +741,25 @@ export default function AdminDashboardPage() {
                     <div className="flex items-center gap-2 pt-1">
                       {item.paymentStatus === "WAITLIST" ? (
                         <button
+                          type="button"
                           onClick={() => handleUpdateStatus(item.id, "PENDING")}
-                          className="flex-1 min-h-[44px] text-xs px-3 py-2 rounded-xl font-semibold bg-purple-600 text-white hover:bg-purple-700 transition-colors"
+                          className="flex-1 min-h-[44px] text-xs px-3 py-2 rounded-xl font-semibold bg-moven-secondary text-moven-light hover:opacity-90 transition-opacity cursor-pointer"
                         >
                           Liberar Vaga
                         </button>
                       ) : (
                         <button
+                          type="button"
                           onClick={() =>
                             handleUpdateStatus(
                               item.id,
                               item.paymentStatus === "PAID" ? "PENDING" : "PAID"
                             )
                           }
-                          className={`flex-1 min-h-[44px] text-xs px-3 py-2 rounded-xl font-semibold transition-colors ${
+                          className={`flex-1 min-h-[44px] text-xs px-3 py-2 rounded-xl font-semibold transition-colors cursor-pointer ${
                             item.paymentStatus === "PAID"
-                              ? "bg-amber-500/10 text-amber-700 dark:text-amber-400 hover:bg-amber-500/20"
-                              : "bg-emerald-600 text-white hover:bg-emerald-700"
+                              ? "bg-status-warning/15 text-status-warning hover:bg-status-warning/25"
+                              : "bg-status-success text-white hover:opacity-90"
                           }`}
                         >
                           {item.paymentStatus === "PAID"
@@ -767,8 +768,9 @@ export default function AdminDashboardPage() {
                         </button>
                       )}
                       <button
+                        type="button"
                         onClick={() => openEditModal(item)}
-                        className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[var(--ink)] bg-black/5 dark:bg-white/10 hover:bg-black/10 rounded-xl transition-colors"
+                        className="min-w-[44px] min-h-[44px] flex items-center justify-center text-ink bg-surface-sunken hover:bg-line rounded-xl transition-colors cursor-pointer"
                         title="Editar inscrição / camisa / missão / cancelar"
                       >
                         <Edit3 className="w-4 h-4" />
@@ -777,7 +779,7 @@ export default function AdminDashboardPage() {
                         href={item.whatsAppUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="min-w-[44px] min-h-[44px] flex items-center justify-center text-emerald-600 bg-emerald-500/10 hover:bg-emerald-500/20 rounded-xl transition-colors"
+                        className="min-w-[44px] min-h-[44px] flex items-center justify-center text-status-success bg-status-success/12 hover:bg-status-success/20 rounded-xl transition-colors"
                         title="Chamar no WhatsApp"
                       >
                         <MessageCircle className="w-5 h-5" />
@@ -789,10 +791,10 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* Desktop Table */}
-            <div className="hidden md:block bg-[var(--card)] rounded-2xl border border-[var(--terra)]/20 shadow-sm flex-1">
+            <div className="hidden md:block bg-surface rounded-2xl border border-line shadow-xs flex-1">
               <div className="overflow-x-auto lg:overflow-visible">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-[#072119] text-[#e9e1d0] text-xs uppercase tracking-wider font-heading">
+                  <thead className="bg-moven-primary dark:bg-[#071917] text-moven-light text-xs uppercase tracking-wider font-heading">
                     <tr>
                       <th className="py-3.5 px-4 rounded-tl-2xl">Inscrito</th>
                       <th className="py-3.5 px-4 whitespace-nowrap">CPF</th>
@@ -805,10 +807,10 @@ export default function AdminDashboardPage() {
                       <th className="py-3.5 px-4 text-center rounded-tr-2xl whitespace-nowrap">Ações</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-black/10 dark:divide-white/10">
+                  <tbody className="divide-y divide-line">
                     {registrations.length === 0 ? (
                       <tr>
-                        <td colSpan={9} className="py-10 text-center text-[var(--mut)]">
+                        <td colSpan={9} className="py-10 text-center text-ink-muted">
                           {loading
                             ? "Carregando inscrições..."
                             : "Nenhuma inscrição encontrada com os filtros aplicados."}
@@ -818,17 +820,17 @@ export default function AdminDashboardPage() {
                       registrations.map((item) => (
                         <tr
                           key={item.id}
-                          className="hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+                          className="hover:bg-surface-sunken/70 transition-colors"
                         >
                           <td className="py-3 px-4">
-                            <div className="font-semibold text-[var(--ink)]">
+                            <div className="font-semibold text-ink">
                               {item.fullName}
                             </div>
-                            <div className="text-xs text-[var(--mut)]">
+                            <div className="text-xs text-ink-muted">
                               {item.email} · {item.phoneFormatted}
                             </div>
                           </td>
-                          <td className="py-3 px-4 font-mono text-xs whitespace-nowrap">
+                          <td className="py-3 px-4 font-mono text-xs whitespace-nowrap text-ink-secondary">
                             {item.cpf}
                           </td>
                           <td className="py-3 px-4 text-center whitespace-nowrap">
@@ -837,19 +839,19 @@ export default function AdminDashboardPage() {
                                 <span
                                   className={`text-xs font-bold px-2 py-0.5 rounded-full ${
                                     item.isMinor
-                                      ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
-                                      : "bg-black/5 dark:bg-white/10 text-[var(--ink)]"
+                                      ? "bg-status-warning/15 text-status-warning"
+                                      : "bg-surface-sunken text-ink"
                                   }`}
                                 >
                                   {item.age} anos
                                 </span>
-                                <span className="text-[10px] text-[var(--mut)] mt-0.5">
+                                <span className="text-[10px] text-ink-muted mt-0.5">
                                   {item.birthDateFormatted}
                                 </span>
                               </div>
                             ) : (
                               <span
-                                className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                                className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-status-warning/15 text-status-warning"
                                 title="Data de nascimento não informada"
                               >
                                 <AlertCircle className="w-4 h-4" />
@@ -857,7 +859,7 @@ export default function AdminDashboardPage() {
                             )}
                           </td>
                           <td className="py-3 px-4 text-center whitespace-nowrap">
-                            <span className="inline-flex items-center justify-center w-8 h-7 font-mono text-xs font-bold rounded-lg bg-black/10 dark:bg-white/10">
+                            <span className="inline-flex items-center justify-center w-8 h-7 font-mono text-xs font-bold rounded-lg bg-surface-sunken border border-line text-ink">
                               {item.shirtSize}
                             </span>
                           </td>
@@ -867,10 +869,10 @@ export default function AdminDashboardPage() {
                               missionTitle={item.missionTitle}
                             />
                           </td>
-                          <td className="py-3 px-4 font-semibold text-xs whitespace-nowrap">
+                          <td className="py-3 px-4 font-semibold text-xs whitespace-nowrap text-ink">
                             <div>{item.amountFormatted}</div>
                             {item.couponCode && (
-                              <span className="inline-block mt-0.5 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">
+                              <span className="inline-block mt-0.5 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-status-success/12 text-status-success">
                                 {item.couponCode} (-R${" "}
                                 {((item.discountCents || 0) / 100)
                                   .toFixed(2)
@@ -881,22 +883,22 @@ export default function AdminDashboardPage() {
                           </td>
                           <td className="py-3 px-4 whitespace-nowrap">
                             {item.paymentStatus === "PAID" && (
-                              <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-400 px-2.5 py-0.5 rounded-full">
+                              <span className="inline-flex items-center gap-1 text-xs font-bold text-status-success bg-status-success/12 px-2.5 py-0.5 rounded-full">
                                 <CheckCircle2 className="w-3 h-3" /> Pago
                               </span>
                             )}
                             {item.paymentStatus === "PENDING" && (
-                              <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 bg-amber-100 dark:bg-amber-950/40 dark:text-amber-400 px-2.5 py-0.5 rounded-full">
+                              <span className="inline-flex items-center gap-1 text-xs font-bold text-status-warning bg-status-warning/12 px-2.5 py-0.5 rounded-full">
                                 <Clock className="w-3 h-3" /> Pendente
                               </span>
                             )}
                             {item.paymentStatus === "WAITLIST" && (
-                              <span className="inline-flex items-center gap-1 text-xs font-bold text-purple-700 bg-purple-100 dark:bg-purple-950/40 dark:text-purple-300 px-2.5 py-0.5 rounded-full">
+                              <span className="inline-flex items-center gap-1 text-xs font-bold text-moven-secondary dark:text-moven-blue bg-moven-secondary/12 dark:bg-moven-blue/15 px-2.5 py-0.5 rounded-full">
                                 <Clock className="w-3 h-3" /> Lista de Espera
                               </span>
                             )}
                             {item.paymentStatus === "CANCELED" && (
-                              <span className="inline-block text-xs font-bold text-red-700 bg-red-100 dark:bg-red-950/40 dark:text-red-400 px-2.5 py-0.5 rounded-full">
+                              <span className="inline-block text-xs font-bold text-status-danger bg-status-danger/12 px-2.5 py-0.5 rounded-full">
                                 Cancelado
                               </span>
                             )}
@@ -905,8 +907,8 @@ export default function AdminDashboardPage() {
                             <span
                               className={`px-2 py-0.5 rounded-md font-semibold ${
                                 item.paymentProvider === "PIX"
-                                  ? "bg-teal-500/15 text-teal-700 dark:text-teal-300"
-                                  : "text-[var(--mut)]"
+                                  ? "bg-moven-primary/12 text-moven-primary dark:bg-moven-olive/20 dark:text-moven-olive"
+                                  : "text-ink-muted"
                               }`}
                             >
                               {item.paymentProvider}
@@ -966,20 +968,20 @@ export default function AdminDashboardPage() {
       {/* Admin Edit Registration Modal */}
       {editingItem && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[var(--card)] border border-[var(--terra)]/30 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5">
-            <div className="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-3">
+          <div className="bg-surface border border-line rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5">
+            <div className="flex items-center justify-between border-b border-line pb-3">
               <div>
-                <h2 className="font-heading font-bold text-lg">
+                <h2 className="font-heading font-bold text-lg text-ink">
                   Editar Inscrição
                 </h2>
-                <p className="text-xs text-[var(--mut)]">
+                <p className="text-xs text-ink-muted">
                   {editingItem.fullName} · {editingItem.cpf}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingItem(null)}
-                className="p-1.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10"
+                className="p-2 rounded-full hover:bg-surface-sunken cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -987,7 +989,7 @@ export default function AdminDashboardPage() {
 
             <form onSubmit={handleSaveEditModal} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
                   Status da Inscrição
                 </label>
                 <select
@@ -997,7 +999,7 @@ export default function AdminDashboardPage() {
                       e.target.value as RegistrationItem["paymentStatus"]
                     )
                   }
-                  className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3 py-2 text-sm"
+                  className="w-full min-h-[42px] bg-surface-sunken border border-line-strong rounded-xl px-3 py-2 text-sm text-ink"
                 >
                   <option value="PENDING">Pendente</option>
                   <option value="PAID">Pago / Confirmado</option>
@@ -1007,7 +1009,7 @@ export default function AdminDashboardPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
                   Modalidade
                 </label>
                 <select
@@ -1017,7 +1019,7 @@ export default function AdminDashboardPage() {
                       e.target.value as RegistrationItem["modality"]
                     )
                   }
-                  className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3 py-2 text-sm"
+                  className="w-full min-h-[42px] bg-surface-sunken border border-line-strong rounded-xl px-3 py-2 text-sm text-ink"
                 >
                   <option value="SCHOOL">Escola de Missões</option>
                   <option value="MISSION">Missão (Somente Missão)</option>
@@ -1027,13 +1029,13 @@ export default function AdminDashboardPage() {
 
               {editModality !== "SCHOOL" && missions.length > 0 && (
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
                     Missão Vinculada
                   </label>
                   <select
                     value={editMissionId}
                     onChange={(e) => setEditMissionId(e.target.value)}
-                    className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3 py-2 text-sm"
+                    className="w-full min-h-[42px] bg-surface-sunken border border-line-strong rounded-xl px-3 py-2 text-sm text-ink"
                   >
                     {missions.map((m) => (
                       <option key={m.id} value={m.id}>
@@ -1045,7 +1047,7 @@ export default function AdminDashboardPage() {
               )}
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
                   Tamanho da Camisa
                 </label>
                 <select
@@ -1053,7 +1055,7 @@ export default function AdminDashboardPage() {
                   onChange={(e) =>
                     setEditShirtSize(e.target.value as ShirtSizeType)
                   }
-                  className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3 py-2 text-sm"
+                  className="w-full min-h-[42px] bg-surface-sunken border border-line-strong rounded-xl px-3 py-2 text-sm text-ink"
                 >
                   {ALLOWED_SHIRT_SIZES.map((s) => (
                     <option key={s} value={s}>
@@ -1064,7 +1066,7 @@ export default function AdminDashboardPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
                   Data de Nascimento
                 </label>
                 <input
@@ -1072,7 +1074,7 @@ export default function AdminDashboardPage() {
                   max={new Date().toISOString().slice(0, 10)}
                   value={editBirthDate}
                   onChange={(e) => setEditBirthDate(e.target.value)}
-                  className="w-full bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3 py-2 text-sm"
+                  className="w-full min-h-[42px] bg-surface-sunken border border-line-strong rounded-xl px-3 py-2 text-sm text-ink"
                 />
               </div>
 
@@ -1080,14 +1082,14 @@ export default function AdminDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setEditingItem(null)}
-                  className="flex-1 py-2.5 px-4 rounded-xl border border-black/15 dark:border-white/15 text-sm font-semibold hover:bg-black/5"
+                  className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl border border-line-strong text-sm font-semibold hover:bg-surface-sunken cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={savingEdit}
-                  className="flex-1 py-2.5 px-4 rounded-xl bg-[#8fa66a] text-[#072119] font-heading font-bold text-sm hover:bg-[#8fa66a]/90 disabled:opacity-50"
+                  className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl bg-moven-primary text-moven-light dark:bg-moven-olive dark:text-[#0B2422] font-heading font-bold text-sm hover:opacity-90 disabled:opacity-50 cursor-pointer"
                 >
                   {savingEdit ? "Salvando..." : "Salvar Alterações"}
                 </button>

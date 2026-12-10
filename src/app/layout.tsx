@@ -5,6 +5,7 @@ import "./globals.css";
 import ObservatoryBridge from "@/components/common/ObservatoryBridge";
 import NavigationProgress from "@/components/common/NavigationProgress";
 import { ToastProvider } from "@/components/ui/ToastProvider";
+import { ThemeBootstrap, ThemeProvider } from "@/components/theme";
 import { publicEnv } from "@/shared/config/env";
 
 const outfit = Outfit({
@@ -24,10 +25,7 @@ const figtree = Figtree({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf8f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#072119" },
-  ],
+  themeColor: "#15524D",
 };
 
 export const metadata: Metadata = {
@@ -65,13 +63,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" className={`${outfit.variable} ${figtree.variable}`}>
-      <body className="min-h-screen flex flex-col antialiased selection:bg-[#8fa66a] selection:text-[#072119]">
-        <Suspense fallback={null}>
-          <NavigationProgress />
-          <ObservatoryBridge />
-        </Suspense>
-        <ToastProvider>{children}</ToastProvider>
+    <html
+      lang="pt-BR"
+      suppressHydrationWarning
+      className={`${outfit.variable} ${figtree.variable}`}
+    >
+      <head>
+        <ThemeBootstrap />
+      </head>
+      <body className="min-h-screen flex flex-col antialiased selection:bg-moven-olive selection:text-[#0B2422]">
+        <ThemeProvider>
+          <Suspense fallback={null}>
+            <NavigationProgress />
+            <ObservatoryBridge />
+          </Suspense>
+          <ToastProvider>{children}</ToastProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

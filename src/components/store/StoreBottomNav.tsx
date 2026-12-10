@@ -27,12 +27,12 @@ export default function StoreBottomNav({
   return (
     <nav
       aria-label="Store navigation"
-      className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-[#e9e1d0] px-2 pt-2 pb-[max(0.6rem,env(safe-area-inset-bottom))] shadow-[0_-6px_24px_rgba(7,33,25,0.07)]"
+      className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-surface/95 backdrop-blur-md border-t border-line px-2 pt-2 pb-[max(0.6rem,env(safe-area-inset-bottom))] shadow-[0_-6px_24px_rgba(11,36,34,0.12)]"
     >
       <div className="max-w-md mx-auto grid grid-cols-5 items-center">
         <Link
           href={`/${locale}`}
-          className="flex flex-col items-center justify-center gap-0.5 py-1 text-[#5b6a5f] hover:text-[#072119] transition-colors"
+          className="min-h-[44px] flex flex-col items-center justify-center gap-0.5 py-1 text-ink-muted hover:text-ink transition-colors"
         >
           <Home className="w-5 h-5" />
           <span className="text-[10px] font-medium">{t.navHome}</span>
@@ -41,22 +41,20 @@ export default function StoreBottomNav({
         <button
           type="button"
           onClick={() => onSelectTab("SHOP")}
-          className={`flex flex-col items-center justify-center gap-0.5 py-1 transition-colors ${
+          className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 py-1 transition-colors cursor-pointer ${
             activeTab === "SHOP"
-              ? "text-[#072119] font-bold"
-              : "text-[#5b6a5f] hover:text-[#072119]"
+              ? "text-moven-primary dark:text-moven-olive font-bold"
+              : "text-ink-muted hover:text-ink"
           }`}
         >
           <span
             className={`p-1 rounded-full transition-colors ${
-              activeTab === "SHOP" ? "bg-[#8fa66a]/25" : ""
+              activeTab === "SHOP"
+                ? "bg-moven-primary/12 dark:bg-moven-olive/20"
+                : ""
             }`}
           >
-            <ShoppingBag
-              className={`w-5 h-5 ${
-                activeTab === "SHOP" ? "fill-[#072119]/15 text-[#072119]" : ""
-              }`}
-            />
+            <ShoppingBag className="w-5 h-5" />
           </span>
           <span className="text-[10px]">{t.navShop}</span>
         </button>
@@ -64,24 +62,26 @@ export default function StoreBottomNav({
         <button
           type="button"
           onClick={() => onSelectTab("WISHLIST")}
-          className={`relative flex flex-col items-center justify-center gap-0.5 py-1 transition-colors ${
+          className={`min-h-[44px] relative flex flex-col items-center justify-center gap-0.5 py-1 transition-colors cursor-pointer ${
             activeTab === "WISHLIST"
-              ? "text-[#072119] font-bold"
-              : "text-[#5b6a5f] hover:text-[#072119]"
+              ? "text-moven-primary dark:text-moven-olive font-bold"
+              : "text-ink-muted hover:text-ink"
           }`}
         >
           <span
             className={`relative p-1 rounded-full transition-colors ${
-              activeTab === "WISHLIST" ? "bg-[#8fa66a]/25" : ""
+              activeTab === "WISHLIST"
+                ? "bg-moven-primary/12 dark:bg-moven-olive/20"
+                : ""
             }`}
           >
             <Heart
               className={`w-5 h-5 ${
-                activeTab === "WISHLIST" ? "fill-[#072119] text-[#072119]" : ""
+                activeTab === "WISHLIST" ? "fill-current" : ""
               }`}
             />
             {wishlistCount > 0 && (
-              <span className="absolute -top-0.5 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-[#8fa66a] text-[#072119] text-[10px] font-bold flex items-center justify-center">
+              <span className="absolute -top-0.5 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-moven-olive text-[#0B2422] text-[10px] font-bold flex items-center justify-center">
                 {wishlistCount}
               </span>
             )}
@@ -92,12 +92,12 @@ export default function StoreBottomNav({
         <button
           type="button"
           onClick={onOpenCart}
-          className="relative flex flex-col items-center justify-center gap-0.5 py-1 text-[#5b6a5f] hover:text-[#072119] transition-colors"
+          className="min-h-[44px] relative flex flex-col items-center justify-center gap-0.5 py-1 text-ink-muted hover:text-ink transition-colors cursor-pointer"
         >
           <span className="relative p-1">
             <ShoppingCart className="w-5 h-5" />
             {cartCount > 0 && (
-              <span className="absolute -top-0.5 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-[#072119] text-[#faf8f3] text-[10px] font-bold flex items-center justify-center">
+              <span className="absolute -top-0.5 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-moven-primary text-moven-light dark:bg-moven-olive dark:text-[#0B2422] text-[10px] font-bold flex items-center justify-center">
                 {cartCount}
               </span>
             )}
@@ -107,7 +107,7 @@ export default function StoreBottomNav({
 
         <Link
           href={`/${locale}/missionary`}
-          className="flex flex-col items-center justify-center gap-0.5 py-1 text-[#5b6a5f] hover:text-[#072119] transition-colors"
+          className="min-h-[44px] flex flex-col items-center justify-center gap-0.5 py-1 text-ink-muted hover:text-ink transition-colors"
         >
           <User className="w-5 h-5" />
           <span className="text-[10px] font-medium">{t.navProfile}</span>

@@ -167,11 +167,11 @@ export default function AdminFormsPanel() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold font-heading text-[var(--ink)] flex items-center gap-2">
-            <FileSpreadsheet className="w-6 h-6 text-[#8fa66a]" />
+          <h2 className="text-xl sm:text-2xl font-bold font-heading text-ink flex items-center gap-2">
+            <FileSpreadsheet className="w-6 h-6 text-moven-olive-strong dark:text-moven-olive" />
             Formulários MOVEN
           </h2>
-          <p className="text-xs sm:text-sm text-[var(--mut)] mt-1">
+          <p className="text-xs sm:text-sm text-ink-muted mt-1">
             Crie formulários estilo Google Forms, gere QR Code ao publicar e acompanhe as respostas ao vivo.
           </p>
         </div>
@@ -192,9 +192,9 @@ export default function AdminFormsPanel() {
                 setView("builder");
               }
             }}
-            className="inline-flex items-center gap-2 bg-[#072119] text-[#e9e1d0] font-heading font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full hover:bg-[var(--terra)] transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 bg-moven-primary dark:bg-[#071917] text-moven-light font-heading font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full hover:opacity-90 transition-colors shadow-sm"
           >
-            <Sparkles className="w-4 h-4 text-[#8fa66a]" />
+            <Sparkles className="w-4 h-4 text-moven-olive-strong dark:text-moven-olive" />
             Usar Modelo: Desafio Escola
           </button>
 
@@ -204,7 +204,7 @@ export default function AdminFormsPanel() {
               setActiveForm(null);
               setView("builder");
             }}
-            className="inline-flex items-center gap-2 bg-[#8fa66a] text-[#072119] font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full hover:bg-[#e9e1d0] transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 bg-moven-olive text-[#0B2422] font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full hover:bg-moven-light transition-colors shadow-sm"
           >
             <Plus className="w-4 h-4" />
             Novo Formulário
@@ -213,11 +213,11 @@ export default function AdminFormsPanel() {
       </div>
 
       {loading ? (
-        <div className="py-12 text-center text-sm text-[var(--mut)]">
+        <div className="py-12 text-center text-sm text-ink-muted">
           Carregando formulários...
         </div>
       ) : forms.length === 0 ? (
-        <div className="bg-[var(--card)] border border-[var(--terra)]/20 rounded-2xl p-10 text-center text-sm text-[var(--mut)]">
+        <div className="bg-surface border border-line rounded-2xl p-10 text-center text-sm text-ink-muted">
           Nenhum formulário criado ainda. Clique em <strong>Novo Formulário</strong> para começar.
         </div>
       ) : (
@@ -227,7 +227,7 @@ export default function AdminFormsPanel() {
             return (
               <div
                 key={f.id}
-                className="bg-[var(--card)] border border-[var(--terra)]/20 rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4"
+                className="bg-surface border border-line rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4"
               >
                 <div
                   className="space-y-2 cursor-pointer"
@@ -237,7 +237,7 @@ export default function AdminFormsPanel() {
                   }}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-heading font-bold text-base text-[var(--ink)] hover:text-[#8fa66a] transition-colors">
+                    <h3 className="font-heading font-bold text-base text-ink hover:text-moven-olive-strong dark:text-moven-olive transition-colors">
                       {f.title}
                     </h3>
                     <span
@@ -248,14 +248,14 @@ export default function AdminFormsPanel() {
                   </div>
 
                   {f.description && (
-                    <p className="text-xs text-[var(--mut)] line-clamp-2">
+                    <p className="text-xs text-ink-muted line-clamp-2">
                       {f.description}
                     </p>
                   )}
 
-                  <div className="text-xs text-[var(--mut)] flex flex-wrap items-center gap-3 pt-1">
+                  <div className="text-xs text-ink-muted flex flex-wrap items-center gap-3 pt-1">
                     <span>
-                      <strong className="text-[var(--ink)]">
+                      <strong className="text-ink">
                         {f.responseCount}
                       </strong>{" "}
                       {f.responseCount === 1 ? "resposta" : "respostas"}
@@ -277,7 +277,7 @@ export default function AdminFormsPanel() {
                         setActiveForm(f);
                         setView("results");
                       }}
-                      className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#072119] text-[#e9e1d0] hover:bg-[var(--terra)]"
+                      className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-xl bg-moven-primary dark:bg-[#071917] text-moven-light hover:opacity-90"
                     >
                       <BarChart3 className="w-3.5 h-3.5" /> Resultados
                     </button>
@@ -288,7 +288,7 @@ export default function AdminFormsPanel() {
                         setActiveForm(f);
                         setView("builder");
                       }}
-                      className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#072119] text-[#e9e1d0] hover:bg-[var(--terra)]"
+                      className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-xl bg-moven-primary dark:bg-[#071917] text-moven-light hover:opacity-90"
                     >
                       <Edit3 className="w-3.5 h-3.5" /> Editar
                     </button>
@@ -298,7 +298,7 @@ export default function AdminFormsPanel() {
                     <button
                       type="button"
                       onClick={() => setQrModalForm(f)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#8fa66a] text-[#072119] hover:bg-[#e9e1d0]"
+                      className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-xl bg-moven-olive text-[#0B2422] hover:bg-moven-light"
                     >
                       <QrCode className="w-3.5 h-3.5" /> QR Code
                     </button>

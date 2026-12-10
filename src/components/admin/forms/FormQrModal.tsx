@@ -24,7 +24,7 @@ export default function FormQrModal({ title, slug, onClose }: FormQrModalProps) 
       width: 360,
       margin: 2,
       color: {
-        dark: "#072119",
+        dark: "#15524D",
         light: "#ffffff",
       },
     })
@@ -52,11 +52,11 @@ export default function FormQrModal({ title, slug, onClose }: FormQrModalProps) 
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-[var(--card)] border border-[var(--terra)]/30 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5 text-center">
+      <div className="bg-surface border border-line rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5 text-center">
         <div className="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-3 text-left">
           <div className="min-w-0 pr-2">
             <h3 className="font-heading font-bold text-base truncate">{title}</h3>
-            <p className="text-xs text-[var(--mut)]">
+            <p className="text-xs text-ink-muted">
               Formulário publicado · QR Code e Link
             </p>
           </div>
@@ -82,13 +82,13 @@ export default function FormQrModal({ title, slug, onClose }: FormQrModalProps) 
         )}
 
         <div className="flex items-center justify-between gap-2 bg-white/80 dark:bg-black/30 p-2.5 rounded-xl border border-black/10 dark:border-white/10 text-left">
-          <span className="font-mono text-xs truncate text-[var(--ink)]">
+          <span className="font-mono text-xs truncate text-ink">
             {formUrl}
           </span>
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1 text-xs font-semibold bg-[#8fa66a] text-[#072119] px-3 py-1.5 rounded-lg hover:bg-[#e9e1d0] transition-colors flex-shrink-0"
+            className="inline-flex items-center gap-1 text-xs font-semibold bg-moven-olive text-[#0B2422] px-3 py-1.5 rounded-lg hover:bg-moven-light transition-colors flex-shrink-0"
           >
             {copied ? (
               <>
@@ -107,7 +107,7 @@ export default function FormQrModal({ title, slug, onClose }: FormQrModalProps) 
             type="button"
             onClick={handleDownloadPng}
             disabled={!qrDataUrl}
-            className="inline-flex items-center justify-center gap-1.5 bg-[#072119] text-[#e9e1d0] font-heading font-semibold text-xs py-2.5 px-3 rounded-xl hover:bg-[var(--terra)] transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 bg-moven-primary dark:bg-[#071917] text-moven-light font-heading font-semibold text-xs py-2.5 px-3 rounded-xl hover:opacity-90 transition-colors"
           >
             <Download className="w-4 h-4" />
             Baixar PNG
@@ -125,7 +125,7 @@ export default function FormQrModal({ title, slug, onClose }: FormQrModalProps) 
             href={`/pt/forms/${slug}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 bg-black/10 dark:bg-white/10 text-[var(--ink)] font-heading font-semibold text-xs py-2.5 px-3 rounded-xl hover:bg-black/20 transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 bg-black/10 dark:bg-white/10 text-ink font-heading font-semibold text-xs py-2.5 px-3 rounded-xl hover:bg-black/20 transition-colors"
           >
             <ExternalLink className="w-4 h-4" />
             Abrir

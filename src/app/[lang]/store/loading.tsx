@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 
 export default function StoreLoading() {
   return (
-    <div className="min-h-screen bg-[#faf8f3] pt-5 pb-24 px-4 sm:px-6">
+    <div className="min-h-screen bg-canvas pt-5 pb-24 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto space-y-5">
         {/* Header */}
         <div className="flex items-center justify-between gap-3">
@@ -40,7 +40,7 @@ export default function StoreLoading() {
           {Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
-              className="bg-white rounded-[24px] border border-[#e9e1d0] p-2.5 sm:p-3 space-y-3"
+              className="bg-surface rounded-[24px] border border-line p-2.5 sm:p-3 space-y-3"
             >
               <Skeleton className="aspect-square rounded-[18px]" />
               <div className="space-y-2 px-1">

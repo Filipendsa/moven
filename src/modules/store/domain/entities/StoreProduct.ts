@@ -113,7 +113,7 @@ export class StoreProduct extends Entity<StoreProductProps> {
           title,
           description,
           price: params.price,
-          images: cleanImages.length > 0 ? cleanImages : ["/images/moven-logo.jpg"],
+          images: cleanImages.length > 0 ? cleanImages : ["/images/moven-logo.png"],
           hasSizes: Boolean(params.hasSizes),
           likesCount: Math.max(0, params.likesCount || 0),
           isActive: params.isActive ?? true,

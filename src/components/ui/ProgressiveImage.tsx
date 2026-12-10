@@ -22,7 +22,7 @@ export default function ProgressiveImage({
       {!loaded && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[#e9e1d0]/75 animate-pulse"
+          className="absolute inset-0 bg-surface-sunken animate-pulse"
         />
       )}
       <img

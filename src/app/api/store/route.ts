@@ -81,7 +81,7 @@ export async function GET() {
                 currency: "BRL",
               })}`
             : `-${c.discountValue}%`,
-        image: "/images/moven-logo.jpg",
+        image: "/images/moven-logo.png",
       }));
 
     const productHighlights = payload.map((p) => ({
@@ -90,7 +90,7 @@ export async function GET() {
       productId: p.id,
       title: p.title,
       subtitle: p.priceFormatted,
-      image: p.images[0] || "/images/moven-logo.jpg",
+      image: p.images[0] || "/images/moven-logo.png",
     }));
 
     const highlights = [...productHighlights, ...activeCampaignCoupons];

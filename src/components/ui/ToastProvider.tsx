@@ -71,15 +71,15 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className="pointer-events-auto w-full bg-[#072119] text-[#faf8f3] border border-[#8fa66a]/40 rounded-full px-4 py-2.5 shadow-2xl flex items-center justify-between gap-3 animate-[movenToastIn_0.22s_ease-out]"
+            className="pointer-events-auto w-full bg-moven-primary text-moven-light border border-moven-olive/40 rounded-full px-4 py-2.5 shadow-2xl flex items-center justify-between gap-3 animate-[movenToastIn_0.22s_ease-out]"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               {toast.variant === "favorite" ? (
-                <Heart className="w-4 h-4 fill-[#d9483b] text-[#d9483b] flex-shrink-0" />
+                <Heart className="w-4 h-4 fill-status-danger text-status-danger flex-shrink-0" />
               ) : toast.variant === "info" ? (
-                <Info className="w-4 h-4 text-[#8fa66a] flex-shrink-0" />
+                <Info className="w-4 h-4 text-moven-olive flex-shrink-0" />
               ) : (
-                <span className="w-5 h-5 rounded-full bg-[#8fa66a] text-[#072119] flex items-center justify-center flex-shrink-0">
+                <span className="w-5 h-5 rounded-full bg-moven-olive text-[#0B2422] flex items-center justify-center flex-shrink-0">
                   <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                 </span>
               )}
@@ -96,7 +96,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                     toast.onAction?.();
                     dismiss(toast.id);
                   }}
-                  className="text-xs font-bold text-[#8fa66a] hover:underline px-1.5 py-0.5"
+                  className="text-xs font-bold text-moven-olive hover:underline px-1.5 py-0.5"
                 >
                   {toast.actionLabel}
                 </button>
@@ -105,7 +105,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 type="button"
                 aria-label="Close notification"
                 onClick={() => dismiss(toast.id)}
-                className="text-[#cfc9b8] hover:text-white p-0.5"
+                className="text-moven-light/80 hover:text-white p-0.5"
               >
                 <X className="w-3.5 h-3.5" />
               </button>

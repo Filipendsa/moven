@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Escola de Missões, Missão Amazonas 2027 e Lojinha Oficial do MOVEN · Igreja UNASP-HT.",
     start_url: "/pt",
     display: "standalone",
-    background_color: "#faf8f3",
-    theme_color: "#072119",
+    background_color: "#F2F2F2",
+    theme_color: "#15524D",
     orientation: "portrait",
     icons: [
       {
@@ -18,9 +18,9 @@ export default function manifest(): MetadataRoute.Manifest {
         type: "image/x-icon",
       },
       {
-        src: "/images/moven-logo.jpg",
+        src: "/icon",
         sizes: "512x512",
-        type: "image/jpeg",
+        type: "image/png",
         purpose: "any",
       },
     ],

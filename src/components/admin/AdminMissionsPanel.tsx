@@ -172,10 +172,10 @@ export default function AdminMissionsPanel() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold font-heading text-[var(--ink)]">
+          <h2 className="text-xl font-bold font-heading text-ink">
             Catálogo de Missões
           </h2>
-          <p className="text-xs text-[var(--mut)]">
+          <p className="text-xs text-ink-muted">
             Cadastre novas expedições, defina a missão em destaque na página inicial e gerencie vagas e lista de espera.
           </p>
         </div>
@@ -185,7 +185,7 @@ export default function AdminMissionsPanel() {
             resetForm();
             setShowForm(!showForm);
           }}
-          className="inline-flex items-center gap-2 bg-[#072119] text-[#e9e1d0] text-xs font-semibold px-4 py-2.5 rounded-full hover:bg-[var(--terra)] transition-colors"
+          className="inline-flex items-center gap-2 bg-moven-primary dark:bg-[#071917] text-moven-light text-xs font-semibold px-4 py-2.5 rounded-full hover:opacity-90 transition-colors"
         >
           {showForm ? (
             <>
@@ -193,7 +193,7 @@ export default function AdminMissionsPanel() {
             </>
           ) : (
             <>
-              <Plus className="w-4 h-4 text-[#8fa66a]" /> Cadastrar Nova Missão
+              <Plus className="w-4 h-4 text-moven-olive-strong dark:text-moven-olive" /> Cadastrar Nova Missão
             </>
           )}
         </button>
@@ -203,7 +203,7 @@ export default function AdminMissionsPanel() {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="bg-[var(--card)] p-6 rounded-2xl border-2 border-[#8fa66a]/40 shadow-lg space-y-4"
+          className="bg-surface p-6 rounded-2xl border-2 border-moven-primary dark:border-moven-olive/40 shadow-lg space-y-4"
         >
           <h3 className="font-bold font-heading text-lg">
             {editingId ? "Editar Missão" : "Nova Missão"}
@@ -375,7 +375,7 @@ export default function AdminMissionsPanel() {
                 type="checkbox"
                 checked={waitlistEnabled}
                 onChange={(e) => setWaitlistEnabled(e.target.checked)}
-                className="accent-[#8fa66a]"
+                className="accent-moven-primary dark:accent-moven-olive"
               />
               Habilitar Lista de Espera após atingir o limite de vagas
             </label>
@@ -384,7 +384,7 @@ export default function AdminMissionsPanel() {
                 type="checkbox"
                 checked={isFeatured}
                 onChange={(e) => setIsFeatured(e.target.checked)}
-                className="accent-[#8fa66a]"
+                className="accent-moven-primary dark:accent-moven-olive"
               />
               Colocar em Destaque na Página Inicial
             </label>
@@ -393,7 +393,7 @@ export default function AdminMissionsPanel() {
                 type="checkbox"
                 checked={isActive}
                 onChange={(e) => setIsActive(e.target.checked)}
-                className="accent-[#8fa66a]"
+                className="accent-moven-primary dark:accent-moven-olive"
               />
               Visível para o público
             </label>
@@ -403,7 +403,7 @@ export default function AdminMissionsPanel() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 bg-[#8fa66a] text-[#072119] font-heading font-bold px-6 py-2.5 rounded-full hover:bg-[#8fa66a]/90 transition-colors text-sm disabled:opacity-50"
+              className="inline-flex items-center gap-2 bg-moven-olive text-[#0B2422] font-heading font-bold px-6 py-2.5 rounded-full hover:bg-moven-olive/90 transition-colors text-sm disabled:opacity-50"
             >
               {saving ? (
                 <>
@@ -419,7 +419,7 @@ export default function AdminMissionsPanel() {
 
       {/* Missions List */}
       {loading ? (
-        <div className="py-10 text-center text-sm text-[var(--mut)]">
+        <div className="py-10 text-center text-sm text-ink-muted">
           Carregando catálogo de missões...
         </div>
       ) : (
@@ -427,17 +427,17 @@ export default function AdminMissionsPanel() {
           {missions.map((m) => (
             <div
               key={m.id}
-              className={`bg-[var(--card)] p-5 rounded-2xl border shadow-sm flex flex-col justify-between gap-4 ${
+              className={`bg-surface p-5 rounded-2xl border shadow-sm flex flex-col justify-between gap-4 ${
                 m.isFeatured
-                  ? "border-2 border-[#8fa66a]"
-                  : "border-[var(--terra)]/20"
+                  ? "border-2 border-moven-primary dark:border-moven-olive"
+                  : "border-line"
               }`}
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <div className="flex items-center gap-2">
                     {m.isFeatured && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold bg-[#8fa66a] text-[#072119] px-2.5 py-0.5 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold bg-moven-olive text-[#0B2422] px-2.5 py-0.5 rounded-full">
                         <Star className="w-3 h-3 fill-current" /> Destaque
                       </span>
                     )}
@@ -458,10 +458,10 @@ export default function AdminMissionsPanel() {
                   </span>
                 </div>
 
-                <h3 className="text-lg font-bold font-heading text-[var(--ink)]">
+                <h3 className="text-lg font-bold font-heading text-ink">
                   {m.title}
                 </h3>
-                <div className="text-xs text-[var(--mut)] flex flex-wrap gap-3 mt-1 mb-2">
+                <div className="text-xs text-ink-muted flex flex-wrap gap-3 mt-1 mb-2">
                   <span className="inline-flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5" /> {m.startDate} – {m.endDate}
                   </span>
@@ -479,7 +479,7 @@ export default function AdminMissionsPanel() {
                     <Clock className="w-3.5 h-3.5" />
                     {m.waitlistCount} lista de espera
                   </span>
-                  <span className="text-[var(--mut)]">
+                  <span className="text-ink-muted">
                     {m.pendingCount} pendentes
                   </span>
                 </div>
@@ -489,14 +489,14 @@ export default function AdminMissionsPanel() {
                 {!m.isFeatured && (
                   <button
                     onClick={() => handleFeature(m.id)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-[#8fa66a]/20 text-[var(--ink)] hover:bg-[#8fa66a]/40 transition-colors"
+                    className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-moven-olive/20 text-ink hover:bg-moven-olive/40 transition-colors"
                   >
                     <Star className="w-3.5 h-3.5" /> Destacar na Home
                   </button>
                 )}
                 <button
                   onClick={() => handleEdit(m)}
-                  className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-[#072119] text-[#e9e1d0] hover:bg-[var(--terra)] transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-moven-primary dark:bg-[#071917] text-moven-light hover:opacity-90 transition-colors"
                 >
                   <Edit3 className="w-3.5 h-3.5" /> Editar
                 </button>

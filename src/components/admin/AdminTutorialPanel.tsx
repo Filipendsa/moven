@@ -65,7 +65,7 @@ export default function AdminTutorialPanel() {
       icon: Compass,
       badge: "Passo 2",
       title: "Missões & Lista de Espera",
-      color: "text-[#8fa66a] bg-[#8fa66a]/20",
+      color: "text-moven-olive-strong dark:text-moven-olive bg-moven-olive/20",
       summary:
         "Cadastre expedições, controle o mínimo de 28 vagas pagas e acompanhe a Lista de Espera automática.",
       items: [
@@ -169,7 +169,7 @@ export default function AdminTutorialPanel() {
       icon: ShieldCheck,
       badge: "Passo 6",
       title: "Área do Missionário & Segurança",
-      color: "text-[var(--terra)] bg-[var(--terra)]/20",
+      color: "text-moven-secondary dark:text-moven-blue bg-[var(--terra)]/20",
       summary:
         "Entenda como o participante acompanha sua vaga e como os dados são protegidos.",
       items: [
@@ -217,9 +217,9 @@ export default function AdminTutorialPanel() {
   return (
     <div className="space-y-6">
       {/* Intro Banner */}
-      <div className="bg-[#072119] text-[#e9e1d0] p-6 sm:p-8 rounded-3xl border border-[#8fa66a]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <div className="bg-moven-primary dark:bg-[#071917] text-moven-light p-6 sm:p-8 rounded-3xl border border-moven-primary dark:border-moven-olive/30 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
         <div className="flex items-start gap-4">
-          <div className="p-3 bg-[#8fa66a]/20 text-[#8fa66a] rounded-2xl flex-shrink-0">
+          <div className="p-3 bg-moven-olive/20 text-moven-olive-strong dark:text-moven-olive rounded-2xl flex-shrink-0">
             <BookOpen className="w-7 h-7" />
           </div>
           <div>
@@ -235,7 +235,7 @@ export default function AdminTutorialPanel() {
         <button
           type="button"
           onClick={() => setActiveIndex(0)}
-          className="inline-flex items-center justify-center gap-2 bg-[#8fa66a] text-[#072119] font-heading font-bold text-xs sm:text-sm px-5 py-3 rounded-full hover:bg-[#e9e1d0] transition-colors flex-shrink-0 shadow-lg"
+          className="inline-flex items-center justify-center gap-2 bg-moven-olive text-[#0B2422] font-heading font-bold text-xs sm:text-sm px-5 py-3 rounded-full hover:bg-moven-light transition-colors flex-shrink-0 shadow-lg"
         >
           <PlayCircle className="w-4 h-4" />
           Iniciar Tour Passo a Passo
@@ -251,25 +251,25 @@ export default function AdminTutorialPanel() {
               key={step.badge}
               type="button"
               onClick={() => setActiveIndex(index)}
-              className="text-left bg-[var(--card)] p-5 rounded-2xl border border-[var(--terra)]/20 hover:border-[#8fa66a] transition-all shadow-sm hover:shadow-md flex flex-col justify-between gap-3 group"
+              className="text-left bg-surface p-5 rounded-2xl border border-line hover:border-moven-primary dark:border-moven-olive transition-all shadow-sm hover:shadow-md flex flex-col justify-between gap-3 group"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div className={`p-2.5 rounded-xl ${step.color}`}>
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[11px] font-mono font-bold text-[var(--mut)] bg-black/5 dark:bg-white/5 px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-mono font-bold text-ink-muted bg-black/5 dark:bg-white/5 px-2.5 py-0.5 rounded-full">
                     {step.badge}
                   </span>
                 </div>
-                <h3 className="font-heading font-bold text-base text-[var(--ink)] group-hover:text-[#8fa66a] transition-colors">
+                <h3 className="font-heading font-bold text-base text-ink group-hover:text-moven-olive-strong dark:text-moven-olive transition-colors">
                   {step.title}
                 </h3>
-                <p className="text-xs text-[var(--mut)] leading-relaxed">
+                <p className="text-xs text-ink-muted leading-relaxed">
                   {step.summary}
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#8fa66a]">
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-moven-olive-strong dark:text-moven-olive">
                 Abrir tópico <ChevronRight className="w-3.5 h-3.5" />
               </span>
             </button>
@@ -278,20 +278,20 @@ export default function AdminTutorialPanel() {
       </div>
 
       {/* Footer Info */}
-      <div className="bg-[var(--card)] p-5 rounded-2xl border border-[var(--terra)]/20 flex items-center justify-between flex-wrap gap-3 text-xs text-[var(--mut)]">
+      <div className="bg-surface p-5 rounded-2xl border border-line flex items-center justify-between flex-wrap gap-3 text-xs text-ink-muted">
         <div className="flex items-center gap-2">
-          <Anchor className="w-4 h-4 text-[#8fa66a]" />
+          <Anchor className="w-4 h-4 text-moven-olive-strong dark:text-moven-olive" />
           <span>MOVEN · Núcleo de Missões · Igreja UNASP-HT</span>
         </div>
         <div className="flex items-center gap-2">
-          <Download className="w-4 h-4 text-[#8fa66a]" />
+          <Download className="w-4 h-4 text-moven-olive-strong dark:text-moven-olive" />
           <span>
             Dúvidas técnicas? Suporte{" "}
             <a
               href={buildPoweredByYesodeUrl("admin_support")}
               target="_blank"
               rel="noopener"
-              className="underline hover:text-[#8fa66a]"
+              className="underline hover:text-moven-olive-strong dark:text-moven-olive"
             >
               Yesode
             </a>
@@ -306,16 +306,16 @@ export default function AdminTutorialPanel() {
           onClick={() => setActiveIndex(null)}
         >
           <div
-            className="bg-[var(--card)] border border-[#8fa66a]/40 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-5"
+            className="bg-surface border border-moven-primary dark:border-moven-olive/40 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-5"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Top Progress & Close */}
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#8fa66a]/20 text-[var(--ink)]">
+                <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-moven-olive/20 text-ink">
                   {activeIndex + 1} de {steps.length}
                 </span>
-                <span className="text-xs text-[var(--mut)] font-semibold">
+                <span className="text-xs text-ink-muted font-semibold">
                   {activeStep.badge}
                 </span>
               </div>
@@ -335,10 +335,10 @@ export default function AdminTutorialPanel() {
                 <activeStep.icon className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg sm:text-xl font-bold font-heading text-[var(--ink)]">
+                <h3 className="text-lg sm:text-xl font-bold font-heading text-ink">
                   {activeStep.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[var(--mut)] mt-1">
+                <p className="text-xs sm:text-sm text-ink-muted mt-1">
                   {activeStep.summary}
                 </p>
               </div>
@@ -351,11 +351,11 @@ export default function AdminTutorialPanel() {
                   key={idx}
                   className="p-3.5 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10"
                 >
-                  <div className="font-semibold text-xs sm:text-sm text-[var(--ink)] flex items-center gap-1.5">
-                    <UserCheck className="w-3.5 h-3.5 text-[#8fa66a] flex-shrink-0" />
+                  <div className="font-semibold text-xs sm:text-sm text-ink flex items-center gap-1.5">
+                    <UserCheck className="w-3.5 h-3.5 text-moven-olive-strong dark:text-moven-olive flex-shrink-0" />
                     {item.label}
                   </div>
-                  <p className="text-xs text-[var(--mut)] mt-1 leading-relaxed">
+                  <p className="text-xs text-ink-muted mt-1 leading-relaxed">
                     {item.detail}
                   </p>
                 </div>
@@ -390,7 +390,7 @@ export default function AdminTutorialPanel() {
                     aria-label={`Ir para passo ${idx + 1}`}
                     onClick={() => setActiveIndex(idx)}
                     className={`h-2 rounded-full transition-all ${idx === activeIndex
-                      ? "w-5 bg-[#8fa66a]"
+                      ? "w-5 bg-moven-olive"
                       : "w-2 bg-black/20 dark:bg-white/20"
                       }`}
                   />
@@ -405,7 +405,7 @@ export default function AdminTutorialPanel() {
                       i !== null ? Math.min(steps.length - 1, i + 1) : 0
                     )
                   }
-                  className="inline-flex items-center gap-1 px-5 py-2 rounded-full bg-[#8fa66a] text-[#072119] font-heading font-bold text-xs hover:bg-[#8fa66a]/90"
+                  className="inline-flex items-center gap-1 px-5 py-2 rounded-full bg-moven-olive text-[#0B2422] font-heading font-bold text-xs hover:bg-moven-olive/90"
                 >
                   Próximo
                   <ChevronRight className="w-4 h-4" />
@@ -414,7 +414,7 @@ export default function AdminTutorialPanel() {
                 <button
                   type="button"
                   onClick={() => setActiveIndex(null)}
-                  className="inline-flex items-center gap-1 px-5 py-2 rounded-full bg-[#072119] text-[#e9e1d0] font-heading font-bold text-xs hover:bg-[var(--terra)]"
+                  className="inline-flex items-center gap-1 px-5 py-2 rounded-full bg-moven-primary dark:bg-[#071917] text-moven-light font-heading font-bold text-xs hover:opacity-90"
                 >
                   Concluir
                 </button>

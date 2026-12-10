@@ -48,9 +48,9 @@ export default function NavigationProgress() {
   return (
     <div
       aria-hidden="true"
-      className="fixed top-0 inset-x-0 z-[70] h-[3px] bg-[#8fa66a]/20 overflow-hidden pointer-events-none"
+      className="fixed top-0 inset-x-0 z-[70] h-[3px] bg-moven-olive/25 overflow-hidden pointer-events-none"
     >
-      <div className="h-full w-1/2 bg-[#8fa66a] rounded-r-full animate-[movenNavProgress_0.9s_ease-in-out_infinite]" />
+      <div className="h-full w-1/2 bg-moven-olive rounded-r-full animate-[movenNavProgress_0.9s_ease-in-out_infinite]" />
     </div>
   );
 }

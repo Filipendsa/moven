@@ -58,7 +58,7 @@ export default function StoreCartDrawer({
     QRCode.toDataURL(pixResult.pixCode, {
       width: 220,
       margin: 2,
-      color: { dark: "#072119", light: "#ffffff" },
+      color: { dark: "#15524D", light: "#ffffff" },
     })
       .then((url) => setQrDataUrl(url))
       .catch((err) => console.error("QR generation error:", err));
@@ -141,20 +141,21 @@ export default function StoreCartDrawer({
       onClick={handleCloseDrawer}
     >
       <div
-        className="bg-white text-[#072119] w-full max-w-md h-full flex flex-col shadow-2xl border-l border-[#072119]/10"
+        className="bg-surface text-ink w-full max-w-md h-full flex flex-col shadow-2xl border-l border-line"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header + Stepper */}
-        <div className="p-5 border-b border-[#072119]/10 space-y-3">
+        <div className="p-5 border-b border-line space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="font-heading font-bold text-lg flex items-center gap-2">
-              <ShoppingBag className="w-5 h-5 text-[#5a7339]" />
+            <h2 className="font-heading font-bold text-lg flex items-center gap-2 text-ink">
+              <ShoppingBag className="w-5 h-5 text-moven-olive-strong dark:text-moven-olive" />
               {t.cartTitle}
             </h2>
             <button
               type="button"
               onClick={handleCloseDrawer}
-              className="p-1.5 rounded-full bg-[#f4f1ea] hover:bg-[#e8e3d8]"
+              aria-label="Fechar carrinho"
+              className="w-9 h-9 rounded-full bg-surface-sunken hover:bg-line flex items-center justify-center cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -174,8 +175,8 @@ export default function StoreCartDrawer({
                   key={s}
                   className={`py-1.5 rounded-full ${
                     isActive
-                      ? "bg-[#8fa66a] text-[#072119] font-bold"
-                      : "bg-[#f4efe3] text-[#5b6a5f]"
+                      ? "bg-moven-primary text-moven-light dark:bg-moven-olive dark:text-[#0B2422] font-bold"
+                      : "bg-surface-sunken text-ink-muted"
                   }`}
                 >
                   {idx + 1}. {label}
@@ -190,15 +191,15 @@ export default function StoreCartDrawer({
           {step === "CART" && (
             <>
               {items.length === 0 ? (
-                <div className="py-16 text-center text-sm text-[#56635c] space-y-2">
-                  <ShoppingBag className="w-10 h-10 mx-auto text-[#072119]/20" />
+                <div className="py-16 text-center text-sm text-ink-muted space-y-2">
+                  <ShoppingBag className="w-10 h-10 mx-auto text-ink-muted/30" />
                   <p>{t.cartEmpty}</p>
                 </div>
               ) : (
                 items.map((item) => (
                   <div
                     key={item.key}
-                    className="flex gap-3 p-3 rounded-2xl bg-[#faf8f3] border border-[#072119]/10"
+                    className="flex gap-3 p-3 rounded-2xl bg-surface-sunken border border-line"
                   >
                     <img
                       src={item.image}
@@ -207,28 +208,28 @@ export default function StoreCartDrawer({
                     />
                     <div className="flex-1 min-w-0 space-y-1">
                       <div className="flex items-start justify-between gap-2">
-                        <h4 className="font-bold text-sm truncate">
+                        <h4 className="font-bold text-sm truncate text-ink">
                           {item.title}
                         </h4>
                         <button
                           type="button"
                           onClick={() => onRemoveItem(item.key)}
-                          className="text-red-500 hover:text-red-700 p-1"
+                          className="text-status-danger hover:opacity-80 p-1 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
                       {item.shirtSize && (
-                        <span className="inline-block font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-[#8fa66a]/20">
+                        <span className="inline-block font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-surface border border-line text-ink">
                           {item.shirtSize}
                         </span>
                       )}
                       <div className="flex items-center justify-between pt-1">
-                        <div className="inline-flex items-center gap-2 bg-white rounded-lg border border-[#072119]/10 px-1.5 py-0.5">
+                        <div className="inline-flex items-center gap-2 bg-surface rounded-lg border border-line px-1.5 py-0.5">
                           <button
                             type="button"
                             onClick={() => onUpdateQuantity(item.key, -1)}
-                            className="p-1"
+                            className="p-1 cursor-pointer"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
@@ -238,12 +239,12 @@ export default function StoreCartDrawer({
                           <button
                             type="button"
                             onClick={() => onUpdateQuantity(item.key, 1)}
-                            className="p-1"
+                            className="p-1 cursor-pointer"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
                         </div>
-                        <span className="font-bold text-sm text-[#5a7339]">
+                        <span className="font-bold text-sm text-moven-olive-strong dark:text-moven-olive">
                           {formatBrl(item.priceCents * item.quantity, locale)}
                         </span>
                       </div>
@@ -263,19 +264,19 @@ export default function StoreCartDrawer({
               <button
                 type="button"
                 onClick={() => setStep("CART")}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#5a7339] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-moven-secondary dark:text-moven-blue hover:underline cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" /> {t.backToCart}
               </button>
 
-              <div className="p-3.5 rounded-2xl bg-[#faf8f3] border border-[#072119]/10 text-xs space-y-1">
+              <div className="p-3.5 rounded-2xl bg-surface-sunken border border-line text-xs space-y-1">
                 {items.map((i) => (
-                  <div key={i.key} className="flex justify-between">
+                  <div key={i.key} className="flex justify-between text-ink-secondary">
                     <span>
                       {i.title}
                       {i.shirtSize ? ` (${i.shirtSize})` : ""} × {i.quantity}
                     </span>
-                    <span className="font-semibold">
+                    <span className="font-semibold text-ink">
                       {formatBrl(i.priceCents * i.quantity, locale)}
                     </span>
                   </div>
@@ -283,7 +284,7 @@ export default function StoreCartDrawer({
               </div>
 
               <div className="space-y-3">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#5a7339] flex items-center gap-1.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-moven-olive-strong dark:text-moven-olive flex items-center gap-1.5">
                   <QrCode className="w-3.5 h-3.5" />
                   {t.pixOnlyBadge}
                 </p>
@@ -293,7 +294,7 @@ export default function StoreCartDrawer({
                   placeholder={t.namePlaceholder}
                   value={buyerName}
                   onChange={(e) => setBuyerName(e.target.value)}
-                  className="w-full bg-[#faf8f3] border border-[#072119]/15 rounded-xl px-3.5 py-2.5 text-sm"
+                  className="w-full min-h-[44px] bg-surface border border-line-strong rounded-xl px-3.5 py-2.5 text-sm text-ink"
                 />
                 <input
                   type="email"
@@ -301,7 +302,7 @@ export default function StoreCartDrawer({
                   placeholder={t.emailPlaceholder}
                   value={buyerEmail}
                   onChange={(e) => setBuyerEmail(e.target.value)}
-                  className="w-full bg-[#faf8f3] border border-[#072119]/15 rounded-xl px-3.5 py-2.5 text-sm"
+                  className="w-full min-h-[44px] bg-surface border border-line-strong rounded-xl px-3.5 py-2.5 text-sm text-ink"
                 />
                 <input
                   type="text"
@@ -309,12 +310,12 @@ export default function StoreCartDrawer({
                   placeholder={t.phonePlaceholder}
                   value={buyerPhone}
                   onChange={handlePhoneChange}
-                  className="w-full bg-[#faf8f3] border border-[#072119]/15 rounded-xl px-3.5 py-2.5 text-sm"
+                  className="w-full min-h-[44px] bg-surface border border-line-strong rounded-xl px-3.5 py-2.5 text-sm text-ink"
                 />
               </div>
 
               {errorMsg && (
-                <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
+                <div className="p-3 rounded-xl bg-status-danger/10 border border-status-danger/35 text-status-danger text-xs flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 flex-shrink-0" />
                   <span>{errorMsg}</span>
                 </div>
@@ -325,25 +326,25 @@ export default function StoreCartDrawer({
           {step === "PIX" && pixResult && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="font-heading font-bold text-base text-emerald-700 flex items-center gap-1.5">
+                <span className="font-heading font-bold text-base text-status-success flex items-center gap-1.5">
                   <QrCode className="w-5 h-5" />
                   {t.pixSuccessTitle}
                 </span>
-                <span className="font-mono text-xs bg-[#8fa66a]/20 px-2.5 py-0.5 rounded-full font-bold">
+                <span className="font-mono text-xs bg-surface-sunken border border-line px-2.5 py-0.5 rounded-full font-bold text-ink">
                   #{pixResult.protocol}
                 </span>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#faf8f3] border border-[#072119]/10 text-xs flex justify-between items-center">
-                <span className="text-[#56635c]">{t.cartSubtotal}:</span>
-                <span className="font-heading font-bold text-lg text-[#5a7339]">
+              <div className="p-3 rounded-xl bg-surface-sunken border border-line text-xs flex justify-between items-center">
+                <span className="text-ink-muted">{t.cartSubtotal}:</span>
+                <span className="font-heading font-bold text-lg text-moven-primary dark:text-moven-olive">
                   {pixResult.amountFormatted}
                 </span>
               </div>
 
               {qrDataUrl && (
                 <div className="flex justify-center">
-                  <div className="bg-white p-3 rounded-2xl border border-[#072119]/10 shadow-sm">
+                  <div className="bg-white p-3 rounded-2xl border border-line shadow-sm">
                     <img
                       src={qrDataUrl}
                       alt="QR Code Pix"
@@ -353,8 +354,8 @@ export default function StoreCartDrawer({
                 </div>
               )}
 
-              <div className="flex items-center justify-between gap-2 bg-[#faf8f3] p-2.5 rounded-xl border border-[#072119]/10">
-                <span className="font-mono text-[11px] truncate text-[#56635c]">
+              <div className="flex items-center justify-between gap-2 bg-surface-sunken p-2.5 rounded-xl border border-line">
+                <span className="font-mono text-[11px] truncate text-ink-muted">
                   {pixResult.pixCode}
                 </span>
                 <button
@@ -364,7 +365,7 @@ export default function StoreCartDrawer({
                     setCopied(true);
                     setTimeout(() => setCopied(false), 2000);
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-semibold bg-[#8fa66a] text-[#072119] px-3 py-1.5 rounded-lg flex-shrink-0"
+                  className="inline-flex items-center gap-1 text-xs font-semibold bg-moven-primary text-moven-light dark:bg-moven-olive dark:text-[#0B2422] px-3 py-1.5 rounded-lg flex-shrink-0 cursor-pointer"
                 >
                   {copied ? (
                     <>
@@ -382,16 +383,16 @@ export default function StoreCartDrawer({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#072119] text-[#e9e1d0] font-heading font-bold py-3 px-4 rounded-xl hover:bg-[#12302a] transition-colors text-sm"
+                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 bg-moven-primary text-moven-light dark:bg-moven-olive dark:text-[#0B2422] font-heading font-bold py-3 px-4 rounded-xl hover:opacity-95 transition-opacity text-sm"
               >
-                <MessageCircle className="w-4 h-4 text-[#8fa66a]" />
+                <MessageCircle className="w-4 h-4" />
                 {t.sendReceiptWhatsapp}
               </a>
 
               <button
                 type="button"
                 onClick={handleCloseDrawer}
-                className="w-full py-2.5 rounded-xl border border-[#072119]/15 text-xs font-semibold hover:bg-[#f4f1ea]"
+                className="w-full min-h-[44px] py-2.5 rounded-xl border border-line-strong text-xs font-semibold hover:bg-surface-sunken cursor-pointer"
               >
                 {t.clearAndClose}
               </button>
@@ -401,12 +402,12 @@ export default function StoreCartDrawer({
 
         {/* Footer CTA */}
         {step !== "PIX" && items.length > 0 && (
-          <div className="p-5 border-t border-[#072119]/10 bg-[#faf8f3] space-y-3">
+          <div className="p-5 border-t border-line bg-surface-sunken space-y-3">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-[#56635c] font-semibold">
+              <span className="text-ink-muted font-semibold">
                 {t.cartSubtotal}
               </span>
-              <span className="font-heading font-bold text-xl text-[#072119]">
+              <span className="font-heading font-bold text-xl text-ink">
                 {formatBrl(totalCents, locale)}
               </span>
             </div>
@@ -415,7 +416,7 @@ export default function StoreCartDrawer({
               <button
                 type="button"
                 onClick={() => setStep("DETAILS")}
-                className="w-full bg-[#8fa66a] hover:bg-[#7d9458] text-[#072119] font-heading font-bold py-3.5 rounded-full transition-colors text-sm shadow-md"
+                className="w-full min-h-[48px] bg-moven-primary hover:bg-moven-primary-hover text-moven-light dark:bg-moven-olive dark:hover:bg-[#9fb86b] dark:text-[#0B2422] font-heading font-bold py-3.5 rounded-full transition-colors text-sm shadow-md cursor-pointer"
               >
                 {t.goToCheckout}
               </button>
@@ -424,7 +425,7 @@ export default function StoreCartDrawer({
                 type="submit"
                 form="store-checkout-form"
                 disabled={submitting}
-                className="w-full bg-[#8fa66a] hover:bg-[#7d9458] text-[#072119] font-heading font-bold py-3.5 rounded-full transition-colors text-sm shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full min-h-[48px] bg-moven-primary hover:bg-moven-primary-hover text-moven-light dark:bg-moven-olive dark:hover:bg-[#9fb86b] dark:text-[#0B2422] font-heading font-bold py-3.5 rounded-full transition-colors text-sm shadow-md flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 {submitting ? (
                   <>

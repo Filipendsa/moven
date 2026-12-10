@@ -206,11 +206,11 @@ export default function FormBuilder({
   return (
     <div className="space-y-5">
       {/* Top Action Bar */}
-      <div className="bg-[var(--card)] border border-[var(--terra)]/20 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-surface border border-line rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--terra)] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-moven-secondary dark:text-moven-blue hover:underline"
         >
           <ArrowLeft className="w-4 h-4" /> Voltar
         </button>
@@ -221,7 +221,7 @@ export default function FormBuilder({
             onClick={() => setShowSettings((v) => !v)}
             className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl transition-colors ${
               showSettings
-                ? "bg-[#072119] text-[#e9e1d0]"
+                ? "bg-moven-primary dark:bg-[#071917] text-moven-light"
                 : "bg-black/5 dark:bg-white/10 hover:bg-black/10"
             }`}
           >
@@ -246,7 +246,7 @@ export default function FormBuilder({
             type="button"
             disabled={saving}
             onClick={handlePublish}
-            className="inline-flex items-center gap-1.5 text-xs font-heading font-bold px-4 py-2 rounded-xl bg-[#8fa66a] text-[#072119] hover:bg-[#e9e1d0] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 text-xs font-heading font-bold px-4 py-2 rounded-xl bg-moven-olive text-[#0B2422] hover:bg-moven-light disabled:opacity-50"
           >
             <Send className="w-3.5 h-3.5" />
             {initialForm?.status === "ACTIVE"
@@ -273,7 +273,7 @@ export default function FormBuilder({
 
       {/* Settings Panel */}
       {showSettings && (
-        <div className="bg-[var(--card)] border border-[#8fa66a]/40 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="bg-surface border border-moven-primary dark:border-moven-olive/40 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <label className="flex items-center gap-2.5 text-xs sm:text-sm cursor-pointer sm:col-span-2">
             <input
               type="checkbox"
@@ -284,7 +284,7 @@ export default function FormBuilder({
                   limitOnePerDevice: e.target.checked,
                 }))
               }
-              className="accent-[#8fa66a] w-4 h-4"
+              className="accent-moven-primary dark:accent-moven-olive w-4 h-4"
             />
             <span>Limitar a 1 resposta por aparelho (anti-duplicidade)</span>
           </label>
@@ -350,7 +350,7 @@ export default function FormBuilder({
           onClick={() => setMobileMode("edit")}
           className={`flex-1 py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 ${
             mobileMode === "edit"
-              ? "bg-[#072119] text-[#e9e1d0]"
+              ? "bg-moven-primary dark:bg-[#071917] text-moven-light"
               : "bg-black/5 dark:bg-white/10"
           }`}
         >
@@ -361,7 +361,7 @@ export default function FormBuilder({
           onClick={() => setMobileMode("preview")}
           className={`flex-1 py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 ${
             mobileMode === "preview"
-              ? "bg-[#072119] text-[#e9e1d0]"
+              ? "bg-moven-primary dark:bg-[#071917] text-moven-light"
               : "bg-black/5 dark:bg-white/10"
           }`}
         >
@@ -378,20 +378,20 @@ export default function FormBuilder({
           }`}
         >
           {/* Form Header Card */}
-          <div className="bg-[var(--card)] border-t-4 border-[#8fa66a] border-x border-b border-[var(--terra)]/20 rounded-2xl p-5 space-y-3">
+          <div className="bg-surface border-t-4 border-moven-primary dark:border-moven-olive border-x border-b border-line rounded-2xl p-5 space-y-3">
             <input
               type="text"
               placeholder="Título do formulário"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full text-xl font-heading font-bold bg-transparent border-b border-black/15 dark:border-white/15 pb-2 focus:outline-none focus:border-[#8fa66a]"
+              className="w-full text-xl font-heading font-bold bg-transparent border-b border-black/15 dark:border-white/15 pb-2 focus:outline-none focus:border-moven-primary dark:border-moven-olive"
             />
             <textarea
               rows={2}
               placeholder="Descrição do formulário (opcional)"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full text-sm bg-transparent border-b border-black/10 dark:border-white/10 pb-1 focus:outline-none focus:border-[#8fa66a]"
+              className="w-full text-sm bg-transparent border-b border-black/10 dark:border-white/10 pb-1 focus:outline-none focus:border-moven-primary dark:border-moven-olive"
             />
           </div>
 
@@ -410,8 +410,8 @@ export default function FormBuilder({
                 key={q.id}
                 className={`rounded-2xl p-5 space-y-3 shadow-sm ${
                   isSection
-                    ? "bg-[#072119]/90 text-[#e9e1d0] border-2 border-[#8fa66a]"
-                    : "bg-[var(--card)] border border-[var(--terra)]/20"
+                    ? "bg-moven-primary dark:bg-[#071917]/90 text-moven-light border-2 border-moven-primary dark:border-moven-olive"
+                    : "bg-surface border border-line"
                 }`}
               >
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
@@ -420,7 +420,7 @@ export default function FormBuilder({
                     placeholder="Pergunta"
                     value={q.title}
                     onChange={(e) => updateQuestion(idx, { title: e.target.value })}
-                    className="sm:col-span-7 bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3.5 py-2 text-sm font-semibold focus:outline-none focus:border-[#8fa66a]"
+                    className="sm:col-span-7 bg-white/70 dark:bg-black/30 border border-black/15 dark:border-white/15 rounded-xl px-3.5 py-2 text-sm font-semibold focus:outline-none focus:border-moven-primary dark:border-moven-olive"
                   />
 
                   <select
@@ -457,7 +457,7 @@ export default function FormBuilder({
                   onChange={(e) =>
                     updateQuestion(idx, { description: e.target.value })
                   }
-                  className="w-full bg-transparent border-b border-black/10 dark:border-white/10 pb-1 text-xs text-[var(--mut)] focus:outline-none focus:border-[#8fa66a]"
+                  className="w-full bg-transparent border-b border-black/10 dark:border-white/10 pb-1 text-xs text-ink-muted focus:outline-none focus:border-moven-primary dark:border-moven-olive"
                 />
 
                 {/* Options Editor */}
@@ -465,7 +465,7 @@ export default function FormBuilder({
                   <div className="space-y-2 pt-1">
                     {(q.options || []).map((opt, optIdx) => (
                       <div key={optIdx} className="flex items-center gap-2">
-                        <span className="text-xs text-[var(--mut)] w-4">
+                        <span className="text-xs text-ink-muted w-4">
                           {q.type === "CHECKBOXES" ? "☐" : `${optIdx + 1}.`}
                         </span>
                         <input
@@ -506,27 +506,27 @@ export default function FormBuilder({
                             ],
                           })
                         }
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#8fa66a] hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-moven-olive-strong dark:text-moven-olive hover:underline"
                       >
                         <Plus className="w-3.5 h-3.5" /> Adicionar opção
                       </button>
 
                       {q.type !== "DROPDOWN" && (
-                        <label className="inline-flex items-center gap-1.5 text-xs text-[var(--mut)] cursor-pointer">
+                        <label className="inline-flex items-center gap-1.5 text-xs text-ink-muted cursor-pointer">
                           <input
                             type="checkbox"
                             checked={Boolean(q.allowOther)}
                             onChange={(e) =>
                               updateQuestion(idx, { allowOther: e.target.checked })
                             }
-                            className="accent-[#8fa66a]"
+                            className="accent-moven-primary dark:accent-moven-olive"
                           />
                           Permitir &quot;Outro&quot;
                         </label>
                       )}
 
                       {q.type === "MULTIPLE_CHOICE" && (
-                        <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8fa66a] cursor-pointer">
+                        <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-moven-olive-strong dark:text-moven-olive cursor-pointer">
                           <input
                             type="checkbox"
                             checked={Boolean(q.isQuiz)}
@@ -540,7 +540,7 @@ export default function FormBuilder({
                                 lockOnSelect: e.target.checked ? true : undefined,
                               })
                             }
-                            className="accent-[#8fa66a]"
+                            className="accent-moven-primary dark:accent-moven-olive"
                           />
                           Modo Quiz (mostrar resposta + explicação ao clicar)
                         </label>
@@ -548,7 +548,7 @@ export default function FormBuilder({
                     </div>
 
                     {q.type === "MULTIPLE_CHOICE" && q.isQuiz && (
-                      <div className="mt-2 p-3.5 rounded-xl bg-[#8fa66a]/10 border border-[#8fa66a]/30 space-y-2.5 text-xs">
+                      <div className="mt-2 p-3.5 rounded-xl bg-moven-olive/10 border border-moven-primary dark:border-moven-olive/30 space-y-2.5 text-xs">
                         <div>
                           <label className="block font-semibold uppercase tracking-wider mb-1 text-[10px]">
                             Resposta Correta *
@@ -589,7 +589,7 @@ export default function FormBuilder({
                             onChange={(e) =>
                               updateQuestion(idx, { lockOnSelect: e.target.checked })
                             }
-                            className="accent-[#8fa66a]"
+                            className="accent-moven-primary dark:accent-moven-olive"
                           />
                           Travar alternativa após clicar (evita trocar resposta depois de ver o gabarito)
                         </label>
@@ -602,7 +602,7 @@ export default function FormBuilder({
                 {q.type === "LINEAR_SCALE" && (
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-xs">
                     <div>
-                      <label className="block text-[10px] text-[var(--mut)]">
+                      <label className="block text-[10px] text-ink-muted">
                         Mínimo
                       </label>
                       <select
@@ -617,7 +617,7 @@ export default function FormBuilder({
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[10px] text-[var(--mut)]">
+                      <label className="block text-[10px] text-ink-muted">
                         Máximo
                       </label>
                       <select
@@ -658,7 +658,7 @@ export default function FormBuilder({
                 {/* Card Footer */}
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-black/10 dark:border-white/10">
                   {isSection ? (
-                    <span className="text-[11px] font-semibold text-[#8fa66a]">
+                    <span className="text-[11px] font-semibold text-moven-olive-strong dark:text-moven-olive">
                       Quebra de Página / Nova Seção
                     </span>
                   ) : (
@@ -669,7 +669,7 @@ export default function FormBuilder({
                         onChange={(e) =>
                           updateQuestion(idx, { required: e.target.checked })
                         }
-                        className="accent-[#8fa66a] w-4 h-4"
+                        className="accent-moven-primary dark:accent-moven-olive w-4 h-4"
                       />
                       Obrigatória
                     </label>
@@ -721,14 +721,14 @@ export default function FormBuilder({
             <button
               type="button"
               onClick={() => setQuestions((prev) => [...prev, createEmptyQuestion()])}
-              className="py-3 rounded-2xl border-2 border-dashed border-[#8fa66a]/50 text-[#8fa66a] font-heading font-bold text-sm hover:bg-[#8fa66a]/10 transition-colors inline-flex items-center justify-center gap-2"
+              className="py-3 rounded-2xl border-2 border-dashed border-moven-primary dark:border-moven-olive/50 text-moven-olive-strong dark:text-moven-olive font-heading font-bold text-sm hover:bg-moven-olive/10 transition-colors inline-flex items-center justify-center gap-2"
             >
               <Plus className="w-4 h-4" /> Adicionar Pergunta
             </button>
             <button
               type="button"
               onClick={() => setQuestions((prev) => [...prev, createEmptySection()])}
-              className="py-3 rounded-2xl border-2 border-dashed border-[var(--terra)]/50 text-[var(--terra)] font-heading font-bold text-sm hover:bg-[var(--terra)]/10 transition-colors inline-flex items-center justify-center gap-2"
+              className="py-3 rounded-2xl border-2 border-dashed border-line text-moven-secondary dark:text-moven-blue font-heading font-bold text-sm hover:opacity-90/10 transition-colors inline-flex items-center justify-center gap-2"
             >
               <Plus className="w-4 h-4" /> Adicionar Seção
             </button>
@@ -737,18 +737,18 @@ export default function FormBuilder({
 
         {/* Live Preview Column */}
         <div
-          className={`lg:col-span-5 lg:sticky lg:top-28 bg-[var(--bg)] border border-[var(--terra)]/20 rounded-2xl p-5 space-y-4 ${
+          className={`lg:col-span-5 lg:sticky lg:top-28 bg-canvas border border-line rounded-2xl p-5 space-y-4 ${
             mobileMode === "edit" ? "hidden lg:block" : ""
           }`}
         >
-          <div className="text-xs font-bold uppercase tracking-wider text-[#8fa66a] flex items-center gap-1.5">
+          <div className="text-xs font-bold uppercase tracking-wider text-moven-olive-strong dark:text-moven-olive flex items-center gap-1.5">
             <Eye className="w-3.5 h-3.5" /> Pré-visualização
           </div>
 
-          <div className="bg-[var(--card)] border-t-4 border-[#8fa66a] rounded-2xl p-4 space-y-1">
+          <div className="bg-surface border-t-4 border-moven-primary dark:border-moven-olive rounded-2xl p-4 space-y-1">
             <h4 className="font-heading font-bold text-base">{title}</h4>
             {description && (
-              <p className="text-xs text-[var(--mut)]">{description}</p>
+              <p className="text-xs text-ink-muted">{description}</p>
             )}
           </div>
 
@@ -757,37 +757,37 @@ export default function FormBuilder({
               q.type === "SECTION_BREAK" ? (
                 <div
                   key={q.id}
-                  className="bg-[#072119] text-[#e9e1d0] rounded-xl p-4 border-l-4 border-[#8fa66a] space-y-1 text-xs"
+                  className="bg-moven-primary dark:bg-[#071917] text-moven-light rounded-xl p-4 border-l-4 border-moven-primary dark:border-moven-olive space-y-1 text-xs"
                 >
                   <div className="font-heading font-bold">{q.title}</div>
                   {q.description && (
-                    <p className="text-[11px] text-[#cfc9b8]">{q.description}</p>
+                    <p className="text-[11px] text-moven-light/80">{q.description}</p>
                   )}
                 </div>
               ) : (
               <div
                 key={q.id}
-                className="bg-[var(--card)] rounded-xl p-4 border border-black/10 dark:border-white/10 space-y-2 text-xs"
+                className="bg-surface rounded-xl p-4 border border-black/10 dark:border-white/10 space-y-2 text-xs"
               >
                 <div className="font-semibold">
                   {q.title}
                   {q.required && <span className="text-red-500 ml-1">*</span>}
                 </div>
                 {q.description && (
-                  <p className="text-[11px] text-[var(--mut)]">{q.description}</p>
+                  <p className="text-[11px] text-ink-muted">{q.description}</p>
                 )}
 
                 {(q.type === "SHORT_TEXT" ||
                   q.type === "EMAIL" ||
                   q.type === "PHONE" ||
                   q.type === "DATE") && (
-                  <div className="border-b border-black/20 dark:border-white/20 py-1 text-[var(--mut)]">
+                  <div className="border-b border-black/20 dark:border-white/20 py-1 text-ink-muted">
                     {QUESTION_TYPE_LABELS[q.type]}
                   </div>
                 )}
 
                 {q.type === "PARAGRAPH" && (
-                  <div className="border border-black/15 dark:border-white/15 rounded-lg p-2 text-[var(--mut)]">
+                  <div className="border border-black/15 dark:border-white/15 rounded-lg p-2 text-ink-muted">
                     Texto longo...
                   </div>
                 )}
@@ -801,7 +801,7 @@ export default function FormBuilder({
                       </div>
                     ))}
                     {q.allowOther && (
-                      <div className="text-[var(--mut)]">
+                      <div className="text-ink-muted">
                         {q.type === "CHECKBOXES" ? "☐" : "○"} Outro...
                       </div>
                     )}
@@ -809,7 +809,7 @@ export default function FormBuilder({
                 )}
 
                 {q.type === "DROPDOWN" && (
-                  <div className="border border-black/15 dark:border-white/15 rounded-lg px-2 py-1.5 text-[var(--mut)]">
+                  <div className="border border-black/15 dark:border-white/15 rounded-lg px-2 py-1.5 text-ink-muted">
                     Selecionar...
                   </div>
                 )}

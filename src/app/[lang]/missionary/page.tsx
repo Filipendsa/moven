@@ -14,8 +14,8 @@ export default function MissionaryAreaPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[var(--bg)]">
-          <Loader2 className="w-8 h-8 animate-spin text-[#8fa66a]" />
+        <div className="min-h-screen flex items-center justify-center bg-canvas">
+          <Loader2 className="w-8 h-8 animate-spin text-moven-primary dark:text-moven-olive" />
         </div>
       }
     >

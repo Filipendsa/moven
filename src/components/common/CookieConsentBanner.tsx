@@ -24,25 +24,26 @@ export default function CookieConsentBanner() {
   if (!show) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-50 bg-[#072119] text-[#e9e1d0] border border-[#8fa66a]/30 p-4 rounded-2xl shadow-2xl backdrop-blur-md flex flex-col gap-3">
+    <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-50 bg-moven-primary dark:bg-surface-raised text-moven-light border border-moven-olive/35 p-4 rounded-2xl shadow-2xl backdrop-blur-md flex flex-col gap-3">
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Cookie className="w-5 h-5 text-[#8fa66a] flex-shrink-0" />
-          <h4 className="font-semibold text-sm">{dict.cookies.title}</h4>
+          <Cookie className="w-5 h-5 text-moven-olive flex-shrink-0" />
+          <p className="font-heading font-semibold text-sm">{dict.cookies.title}</p>
         </div>
         <button
+          type="button"
           onClick={() => setShow(false)}
-          className="text-[#e9e1d0]/60 hover:text-[#e9e1d0] p-1 rounded-full transition-colors"
+          className="text-moven-light/70 hover:text-moven-light p-1.5 rounded-full transition-colors cursor-pointer"
           aria-label={dict.cookies.close}
         >
           <X className="w-4 h-4" />
         </button>
       </div>
-      <p className="text-xs text-[#d5cfbf] leading-relaxed">
+      <p className="text-xs text-moven-light/85 leading-relaxed">
         {dict.cookies.description}{" "}
         <Link
           href={`/${locale}/privacy`}
-          className="text-[#8fa66a] underline hover:text-[#e9e1d0]"
+          className="text-moven-olive underline hover:text-moven-light"
         >
           {dict.cookies.privacyLink}
         </Link>
@@ -50,8 +51,9 @@ export default function CookieConsentBanner() {
       </p>
       <div className="flex justify-end gap-2 pt-1">
         <button
+          type="button"
           onClick={handleAccept}
-          className="bg-[#8fa66a] text-[#072119] font-semibold text-xs px-4 py-2 rounded-full hover:bg-[#e9e1d0] transition-colors"
+          className="min-h-[40px] bg-moven-olive text-[#0B2422] font-semibold text-xs px-4 py-2 rounded-full hover:bg-moven-light transition-colors cursor-pointer"
         >
           {dict.cookies.accept}
         </button>

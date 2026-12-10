@@ -22,14 +22,15 @@ export default function GlobalError({
 
   return (
     <html lang="pt-BR">
-      <body className="min-h-screen flex flex-col items-center justify-center bg-[#072119] text-[#e9e1d0] p-6 text-center">
+      <body className="min-h-screen flex flex-col items-center justify-center bg-[#0B2422] text-[#F2F2F2] p-6 text-center">
         <h2 className="text-2xl font-bold mb-2">Algo inesperado aconteceu</h2>
-        <p className="text-sm text-[#d5cfbf] mb-6">
+        <p className="text-sm text-[#C7D8D2] mb-6 max-w-md">
           Nossa equipe técnica já foi notificada. Tente recarregar a página.
         </p>
         <button
+          type="button"
           onClick={() => reset()}
-          className="px-5 py-2.5 rounded-xl bg-[#8fa66a] text-[#072119] font-semibold cursor-pointer"
+          className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#8DA658] text-[#0B2422] font-semibold cursor-pointer hover:bg-[#9fb86b] transition-colors"
         >
           Tentar novamente
         </button>
