@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, CalendarClock, Sparkles } from "lucide-react";
+import { Check, CalendarClock, Sparkles, User, Clock } from "lucide-react";
 import { useDictionary } from "@/i18n/DictionaryContext";
 import type {
   ResolvedScheduleItemDto,
@@ -46,6 +46,8 @@ export default function ScheduleTimeline() {
       endDate: null,
       title: item.title,
       description: item.desc || null,
+      speaker: null,
+      timeLabel: null,
       category: /f[eé]rias|folga|recesso|pausa|break|recess|vacaciones/i.test(
         item.title
       )
@@ -155,6 +157,11 @@ export default function ScheduleTimeline() {
                       }`}
                     >
                       {item.title}
+                      {item.category === "CLASS" &&
+                      Array.isArray(item.topics) &&
+                      item.topics.length > 0
+                        ? ` — ${item.topics[0]}`
+                        : ""}
                     </span>
 
                     {isBreak && !isCompleted && !isCanceled && (
@@ -178,6 +185,23 @@ export default function ScheduleTimeline() {
                       </span>
                     )}
                   </div>
+
+                  {(item.speaker || item.timeLabel) && (
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-medium text-moven-primary dark:text-moven-olive pt-0.5">
+                      {item.speaker && (
+                        <span className="inline-flex items-center gap-1.5">
+                          <User className="w-3.5 h-3.5 opacity-80" />
+                          {item.speaker}
+                        </span>
+                      )}
+                      {item.timeLabel && (
+                        <span className="inline-flex items-center gap-1.5 text-ink-secondary">
+                          <Clock className="w-3.5 h-3.5 opacity-75" />
+                          {item.timeLabel}
+                        </span>
+                      )}
+                    </div>
+                  )}
 
                   {item.description && (
                     <small

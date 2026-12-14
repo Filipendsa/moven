@@ -49,6 +49,8 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     endDate: null,
     title: "Lançamento no culto de sábado",
     description: "Inscrições abertas na saída do culto",
+    speaker: null,
+    timeLabel: null,
     category: "EVENT",
     topics: [],
     highlight: true,
@@ -62,9 +64,11 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     dateLabel: "29/11/2026",
     startDate: "2026-11-29",
     endDate: null,
-    title: "Aula inaugural (Encontro 1), das 16h às 19h · Pr. Rafa da Cunha",
+    title: "Aula inaugural (Encontro 1)",
     description:
       "Teórica: Porque você é necessário / Porque você precisa ser um missionário · Prática: DBS (Estudo Bíblico por Descoberta)",
+    speaker: "Pr. Rafa da Cunha",
+    timeLabel: "16h às 19h",
     category: "CLASS",
     topics: [
       "Chamado e propósito missionário",
@@ -81,9 +85,11 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     dateLabel: "13/12/2026",
     startDate: "2026-12-13",
     endDate: null,
-    title: "Encontro 2, das 16h às 19h · Pr. Vinícius Caetano",
+    title: "Encontro 2",
     description:
       "Teórica: Sou um missionário porque creio / Fazendo a coisa certa pelos motivos certos · Prática: Como dar estudo bíblico",
+    speaker: "Pr. Vinícius Caetano",
+    timeLabel: "16h às 19h",
     category: "CLASS",
     topics: [
       "Identidade e motivação missionária",
@@ -102,6 +108,8 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     endDate: "2027-02-06",
     title: "Férias / Pausa de fim de ano",
     description: "Recesso entre dezembro e início de fevereiro",
+    speaker: null,
+    timeLabel: null,
     category: "BREAK",
     topics: [],
     highlight: false,
@@ -115,9 +123,11 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     dateLabel: "07/02/2027",
     startDate: "2027-02-07",
     endDate: null,
-    title: "Encontro 3, das 16h às 19h · Pr. Alídio e Pr. Patrick Ferreira",
+    title: "Encontro 3",
     description:
       "Pr. Alídio — Teoria: Abrindo a lata · Prática: Arrecadação | Pr. Patrick Ferreira — Teoria: Entendendo o que é a cultura",
+    speaker: "Pr. Alídio e Pr. Patrick Ferreira",
+    timeLabel: "16h às 19h",
     category: "CLASS",
     topics: [
       "Arrecadação e preparo prático",
@@ -134,9 +144,11 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     dateLabel: "21/02/2027",
     startDate: "2027-02-21",
     endDate: null,
-    title: "Encontro 4, das 16h às 19h · Pr. Robson Meira e Pr. Rafael Cunha",
+    title: "Encontro 4",
     description:
       "Teórica: Vença seus estereótipos / Modelo encarnacional de contextualização (Pr. Robson Meira) · Prática: Evangelismo (Pr. Rafael Cunha)",
+    speaker: "Pr. Robson Meira e Pr. Rafael Cunha",
+    timeLabel: "16h às 19h",
     category: "CLASS",
     topics: [
       "Vencendo estereótipos e modelo encarnacional",
@@ -153,9 +165,11 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     dateLabel: "07/03/2027",
     startDate: "2027-03-07",
     endDate: null,
-    title: "Encontro 5, das 16h às 19h · Dr. Pablo Canalis e Dr. Albert",
+    title: "Encontro 5",
     description:
       "Teórica: Saúde mental (Dr. Pablo Canalis) · Teórica: Primeiros socorros (Dr. Albert) · Prática: DBS (debates)",
+    speaker: "Dr. Pablo Canalis e Dr. Albert",
+    timeLabel: "16h às 19h",
     category: "CLASS",
     topics: ["Saúde mental", "Primeiros socorros", "DBS (debates)"],
     highlight: false,
@@ -171,6 +185,8 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     endDate: "2027-05-02",
     title: "Retiro de comunhão e consagração",
     description: null,
+    speaker: null,
+    timeLabel: null,
     category: "EVENT",
     topics: [],
     highlight: false,
@@ -186,6 +202,8 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     endDate: null,
     title: "Visita de choque cultural",
     description: "Mesquita e comunidade árabe",
+    speaker: null,
+    timeLabel: null,
     category: "EVENT",
     topics: [],
     highlight: false,
@@ -201,6 +219,8 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     endDate: null,
     title: "Formatura e culto de envio",
     description: null,
+    speaker: null,
+    timeLabel: null,
     category: "EVENT",
     topics: [],
     highlight: true,
@@ -216,6 +236,8 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     endDate: "2027-07-29",
     title: "Missão Amazonas",
     description: "10 dias de serviço de barco pelas comunidades ribeirinhas",
+    speaker: null,
+    timeLabel: null,
     category: "EVENT",
     topics: [],
     highlight: true,
@@ -231,6 +253,8 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     endDate: null,
     title: "Culto de retorno",
     description: "Relatório, fotos e testemunhos",
+    speaker: null,
+    timeLabel: null,
     category: "EVENT",
     topics: [],
     highlight: false,
@@ -261,6 +285,8 @@ interface ScheduleItemRow {
   end_date: string | null;
   title: string;
   description: string | null;
+  speaker?: string | null;
+  time_label?: string | null;
   category?: ScheduleItemCategory | null;
   topics?: string[] | null;
   highlight: boolean;
@@ -288,8 +314,50 @@ function isMissingColumnError(err: { code?: string; message?: string } | null): 
   return (
     err.code === "42703" ||
     err.code === "PGRST204" ||
-    Boolean(err.message && /category|topics/i.test(err.message) && /column|schema/i.test(err.message))
+    Boolean(
+      err.message &&
+        /category|topics|speaker|time_label/i.test(err.message) &&
+        /column|schema/i.test(err.message)
+    )
   );
+}
+
+function parseLegacyTitleParts(
+  row: ScheduleItemRow,
+  category: ScheduleItemCategory
+): {
+  title: string;
+  speaker: string | null;
+  timeLabel: string | null;
+} {
+  let cleanTitle = row.title;
+  let speaker = row.speaker ?? null;
+  let timeLabel = row.time_label ?? null;
+
+  if (!speaker && cleanTitle.includes("·")) {
+    const idx = cleanTitle.lastIndexOf("·");
+    const candidateSpeaker = cleanTitle.slice(idx + 1).trim();
+    if (candidateSpeaker) {
+      speaker = candidateSpeaker;
+      cleanTitle = cleanTitle.slice(0, idx).trim();
+    }
+  }
+
+  const timeMatch = /,?\s*das\s+(\d{1,2}h(?:\s*[àa]s\s*\d{1,2}h)?)/i.exec(
+    cleanTitle
+  );
+  if (timeMatch) {
+    if (!timeLabel) {
+      timeLabel = timeMatch[1].trim();
+    }
+    cleanTitle = cleanTitle.replace(timeMatch[0], "").trim();
+  }
+
+  if (category === "CLASS" && !timeLabel) {
+    timeLabel = "16h às 19h";
+  }
+
+  return { title: cleanTitle, speaker, timeLabel };
 }
 
 function mapCohort(row: CohortRow): SchoolCohortDto {
@@ -308,15 +376,19 @@ function mapCohort(row: CohortRow): SchoolCohortDto {
 }
 
 function mapItem(row: ScheduleItemRow): ScheduleItemDto {
+  const category = inferCategory(row);
+  const parsed = parseLegacyTitleParts(row, category);
   return {
     id: row.id,
     cohortId: row.cohort_id,
     dateLabel: row.date_label,
     startDate: row.start_date,
     endDate: row.end_date,
-    title: row.title,
+    title: parsed.title,
     description: row.description,
-    category: inferCategory(row),
+    speaker: parsed.speaker,
+    timeLabel: parsed.timeLabel,
+    category,
     topics: Array.isArray(row.topics) ? row.topics : [],
     highlight: row.highlight,
     statusOverride: row.status_override,
@@ -492,6 +564,13 @@ export class SupabaseScheduleRepository implements IScheduleRepository {
     };
     const row = {
       ...baseRow,
+      speaker: input.speaker?.trim() || null,
+      time_label:
+        input.timeLabel !== undefined
+          ? input.timeLabel?.trim() || null
+          : input.category === "CLASS" || !input.category
+          ? "16h às 19h"
+          : null,
       category: input.category || "CLASS",
       topics: input.category === "BREAK" || input.category === "EVENT" ? [] : input.topics || [],
     };
@@ -543,6 +622,10 @@ export class SupabaseScheduleRepository implements IScheduleRepository {
     if (input.isActive !== undefined) baseUpdates.is_active = input.isActive;
 
     const updates: Record<string, unknown> = { ...baseUpdates };
+    if (input.speaker !== undefined)
+      updates.speaker = input.speaker?.trim() || null;
+    if (input.timeLabel !== undefined)
+      updates.time_label = input.timeLabel?.trim() || null;
     if (input.category !== undefined) updates.category = input.category;
     if (input.topics !== undefined) updates.topics = input.topics;
 
@@ -587,6 +670,10 @@ export class SupabaseScheduleRepository implements IScheduleRepository {
         input.description !== undefined
           ? input.description
           : current.description,
+      speaker:
+        input.speaker !== undefined ? input.speaker : current.speaker,
+      timeLabel:
+        input.timeLabel !== undefined ? input.timeLabel : current.timeLabel,
       category: input.category ?? current.category,
       topics: input.topics !== undefined ? input.topics : current.topics,
       highlight: input.highlight ?? current.highlight,

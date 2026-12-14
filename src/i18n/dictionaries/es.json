@@ -216,23 +216,24 @@
       "features": [
         "Traslado del aeropuerto hasta el Instituto",
         "Kit: mochila ligera, camisa y sombrero",
-        "Tres comidas ovolactovegetarianas al día",
-        "Pasaje aéreo São Paulo–Manaos no incluido"
+        "Tres comidas ovolactovegetarianas al día"
       ],
-      "cta": "Inscribirse en la Misión"
+      "airfareWarning": "Pasaje aéreo São Paulo–Manaos no incluido",
+      "cta": "Hacer mi inscripción"
     }
   },
   "amazon": {
-    "title": "Misiones y Expediciones",
+    "title": "Misiones",
     "subtitle": "Conoce nuestra expedición destacada y las próximas misiones del núcleo. El mínimo para cerrar el barco es de 28 cupos, con lista de espera abierta para nuevos grupos y cupos extra.",
     "howTitle": "Cómo funciona la Misión Amazonas 2027",
-    "p1": "En alianza con la Misión Noroeste, pasaremos 10 días en barco por los ríos del Amazonas, en el formato del proyecto Salva-Vidas Amazonía. Habrá acciones de construcción, evangelismo, salud básica y apoyo en cocina junto a las comunidades ribereñas.",
-    "p2": "Los voluntarios duermen en hamacas, con mosquitero provisto. Quien va a la misión debe estar certificado por la Escuela de Misiones presencial.",
+    "p1": "En alianza con el Instituto Noroeste, pasaremos 10 días en barco por los ríos del Amazonas, en el formato del proyecto Salva-Vidas Amazonía. Habrá acciones de construcción, evangelismo, salud básica y apoyo en cocina junto a las comunidades ribereñas.",
+    "p2": "Los voluntarios duermen en hamacas, con mosquitero provisto. Quien va a la misión debe estar certificado por la Escuela de Misiones.",
     "beforeTitle": "Antes de viajar",
+    "airfareHighlight": "Pasaje aéreo São Paulo–Manaos no incluido (compra individual).",
     "beforeItems": [
-      "Pasaje São Paulo–Manaos, comprado individualmente",
       "Vacunas al día, incluida la fiebre amarilla",
-      "Menores de 16 años viajan con sus padres/tutores. De 16 a 17 años, con autorización firmada por los padres."
+      "Vacunas al día con un mínimo de 15 días de antelación",
+      "Menores de 18 años solo podrán participar acompañados por su representante legal."
     ]
   },
   "missionsShowcase": {
@@ -256,7 +257,7 @@
   },
   "cta": {
     "title": "Inscríbete Ahora",
-    "subtitle": "Elige lo que mejor se adapte a ti. Quien va a la misión puede inscribirse en ambos juntos.",
+    "subtitle": "Elige lo que mejor se adapte a ti.",
     "school": "Escuela de Misiones",
     "mission": "Misión Amazonas",
     "both": "Inscribirse en Ambos"
@@ -264,8 +265,10 @@
   "community": {
     "title": "¿Tienes dudas o quieres unirte a la comunidad?",
     "subtitle": "Únete al grupo oficial de la Escuela de Misiones en WhatsApp y sigue a MOVEN en Instagram.",
-    "groupCta": "Unirse al Grupo de WhatsApp",
-    "instagramCta": "Seguir a @moven.nucleodemissoes",
+    "groupLabel": "Únete a nuestra comunidad",
+    "groupCta": "Grupo de WhatsApp",
+    "instagramLabel": "Seguir",
+    "instagramCta": "@moven.nucleodemissoes",
     "whatsappMessage": "¡Hola! Quiero saber más sobre MOVEN."
   },
   "footer": {
@@ -572,7 +575,7 @@
       "Mantener contacto pastoral, avisos de clases y orientaciones logísticas de la misión."
     ],
     "s2Title": "2. Compartición y No Comercialización",
-    "s2Body": "MOVEN no comercializa, no alquila y no comparte tus datos con terceros con fines de lucro o publicitarios. La compartición ocurre estrictamente con los organismos denominacionales necesarios (SVA / Asociación Paulista Central / Misión Noroeste) para fines misioneros y seguros.",
+    "s2Body": "MOVEN no comercializa, no alquila y no comparte tus datos con terceros con fines de lucro o publicitarios. La compartición ocurre estrictamente con los organismos denominacionales necesarios (SVA / Asociación Paulista Central / Instituto Noroeste) para fines misioneros y seguros.",
     "s3Title": "3. Derechos del Titular (LGPD)",
     "s3Body": "En conformidad con la Ley General de Protección de Datos de Brasil (Ley n.º 13.709/2018), tienes derecho a solicitar confirmación del tratamiento, acceso, corrección de datos incompletos o eliminación de los datos tras concluir el proyecto misionero, contactando a la coordinación por el canal oficial:",
     "s3ContactLabel": "WhatsApp / Contacto:",
@@ -592,7 +595,7 @@
     ],
     "s2Title": "2. Sobre la Misión Amazonas 2027",
     "s2Items": [
-      "La misión se realizará del 19 al 29 de julio de 2027, en alianza con el proyecto Salva-Vidas Amazonía (Misión Noroeste).",
+      "La misión se realizará del 19 al 29 de julio de 2027, en alianza con el proyecto Salva-Vidas Amazonía (Instituto Noroeste).",
       "Pasajes Aéreos: El tramo São Paulo–Manaos no está incluido en el valor de R$ 2.500,00 y corre por cuenta exclusiva del voluntario.",
       "Cupos: Limitados estrictamente a 28 cupos confirmados (mediante pago), respetando la capacidad técnica y de seguridad de la embarcación.",
       "Prerrequisitos: Certificación en la Escuela de Misiones, registro aprobado en SVA/VividFaith y vacunas obligatorias al día (fiebre amarilla y tétanos).",

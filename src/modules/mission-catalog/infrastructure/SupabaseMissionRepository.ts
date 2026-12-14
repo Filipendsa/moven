@@ -35,7 +35,7 @@ export class SupabaseMissionRepository implements IMissionRepository {
         id: DEFAULT_AMAZON_MISSION_ID,
         slug: "amazon-2027",
         title: "Missão Amazonas 2027",
-        subtitle: "Projeto Salva-Vidas Amazônia · Missão Noroeste",
+        subtitle: "Projeto Salva-Vidas Amazônia · Instituto Noroeste",
         description:
           "10 dias de barco pelos rios do Amazonas com ações de construção, evangelismo, saúde básica e apoio junto às comunidades ribeirinhas.",
         location: "Rios do Amazonas (Manaus e Comunidades Ribeirinhas)",

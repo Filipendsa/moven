@@ -216,23 +216,24 @@
       "features": [
         "Airport transfer to the Institute",
         "Kit: drawstring bag, shirt & hat",
-        "Three lacto-ovo-vegetarian meals per day",
-        "São Paulo–Manaus airfare not included"
+        "Three lacto-ovo-vegetarian meals per day"
       ],
-      "cta": "Enroll in the Mission"
+      "airfareWarning": "São Paulo–Manaus airfare not included",
+      "cta": "Make my registration"
     }
   },
   "amazon": {
-    "title": "Missions & Expeditions",
+    "title": "Missions",
     "subtitle": "Discover our featured expedition and upcoming hub missions. The minimum to charter the boat is 28 spots, with an open waitlist for new cohorts and extra spots.",
     "howTitle": "How Amazon Mission 2027 works",
-    "p1": "In partnership with the Northwest Mission, we will spend 10 days by boat along the Amazon rivers, following the Salva-Vidas Amazônia project model. Activities include construction, evangelism, basic healthcare, and kitchen support alongside riverbank communities.",
-    "p2": "Volunteers sleep in hammocks with mosquito nets provided. Mission participants must be certified by the in-person School of Missions.",
+    "p1": "In partnership with Instituto Noroeste, we will spend 10 days by boat along the Amazon rivers, following the Salva-Vidas Amazônia project model. Activities include construction, evangelism, basic healthcare, and kitchen support alongside riverbank communities.",
+    "p2": "Volunteers sleep in hammocks with mosquito nets provided. Mission participants must be certified by the School of Missions.",
     "beforeTitle": "Before traveling",
+    "airfareHighlight": "São Paulo–Manaus airfare not included (purchased individually).",
     "beforeItems": [
-      "São Paulo–Manaus flight purchased individually",
       "Up-to-date vaccines, including yellow fever",
-      "Participants under 16 must travel with parents/guardians. Ages 16–17 require notarized parental consent."
+      "Vaccines up to date at least 15 days in advance",
+      "Minors under 18 may only participate accompanied by their legal guardian."
     ]
   },
   "missionsShowcase": {
@@ -256,7 +257,7 @@
   },
   "cta": {
     "title": "Enroll Now",
-    "subtitle": "Choose what fits you best. Those joining the mission can enroll in both together.",
+    "subtitle": "Choose what fits you best.",
     "school": "School of Missions",
     "mission": "Amazon Mission",
     "both": "Enroll in Both"
@@ -264,8 +265,10 @@
   "community": {
     "title": "Have questions or want to join the community?",
     "subtitle": "Join the official School of Missions WhatsApp group and follow MOVEN on Instagram.",
-    "groupCta": "Join WhatsApp Group",
-    "instagramCta": "Follow @moven.nucleodemissoes",
+    "groupLabel": "Join our community",
+    "groupCta": "WhatsApp Group",
+    "instagramLabel": "Follow",
+    "instagramCta": "@moven.nucleodemissoes",
     "whatsappMessage": "Hi! I would like to know more about MOVEN."
   },
   "footer": {
@@ -572,7 +575,7 @@
       "Maintain pastoral contact, class announcements, and mission logistics guidance."
     ],
     "s2Title": "2. Data Sharing & Non-Commercialization",
-    "s2Body": "MOVEN does not sell, rent, or share your data with any third parties for commercial or advertising purposes. Data is shared strictly with required denominational bodies (SVA / Central São Paulo Conference / Northwest Mission) for mission and insurance purposes.",
+    "s2Body": "MOVEN does not sell, rent, or share your data with any third parties for commercial or advertising purposes. Data is shared strictly with required denominational bodies (SVA / Central São Paulo Conference / Instituto Noroeste) for mission and insurance purposes.",
     "s3Title": "3. Data Subject Rights (LGPD)",
     "s3Body": "In accordance with Brazil's General Data Protection Law (Law No. 13.709/2018), you have the right to request confirmation of processing, access, correction of incomplete data, or deletion of your data after the mission project concludes by contacting coordination through our official channel:",
     "s3ContactLabel": "WhatsApp / Contact:",
@@ -592,7 +595,7 @@
     ],
     "s2Title": "2. Amazon Mission 2027",
     "s2Items": [
-      "The mission will take place from July 19 to 29, 2027, in partnership with the Salva-Vidas Amazônia project (Northwest Mission).",
+      "The mission will take place from July 19 to 29, 2027, in partnership with the Salva-Vidas Amazônia project (Instituto Noroeste).",
       "Airfare: The São Paulo–Manaus flight is not included in the R$ 2,500.00 fee and is the volunteer's sole responsibility.",
       "Spots: Strictly limited to 28 confirmed spots (upon payment), respecting the technical and safety capacity of the boat.",
       "Prerequisites: Certification from the School of Missions, approved SVA/VividFaith registration, and up-to-date mandatory vaccines (yellow fever and tetanus).",

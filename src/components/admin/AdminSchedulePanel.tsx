@@ -13,6 +13,7 @@ import {
   Loader2,
   Save,
   Sparkles,
+  X,
 } from "lucide-react";
 import type { SchoolCohortDto } from "@/modules/schedule/domain/entities/SchoolCohort";
 import type {
@@ -62,19 +63,45 @@ export default function AdminSchedulePanel() {
   const [cohortPixDeadline, setCohortPixDeadline] = useState("2027-06-10");
   const [cohortActive, setCohortActive] = useState(true);
 
-  // Schedule Item Editor State
-  const [editingItemId, setEditingItemId] = useState<string | null>(null);
+  // Schedule Item Create Form State
   const [dateLabel, setDateLabel] = useState("");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [speaker, setSpeaker] = useState("");
+  const [timeLabel, setTimeLabel] = useState("16h às 19h");
   const [category, setCategory] = useState<ScheduleItemCategory>("CLASS");
   const [topicsText, setTopicsText] = useState("");
   const [highlight, setHighlight] = useState(false);
   const [statusOverride, setStatusOverride] =
     useState<ScheduleStatusOverride>("AUTO");
   const [sortOrder, setSortOrder] = useState<number>(1);
+
+  // Schedule Item Edit Modal State
+  const [editingItem, setEditingItem] = useState<ScheduleItemDto | null>(null);
+  const [editDateLabel, setEditDateLabel] = useState("");
+  const [editStartDate, setEditStartDate] = useState("");
+  const [editEndDate, setEditEndDate] = useState("");
+  const [editTitle, setEditTitle] = useState("");
+  const [editDescription, setEditDescription] = useState("");
+  const [editSpeaker, setEditSpeaker] = useState("");
+  const [editTimeLabel, setEditTimeLabel] = useState("16h às 19h");
+  const [editCategory, setEditCategory] = useState<ScheduleItemCategory>("CLASS");
+  const [editTopicsText, setEditTopicsText] = useState("");
+  const [editHighlight, setEditHighlight] = useState(false);
+  const [editStatusOverride, setEditStatusOverride] =
+    useState<ScheduleStatusOverride>("AUTO");
+  const [editSortOrder, setEditSortOrder] = useState<number>(1);
+
+  useEffect(() => {
+    if (!editingItem) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setEditingItem(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [editingItem]);
 
   const loadSchedule = useCallback(async (cohortId?: string) => {
     setLoading(true);
@@ -121,7 +148,7 @@ export default function AdminSchedulePanel() {
 
   const handleSelectCohort = (id: string) => {
     setSelectedCohortId(id);
-    setEditingItemId(null);
+    setEditingItem(null);
     void loadSchedule(id);
   };
 
@@ -167,13 +194,14 @@ export default function AdminSchedulePanel() {
     }
   };
 
-  const resetItemForm = () => {
-    setEditingItemId(null);
+  const resetCreateForm = () => {
     setDateLabel("");
     setStartDate("");
     setEndDate("");
     setTitle("");
     setDescription("");
+    setSpeaker("");
+    setTimeLabel("16h às 19h");
     setCategory("CLASS");
     setTopicsText("");
     setHighlight(false);
@@ -181,21 +209,29 @@ export default function AdminSchedulePanel() {
     setSortOrder(items.length + 1);
   };
 
-  const handleEditItem = (item: ScheduleItemDto) => {
-    setEditingItemId(item.id);
-    setDateLabel(item.dateLabel);
-    setStartDate(item.startDate);
-    setEndDate(item.endDate || "");
-    setTitle(item.title);
-    setDescription(item.description || "");
-    setCategory(item.category || "CLASS");
-    setTopicsText((item.topics || []).join(", "));
-    setHighlight(item.highlight);
-    setStatusOverride(item.statusOverride);
-    setSortOrder(item.sortOrder);
+  const handleOpenEditModal = (item: ScheduleItemDto) => {
+    setEditingItem(item);
+    setEditDateLabel(item.dateLabel);
+    setEditStartDate(item.startDate);
+    setEditEndDate(item.endDate || "");
+    setEditTitle(item.title);
+    setEditDescription(item.description || "");
+    setEditSpeaker(item.speaker || "");
+    setEditTimeLabel(
+      item.timeLabel !== null && item.timeLabel !== undefined
+        ? item.timeLabel
+        : item.category === "CLASS"
+        ? "16h às 19h"
+        : ""
+    );
+    setEditCategory(item.category || "CLASS");
+    setEditTopicsText((item.topics || []).join(", "));
+    setEditHighlight(item.highlight);
+    setEditStatusOverride(item.statusOverride);
+    setEditSortOrder(item.sortOrder);
   };
 
-  const handleSaveItem = async (e: React.FormEvent) => {
+  const handleCreateItem = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedCohortId) return;
     setSaving(true);
@@ -205,17 +241,18 @@ export default function AdminSchedulePanel() {
         dateLabel.trim() || formatDateLabel(startDate, endDate || null);
 
       const res = await fetch("/api/admin/schedule", {
-        method: editingItemId ? "PATCH" : "POST",
+        method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           target: "ITEM",
-          id: editingItemId || undefined,
           cohortId: selectedCohortId,
           dateLabel: computedLabel,
           startDate,
           endDate: endDate || null,
           title,
           description: description || null,
+          speaker: speaker.trim() || null,
+          timeLabel: timeLabel.trim() || null,
           category,
           topics:
             category === "CLASS"
@@ -230,20 +267,73 @@ export default function AdminSchedulePanel() {
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Erro ao salvar aula/marco.");
+      if (!res.ok) throw new Error(data.error || "Erro ao adicionar aula/marco.");
 
       setFeedback({
         type: "success",
-        text: editingItemId
-          ? "Aula/marco atualizado!"
-          : "Aula/marco adicionado ao cronograma!",
+        text: "Aula/marco adicionado ao cronograma!",
       });
-      resetItemForm();
+      resetCreateForm();
       await loadSchedule(selectedCohortId);
     } catch (err: unknown) {
       setFeedback({
         type: "error",
         text: err instanceof Error ? err.message : "Erro ao salvar aula.",
+      });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleUpdateItemModal = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedCohortId || !editingItem) return;
+    setSaving(true);
+    setFeedback(null);
+    try {
+      const computedLabel =
+        editDateLabel.trim() || formatDateLabel(editStartDate, editEndDate || null);
+
+      const res = await fetch("/api/admin/schedule", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          target: "ITEM",
+          id: editingItem.id,
+          cohortId: selectedCohortId,
+          dateLabel: computedLabel,
+          startDate: editStartDate,
+          endDate: editEndDate || null,
+          title: editTitle,
+          description: editDescription || null,
+          speaker: editSpeaker.trim() || null,
+          timeLabel: editTimeLabel.trim() || null,
+          category: editCategory,
+          topics:
+            editCategory === "CLASS"
+              ? editTopicsText
+                  .split(",")
+                  .map((t) => t.trim())
+                  .filter(Boolean)
+              : [],
+          highlight: editHighlight,
+          statusOverride: editStatusOverride,
+          sortOrder: editSortOrder,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Erro ao atualizar aula/marco.");
+
+      setFeedback({
+        type: "success",
+        text: "Aula/marco atualizado!",
+      });
+      setEditingItem(null);
+      await loadSchedule(selectedCohortId);
+    } catch (err: unknown) {
+      setFeedback({
+        type: "error",
+        text: err instanceof Error ? err.message : "Erro ao atualizar aula.",
       });
     } finally {
       setSaving(false);
@@ -488,20 +578,11 @@ export default function AdminSchedulePanel() {
               A linha do tempo e o 1º card do Hero (Próxima aula) atualizam automaticamente pelo dia vigente.
             </p>
           </div>
-          {editingItemId && (
-            <button
-              type="button"
-              onClick={resetItemForm}
-              className="text-xs font-semibold text-moven-secondary dark:text-moven-blue hover:underline cursor-pointer"
-            >
-              Cancelar edição (nova aula)
-            </button>
-          )}
         </div>
 
-        {/* Add / Edit Class Form */}
+        {/* Create New Class Form (exclusive for creation) */}
         <form
-          onSubmit={handleSaveItem}
+          onSubmit={handleCreateItem}
           className="bg-surface-sunken p-4 rounded-2xl border border-line grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
         >
           <div>
@@ -514,9 +595,7 @@ export default function AdminSchedulePanel() {
               value={startDate}
               onChange={(e) => {
                 setStartDate(e.target.value);
-                if (!editingItemId) {
-                  setDateLabel(formatDateLabel(e.target.value, endDate || null));
-                }
+                setDateLabel(formatDateLabel(e.target.value, endDate || null));
               }}
               className={INPUT_CLASS}
             />
@@ -531,7 +610,7 @@ export default function AdminSchedulePanel() {
               value={endDate}
               onChange={(e) => {
                 setEndDate(e.target.value);
-                if (!editingItemId && startDate) {
+                if (startDate) {
                   setDateLabel(formatDateLabel(startDate, e.target.value || null));
                 }
               }}
@@ -577,9 +656,13 @@ export default function AdminSchedulePanel() {
             </label>
             <select
               value={category}
-              onChange={(e) =>
-                setCategory(e.target.value as ScheduleItemCategory)
-              }
+              onChange={(e) => {
+                const nextCat = e.target.value as ScheduleItemCategory;
+                setCategory(nextCat);
+                if (nextCat === "CLASS" && !timeLabel) {
+                  setTimeLabel("16h às 19h");
+                }
+              }}
               className={INPUT_CLASS}
             >
               <option value="CLASS">Aula de conteúdo</option>
@@ -595,9 +678,35 @@ export default function AdminSchedulePanel() {
             <input
               type="text"
               required
-              placeholder="Ex: Encontro 6, das 16h às 19h · Pr. ..."
+              placeholder="Ex: Encontro 6"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
+              className={INPUT_CLASS}
+            />
+          </div>
+
+          <div className="sm:col-span-2">
+            <label className="block text-[11px] font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
+              Quem vai dar a aula (Professor / Palestrante)
+            </label>
+            <input
+              type="text"
+              placeholder="Ex: Pr. Rafa da Cunha"
+              value={speaker}
+              onChange={(e) => setSpeaker(e.target.value)}
+              className={INPUT_CLASS}
+            />
+          </div>
+
+          <div className="sm:col-span-2">
+            <label className="block text-[11px] font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
+              Horário da aula (padrão 16h às 19h, editável)
+            </label>
+            <input
+              type="text"
+              placeholder="Ex: 16h às 19h"
+              value={timeLabel}
+              onChange={(e) => setTimeLabel(e.target.value)}
               className={INPUT_CLASS}
             />
           </div>
@@ -660,15 +769,7 @@ export default function AdminSchedulePanel() {
               disabled={saving}
               className="min-h-[42px] inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-moven-primary text-moven-light dark:bg-moven-olive dark:text-[#0B2422] font-heading font-bold text-xs hover:opacity-90 disabled:opacity-50 cursor-pointer"
             >
-              {editingItemId ? (
-                <>
-                  <Save className="w-4 h-4" /> Atualizar Aula
-                </>
-              ) : (
-                <>
-                  <Plus className="w-4 h-4" /> Adicionar Aula
-                </>
-              )}
+              <Plus className="w-4 h-4" /> Adicionar Aula
             </button>
           </div>
         </form>
@@ -716,7 +817,15 @@ export default function AdminSchedulePanel() {
                   </div>
                   <div className="font-semibold text-sm text-ink">
                     {item.title}
+                    {item.category === "CLASS" && item.topics?.length > 0
+                      ? ` — ${item.topics[0]}`
+                      : ""}
                   </div>
+                  {(item.speaker || item.timeLabel) && (
+                    <div className="text-xs font-medium text-moven-primary dark:text-moven-olive">
+                      {[item.speaker, item.timeLabel].filter(Boolean).join(" · ")}
+                    </div>
+                  )}
                   {item.description && (
                     <div className="text-xs text-ink-muted">
                       {item.description}
@@ -727,7 +836,7 @@ export default function AdminSchedulePanel() {
                 <div className="flex items-center gap-1.5 flex-shrink-0">
                   <button
                     type="button"
-                    onClick={() => handleEditItem(item)}
+                    onClick={() => handleOpenEditModal(item)}
                     title="Editar aula"
                     className="w-9 h-9 rounded-xl bg-surface border border-line hover:border-line-strong flex items-center justify-center text-ink cursor-pointer"
                   >
@@ -759,6 +868,236 @@ export default function AdminSchedulePanel() {
           )}
         </div>
       </section>
+
+      {/* Edit Class Modal */}
+      {editingItem && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="edit-schedule-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setEditingItem(null);
+          }}
+        >
+          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-surface border border-line-strong shadow-2xl p-5 sm:p-6 space-y-5">
+            <div className="flex items-center justify-between gap-3 border-b border-line pb-3">
+              <div>
+                <h4
+                  id="edit-schedule-modal-title"
+                  className="font-heading font-bold text-lg text-ink"
+                >
+                  Editar Aula / Marco
+                </h4>
+                <p className="text-xs text-ink-muted">
+                  Atualize os dados sem perder sua posição na lista.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setEditingItem(null)}
+                aria-label="Fechar modal"
+                className="w-9 h-9 rounded-xl bg-surface-sunken border border-line hover:border-line-strong flex items-center justify-center text-ink cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form
+              onSubmit={handleUpdateItemModal}
+              className="grid grid-cols-1 sm:grid-cols-2 gap-3.5"
+            >
+              <div>
+                <label className="block text-[11px] font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
+                  Data de Início *
+                </label>
+                <input
+                  type="date"
+                  required
+                  value={editStartDate}
+                  onChange={(e) => setEditStartDate(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
+                  Data de Fim (se período)
+                </label>
+                <input
+                  type="date"
+                  value={editEndDate}
+                  onChange={(e) => setEditEndDate(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
+                  Texto da Data (exibido)
+                </label>
+                <input
+                  type="text"
+                  value={editDateLabel}
+                  onChange={(e) => setEditDateLabel(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
+                  Status
+                </label>
+                <select
+                  value={editStatusOverride}
+                  onChange={(e) =>
+                    setEditStatusOverride(e.target.value as ScheduleStatusOverride)
+                  }
+                  className={INPUT_CLASS}
+                >
+                  <option value="AUTO">Automático (por dia vigente)</option>
+                  <option value="COMPLETED">Concluída (forçar)</option>
+                  <option value="CURRENT">Em andamento (forçar)</option>
+                  <option value="UPCOMING">Futura (forçar)</option>
+                  <option value="CANCELED">Adiada / Cancelada</option>
+                </select>
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
+                  Categoria *
+                </label>
+                <select
+                  value={editCategory}
+                  onChange={(e) => {
+                    const nextCat = e.target.value as ScheduleItemCategory;
+                    setEditCategory(nextCat);
+                    if (nextCat === "CLASS" && !editTimeLabel) {
+                      setEditTimeLabel("16h às 19h");
+                    }
+                  }}
+                  className={INPUT_CLASS}
+                >
+                  <option value="CLASS">Aula de conteúdo</option>
+                  <option value="BREAK">Férias / Folga / Recesso (não conta como aula)</option>
+                  <option value="EVENT">Evento / Marco (retiro, visita, formatura)</option>
+                </select>
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
+                  Título da Aula / Marco *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={editTitle}
+                  onChange={(e) => setEditTitle(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
+                  Quem vai dar a aula (Professor)
+                </label>
+                <input
+                  type="text"
+                  placeholder="Ex: Pr. Rafa da Cunha"
+                  value={editSpeaker}
+                  onChange={(e) => setEditSpeaker(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
+                  Horário da aula
+                </label>
+                <input
+                  type="text"
+                  placeholder="Ex: 16h às 19h"
+                  value={editTimeLabel}
+                  onChange={(e) => setEditTimeLabel(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+
+              {editCategory === "CLASS" && (
+                <div className="sm:col-span-2">
+                  <label className="block text-[11px] font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
+                    Temas da aula (separados por vírgula)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Ex: Evangelismo, Saúde mental, Primeiros socorros"
+                    value={editTopicsText}
+                    onChange={(e) => setEditTopicsText(e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+              )}
+
+              <div className="sm:col-span-2">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
+                  Descrição / Ementa
+                </label>
+                <textarea
+                  rows={2}
+                  value={editDescription}
+                  onChange={(e) => setEditDescription(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+
+              <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line">
+                <div className="flex flex-wrap items-center gap-4">
+                  <label className="inline-flex items-center gap-2 text-xs font-semibold text-ink cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={editHighlight}
+                      onChange={(e) => setEditHighlight(e.target.checked)}
+                      className="accent-moven-primary dark:accent-moven-olive w-4 h-4"
+                    />
+                    <Sparkles className="w-3.5 h-3.5 text-moven-olive-strong dark:text-moven-olive" />
+                    <span>Destaque na linha do tempo</span>
+                  </label>
+
+                  <div className="inline-flex items-center gap-2 text-xs">
+                    <span className="text-ink-muted">Ordem:</span>
+                    <input
+                      type="number"
+                      min={1}
+                      value={editSortOrder}
+                      onChange={(e) =>
+                        setEditSortOrder(Number(e.target.value) || 1)
+                      }
+                      className="w-16 bg-surface-sunken border border-line-strong rounded-lg px-2 py-1 text-xs text-center"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setEditingItem(null)}
+                    className="min-h-[40px] px-4 py-2 rounded-xl bg-surface-sunken border border-line text-xs font-semibold text-ink cursor-pointer"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={saving}
+                    className="min-h-[40px] inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-moven-primary text-moven-light dark:bg-moven-olive dark:text-[#0B2422] font-heading font-bold text-xs hover:opacity-90 disabled:opacity-50 cursor-pointer"
+                  >
+                    <Save className="w-4 h-4" /> Salvar alterações
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -22,6 +22,8 @@ export interface ScheduleItemDto {
   endDate: string | null;
   title: string;
   description: string | null;
+  speaker: string | null;
+  timeLabel: string | null;
   category: ScheduleItemCategory;
   topics: string[];
   highlight: boolean;

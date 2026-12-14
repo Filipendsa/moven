@@ -6,6 +6,8 @@ import { getDictionary } from "@/i18n/getDictionary";
 import { DictionaryProvider } from "@/i18n/DictionaryContext";
 import CookieConsentBanner from "@/components/common/CookieConsentBanner";
 
+export const instant = false;
+
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }

@@ -42,7 +42,7 @@ INSERT INTO missions (
 VALUES (
   'amazon-2027',
   'Missão Amazonas 2027',
-  'Projeto Salva-Vidas Amazônia · Missão Noroeste',
+  'Projeto Salva-Vidas Amazônia · Instituto Noroeste',
   '10 dias de barco pelos rios do Amazonas com ações de construção, evangelismo, saúde básica e apoio junto às comunidades ribeirinhas.',
   'Rios do Amazonas (Manaus e Comunidades Ribeirinhas)',
   '19/07/2027',
