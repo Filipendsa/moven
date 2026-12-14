@@ -46,6 +46,12 @@ export default function ScheduleTimeline() {
       endDate: null,
       title: item.title,
       description: item.desc || null,
+      category: /f[eé]rias|folga|recesso|pausa|break|recess|vacaciones/i.test(
+        item.title
+      )
+        ? ("BREAK" as const)
+        : ("CLASS" as const),
+      topics: [],
       highlight: Boolean(item.highlight),
       statusOverride: "AUTO",
       sortOrder: idx + 1,
@@ -82,6 +88,7 @@ export default function ScheduleTimeline() {
           const isCurrent = item.resolvedStatus === "CURRENT";
           const isNext = item.resolvedStatus === "NEXT";
           const isCanceled = item.resolvedStatus === "CANCELED";
+          const isBreak = item.category === "BREAK";
           const isLast = idx === items.length - 1;
 
           return (
@@ -150,12 +157,17 @@ export default function ScheduleTimeline() {
                       {item.title}
                     </span>
 
-                    {isCurrent && (
+                    {isBreak && !isCompleted && !isCanceled && (
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-surface-sunken border border-line text-ink-muted">
+                        {dict.dates.statusBadges.break}
+                      </span>
+                    )}
+                    {!isBreak && isCurrent && (
                       <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-moven-olive text-[#0B2422]">
                         {dict.dates.statusBadges.current}
                       </span>
                     )}
-                    {isNext && (
+                    {!isBreak && isNext && (
                       <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-moven-primary/12 text-moven-primary dark:bg-moven-olive/20 dark:text-moven-olive">
                         {dict.dates.statusBadges.next}
                       </span>

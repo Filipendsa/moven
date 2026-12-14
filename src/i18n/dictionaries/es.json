@@ -80,18 +80,23 @@
     "subtitle": "Clases 100% presenciales. Aprendes a servir en la práctica.",
     "howItWorksTitle": "Cómo funciona",
     "howItWorks": [
-      "Clases 100% presenciales — encuentros quincenales, los domingos, de 16h a 19h",
+      "Dos bloques de teoría y uno de práctica",
+      "8 encuentros quincenales, los domingos, de 16h a 19h",
       "Retiro, visita de choque cultural y graduación",
-      "7 acciones voluntarias en grupo los domingos sin clase",
-      "Estudio bíblico, Grupo Pequeño y actividades misioneras personales",
+      "1 acción voluntaria en grupo los domingos sin clase",
+      "Grupo Pequeño y actividades misioneras personales",
       "Lectura del libro Pasaporte para la Misión"
     ],
     "studyTitle": "Qué vas a estudiar",
     "topics": [
-      "Estudio bíblico por descubrimiento",
-      "Llamado misionero",
-      "Evangelismo",
+      "Llamado y propósito misionero",
+      "Estudio bíblico por descubrimiento (DBS)",
+      "Identidad y motivación misionera",
+      "Cómo dar estudios bíblicos",
+      "Recaudación y preparación práctica",
       "Cultura y contextualización",
+      "Superando estereotipos y modelo encarnacional",
+      "Evangelismo",
       "Salud mental",
       "Primeros auxilios",
       "Doctrinas de la iglesia",
@@ -108,6 +113,10 @@
       {
         "value": "80%",
         "label": "de asistencia a clases y actividades"
+      },
+      {
+        "value": "Presencial",
+        "label": "Clases 100% presenciales y lectura del libro Pasaporte para la Misión"
       }
     ]
   },
@@ -119,6 +128,7 @@
     "statusBadges": {
       "current": "En curso",
       "next": "Próxima clase",
+      "break": "Receso / Vacaciones",
       "canceled": "Pospuesta / Cancelada"
     },
     "items": [
@@ -224,7 +234,6 @@
     "p2": "Los voluntarios duermen en hamacas, con mosquitero provisto. Quien va a la misión debe estar certificado por la Escuela de Misiones presencial.",
     "beforeTitle": "Antes de viajar",
     "beforeItems": [
-      "Registro en SVA / VividFaith, con documentos",
       "Pasaje São Paulo–Manaos, comprado individualmente",
       "Vacunas al día, incluida la fiebre amarilla",
       "Menores de 16 años viajan con sus padres/tutores. De 16 a 17 años, con autorización firmada por los padres."

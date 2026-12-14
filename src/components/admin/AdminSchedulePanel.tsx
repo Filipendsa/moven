@@ -16,9 +16,16 @@ import {
 } from "lucide-react";
 import type { SchoolCohortDto } from "@/modules/schedule/domain/entities/SchoolCohort";
 import type {
+  ScheduleItemCategory,
   ScheduleItemDto,
   ScheduleStatusOverride,
 } from "@/modules/schedule/domain/entities/ScheduleItem";
+
+const CATEGORY_LABELS: Record<ScheduleItemCategory, string> = {
+  CLASS: "Aula de conteúdo",
+  BREAK: "Férias / Folga / Recesso",
+  EVENT: "Evento / Marco",
+};
 
 const INPUT_CLASS =
   "w-full min-h-[42px] bg-surface-sunken border border-line-strong rounded-xl px-3.5 py-2 text-sm text-ink focus:outline-none focus:border-moven-primary dark:focus:border-moven-olive";
@@ -62,6 +69,8 @@ export default function AdminSchedulePanel() {
   const [endDate, setEndDate] = useState("");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [category, setCategory] = useState<ScheduleItemCategory>("CLASS");
+  const [topicsText, setTopicsText] = useState("");
   const [highlight, setHighlight] = useState(false);
   const [statusOverride, setStatusOverride] =
     useState<ScheduleStatusOverride>("AUTO");
@@ -165,6 +174,8 @@ export default function AdminSchedulePanel() {
     setEndDate("");
     setTitle("");
     setDescription("");
+    setCategory("CLASS");
+    setTopicsText("");
     setHighlight(false);
     setStatusOverride("AUTO");
     setSortOrder(items.length + 1);
@@ -177,6 +188,8 @@ export default function AdminSchedulePanel() {
     setEndDate(item.endDate || "");
     setTitle(item.title);
     setDescription(item.description || "");
+    setCategory(item.category || "CLASS");
+    setTopicsText((item.topics || []).join(", "));
     setHighlight(item.highlight);
     setStatusOverride(item.statusOverride);
     setSortOrder(item.sortOrder);
@@ -203,6 +216,14 @@ export default function AdminSchedulePanel() {
           endDate: endDate || null,
           title,
           description: description || null,
+          category,
+          topics:
+            category === "CLASS"
+              ? topicsText
+                  .split(",")
+                  .map((t) => t.trim())
+                  .filter(Boolean)
+              : [],
           highlight,
           statusOverride,
           sortOrder,
@@ -552,6 +573,23 @@ export default function AdminSchedulePanel() {
 
           <div className="sm:col-span-2">
             <label className="block text-[11px] font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
+              Categoria *
+            </label>
+            <select
+              value={category}
+              onChange={(e) =>
+                setCategory(e.target.value as ScheduleItemCategory)
+              }
+              className={INPUT_CLASS}
+            >
+              <option value="CLASS">Aula de conteúdo</option>
+              <option value="BREAK">Férias / Folga / Recesso (não conta como aula)</option>
+              <option value="EVENT">Evento / Marco (retiro, visita, formatura)</option>
+            </select>
+          </div>
+
+          <div className="sm:col-span-2">
+            <label className="block text-[11px] font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
               Título da Aula / Marco *
             </label>
             <input
@@ -564,7 +602,7 @@ export default function AdminSchedulePanel() {
             />
           </div>
 
-          <div className="sm:col-span-2">
+          <div className={category === "CLASS" ? "sm:col-span-2" : "sm:col-span-2 lg:col-span-4"}>
             <label className="block text-[11px] font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
               Descrição / Ementa
             </label>
@@ -576,6 +614,21 @@ export default function AdminSchedulePanel() {
               className={INPUT_CLASS}
             />
           </div>
+
+          {category === "CLASS" && (
+            <div className="sm:col-span-2">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider mb-1 text-ink-secondary">
+                Temas da aula (separados por vírgula)
+              </label>
+              <input
+                type="text"
+                placeholder="Ex: Evangelismo, Saúde mental, Primeiros socorros"
+                value={topicsText}
+                onChange={(e) => setTopicsText(e.target.value)}
+                className={INPUT_CLASS}
+              />
+            </div>
+          )}
 
           <div className="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center justify-between gap-3 pt-1">
             <div className="flex flex-wrap items-center gap-4">
@@ -640,6 +693,17 @@ export default function AdminSchedulePanel() {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-xs font-bold text-moven-secondary dark:text-moven-blue">
                       #{item.sortOrder} · {item.dateLabel}
+                    </span>
+                    <span
+                      className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${
+                        item.category === "BREAK"
+                          ? "bg-status-warning/12 border-status-warning/30 text-status-warning"
+                          : item.category === "EVENT"
+                          ? "bg-moven-secondary/10 border-moven-secondary/25 text-moven-secondary dark:text-moven-blue"
+                          : "bg-moven-primary/10 border-moven-primary/25 text-moven-primary dark:bg-moven-olive/15 dark:border-moven-olive/30 dark:text-moven-olive"
+                      }`}
+                    >
+                      {CATEGORY_LABELS[item.category || "CLASS"]}
                     </span>
                     <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-surface border border-line text-ink-muted">
                       {item.statusOverride}

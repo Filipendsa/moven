@@ -89,10 +89,14 @@
     ],
     "studyTitle": "O que você vai estudar",
     "topics": [
-      "Estudo bíblico por descoberta",
-      "Chamado missionário",
-      "Evangelismo",
+      "Chamado e propósito missionário",
+      "Estudo bíblico por descoberta (DBS)",
+      "Identidade e motivação missionária",
+      "Como dar estudo bíblico",
+      "Arrecadação e preparo prático",
       "Cultura e contextualização",
+      "Vencendo estereótipos e modelo encarnacional",
+      "Evangelismo",
       "Saúde mental",
       "Primeiros socorros",
       "Doutrinas da igreja",
@@ -120,6 +124,7 @@
     "statusBadges": {
       "current": "Em andamento",
       "next": "Próxima aula",
+      "break": "Recesso / Férias",
       "canceled": "Adiada / Cancelada"
     },
     "items": [
@@ -225,7 +230,6 @@
     "p2": "Os voluntários dormem em redes, com mosquiteiro fornecido. Quem vai à missão precisa ser certificado pela Escola de Missões presencial.",
     "beforeTitle": "Antes de viajar",
     "beforeItems": [
-      "Cadastro no SVA / VividFaith, com documentos",
       "Passagem São Paulo–Manaus, comprada individualmente",
       "Vacinas em dia, incluindo febre amarela",
       "Menores de 16 anos vão com os responsáveis. De 16 a 17 anos, com termo assinado pelos pais."

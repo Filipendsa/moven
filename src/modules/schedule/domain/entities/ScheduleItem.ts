@@ -82,7 +82,9 @@ export function resolveScheduleTimeline(
       return { ...item, resolvedStatus: "COMPLETED" };
     }
     if (item.statusOverride === "CURRENT") {
-      foundCurrent = true;
+      if (item.category === "CLASS") {
+        foundCurrent = true;
+      }
       return { ...item, resolvedStatus: "CURRENT" };
     }
     if (item.statusOverride === "UPCOMING") {
@@ -94,7 +96,9 @@ export function resolveScheduleTimeline(
       return { ...item, resolvedStatus: "COMPLETED" };
     }
     if (todayIso >= item.startDate && todayIso <= effectiveEnd) {
-      foundCurrent = true;
+      if (item.category === "CLASS") {
+        foundCurrent = true;
+      }
       return { ...item, resolvedStatus: "CURRENT" };
     }
     return { ...item, resolvedStatus: "UPCOMING" };

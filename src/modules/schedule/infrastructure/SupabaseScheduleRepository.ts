@@ -6,7 +6,10 @@ import {
   UpdateScheduleItemInput,
 } from "../domain/repositories/IScheduleRepository";
 import { SchoolCohortDto } from "../domain/entities/SchoolCohort";
-import { ScheduleItemDto } from "../domain/entities/ScheduleItem";
+import {
+  ScheduleItemCategory,
+  ScheduleItemDto,
+} from "../domain/entities/ScheduleItem";
 import { supabaseServer } from "@/shared/infrastructure/supabase/server";
 import { publicEnv } from "@/shared/config/env";
 
@@ -46,6 +49,8 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     endDate: null,
     title: "Lançamento no culto de sábado",
     description: "Inscrições abertas na saída do culto",
+    category: "EVENT",
+    topics: [],
     highlight: true,
     statusOverride: "AUTO",
     sortOrder: 1,
@@ -60,6 +65,11 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     title: "Aula inaugural (Encontro 1), das 16h às 19h · Pr. Rafa da Cunha",
     description:
       "Teórica: Porque você é necessário / Porque você precisa ser um missionário · Prática: DBS (Estudo Bíblico por Descoberta)",
+    category: "CLASS",
+    topics: [
+      "Chamado e propósito missionário",
+      "Estudo bíblico por descoberta (DBS)",
+    ],
     highlight: true,
     statusOverride: "AUTO",
     sortOrder: 2,
@@ -74,6 +84,11 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     title: "Encontro 2, das 16h às 19h · Pr. Vinícius Caetano",
     description:
       "Teórica: Sou um missionário porque creio / Fazendo a coisa certa pelos motivos certos · Prática: Como dar estudo bíblico",
+    category: "CLASS",
+    topics: [
+      "Identidade e motivação missionária",
+      "Como dar estudo bíblico",
+    ],
     highlight: false,
     statusOverride: "AUTO",
     sortOrder: 3,
@@ -87,6 +102,8 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     endDate: "2027-02-06",
     title: "Férias / Pausa de fim de ano",
     description: "Recesso entre dezembro e início de fevereiro",
+    category: "BREAK",
+    topics: [],
     highlight: false,
     statusOverride: "AUTO",
     sortOrder: 4,
@@ -101,6 +118,11 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     title: "Encontro 3, das 16h às 19h · Pr. Alídio e Pr. Patrick Ferreira",
     description:
       "Pr. Alídio — Teoria: Abrindo a lata · Prática: Arrecadação | Pr. Patrick Ferreira — Teoria: Entendendo o que é a cultura",
+    category: "CLASS",
+    topics: [
+      "Arrecadação e preparo prático",
+      "Cultura e contextualização",
+    ],
     highlight: false,
     statusOverride: "AUTO",
     sortOrder: 5,
@@ -115,6 +137,11 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     title: "Encontro 4, das 16h às 19h · Pr. Robson Meira e Pr. Rafael Cunha",
     description:
       "Teórica: Vença seus estereótipos / Modelo encarnacional de contextualização (Pr. Robson Meira) · Prática: Evangelismo (Pr. Rafael Cunha)",
+    category: "CLASS",
+    topics: [
+      "Vencendo estereótipos e modelo encarnacional",
+      "Evangelismo",
+    ],
     highlight: false,
     statusOverride: "AUTO",
     sortOrder: 6,
@@ -129,6 +156,8 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     title: "Encontro 5, das 16h às 19h · Dr. Pablo Canalis e Dr. Albert",
     description:
       "Teórica: Saúde mental (Dr. Pablo Canalis) · Teórica: Primeiros socorros (Dr. Albert) · Prática: DBS (debates)",
+    category: "CLASS",
+    topics: ["Saúde mental", "Primeiros socorros", "DBS (debates)"],
     highlight: false,
     statusOverride: "AUTO",
     sortOrder: 7,
@@ -142,6 +171,8 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     endDate: "2027-05-02",
     title: "Retiro de comunhão e consagração",
     description: null,
+    category: "EVENT",
+    topics: [],
     highlight: false,
     statusOverride: "AUTO",
     sortOrder: 8,
@@ -155,6 +186,8 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     endDate: null,
     title: "Visita de choque cultural",
     description: "Mesquita e comunidade árabe",
+    category: "EVENT",
+    topics: [],
     highlight: false,
     statusOverride: "AUTO",
     sortOrder: 9,
@@ -168,6 +201,8 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     endDate: null,
     title: "Formatura e culto de envio",
     description: null,
+    category: "EVENT",
+    topics: [],
     highlight: true,
     statusOverride: "AUTO",
     sortOrder: 10,
@@ -181,6 +216,8 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     endDate: "2027-07-29",
     title: "Missão Amazonas",
     description: "10 dias de serviço de barco pelas comunidades ribeirinhas",
+    category: "EVENT",
+    topics: [],
     highlight: true,
     statusOverride: "AUTO",
     sortOrder: 11,
@@ -194,6 +231,8 @@ const DEFAULT_ITEMS: ScheduleItemDto[] = [
     endDate: null,
     title: "Culto de retorno",
     description: "Relatório, fotos e testemunhos",
+    category: "EVENT",
+    topics: [],
     highlight: false,
     statusOverride: "AUTO",
     sortOrder: 12,
@@ -222,10 +261,35 @@ interface ScheduleItemRow {
   end_date: string | null;
   title: string;
   description: string | null;
+  category?: ScheduleItemCategory | null;
+  topics?: string[] | null;
   highlight: boolean;
   status_override: ScheduleItemDto["statusOverride"];
   sort_order: number;
   is_active: boolean;
+}
+
+function inferCategory(row: Pick<ScheduleItemRow, "title" | "description" | "category">): ScheduleItemCategory {
+  if (row.category === "CLASS" || row.category === "BREAK" || row.category === "EVENT") {
+    return row.category;
+  }
+  const text = `${row.title} ${row.description || ""}`;
+  if (/f[eé]rias|folga|recesso|pausa/i.test(text)) {
+    return "BREAK";
+  }
+  if (/lan[çc]amento|retiro|choque cultural|formatura|miss[aã]o amazonas|culto de retorno/i.test(text)) {
+    return "EVENT";
+  }
+  return "CLASS";
+}
+
+function isMissingColumnError(err: { code?: string; message?: string } | null): boolean {
+  if (!err) return false;
+  return (
+    err.code === "42703" ||
+    err.code === "PGRST204" ||
+    Boolean(err.message && /category|topics/i.test(err.message) && /column|schema/i.test(err.message))
+  );
 }
 
 function mapCohort(row: CohortRow): SchoolCohortDto {
@@ -252,6 +316,8 @@ function mapItem(row: ScheduleItemRow): ScheduleItemDto {
     endDate: row.end_date,
     title: row.title,
     description: row.description,
+    category: inferCategory(row),
+    topics: Array.isArray(row.topics) ? row.topics : [],
     highlight: row.highlight,
     statusOverride: row.status_override,
     sortOrder: row.sort_order,
@@ -411,7 +477,7 @@ export class SupabaseScheduleRepository implements IScheduleRepository {
 
   async createItem(input: CreateScheduleItemInput): Promise<ScheduleItemDto> {
     const id = crypto.randomUUID();
-    const row = {
+    const baseRow = {
       id,
       cohort_id: input.cohortId,
       date_label: input.dateLabel.trim(),
@@ -424,13 +490,27 @@ export class SupabaseScheduleRepository implements IScheduleRepository {
       sort_order: input.sortOrder ?? 99,
       is_active: input.isActive ?? true,
     };
+    const row = {
+      ...baseRow,
+      category: input.category || "CLASS",
+      topics: input.category === "BREAK" || input.category === "EVENT" ? [] : input.topics || [],
+    };
 
     if (publicEnv.isSupabaseConfigured) {
-      const { data, error } = await supabaseServer
+      let { data, error } = await supabaseServer
         .from("schedule_items")
         .insert(row)
         .select("*")
         .single();
+      if (isMissingColumnError(error)) {
+        const retry = await supabaseServer
+          .from("schedule_items")
+          .insert(baseRow)
+          .select("*")
+          .single();
+        data = retry.data;
+        error = retry.error;
+      }
       if (!error && data) {
         return mapItem(data as ScheduleItemRow);
       }
@@ -445,30 +525,44 @@ export class SupabaseScheduleRepository implements IScheduleRepository {
   }
 
   async updateItem(input: UpdateScheduleItemInput): Promise<ScheduleItemDto> {
-    const updates: Record<string, unknown> = {
+    const baseUpdates: Record<string, unknown> = {
       updated_at: new Date().toISOString(),
     };
-    if (input.cohortId !== undefined) updates.cohort_id = input.cohortId;
+    if (input.cohortId !== undefined) baseUpdates.cohort_id = input.cohortId;
     if (input.dateLabel !== undefined)
-      updates.date_label = input.dateLabel.trim();
-    if (input.startDate !== undefined) updates.start_date = input.startDate;
-    if (input.endDate !== undefined) updates.end_date = input.endDate || null;
-    if (input.title !== undefined) updates.title = input.title.trim();
+      baseUpdates.date_label = input.dateLabel.trim();
+    if (input.startDate !== undefined) baseUpdates.start_date = input.startDate;
+    if (input.endDate !== undefined) baseUpdates.end_date = input.endDate || null;
+    if (input.title !== undefined) baseUpdates.title = input.title.trim();
     if (input.description !== undefined)
-      updates.description = input.description?.trim() || null;
-    if (input.highlight !== undefined) updates.highlight = input.highlight;
+      baseUpdates.description = input.description?.trim() || null;
+    if (input.highlight !== undefined) baseUpdates.highlight = input.highlight;
     if (input.statusOverride !== undefined)
-      updates.status_override = input.statusOverride;
-    if (input.sortOrder !== undefined) updates.sort_order = input.sortOrder;
-    if (input.isActive !== undefined) updates.is_active = input.isActive;
+      baseUpdates.status_override = input.statusOverride;
+    if (input.sortOrder !== undefined) baseUpdates.sort_order = input.sortOrder;
+    if (input.isActive !== undefined) baseUpdates.is_active = input.isActive;
+
+    const updates: Record<string, unknown> = { ...baseUpdates };
+    if (input.category !== undefined) updates.category = input.category;
+    if (input.topics !== undefined) updates.topics = input.topics;
 
     if (publicEnv.isSupabaseConfigured) {
-      const { data, error } = await supabaseServer
+      let { data, error } = await supabaseServer
         .from("schedule_items")
         .update(updates)
         .eq("id", input.id)
         .select("*")
         .single();
+      if (isMissingColumnError(error)) {
+        const retry = await supabaseServer
+          .from("schedule_items")
+          .update(baseUpdates)
+          .eq("id", input.id)
+          .select("*")
+          .single();
+        data = retry.data;
+        error = retry.error;
+      }
       if (!error && data) {
         return mapItem(data as ScheduleItemRow);
       }
@@ -493,6 +587,8 @@ export class SupabaseScheduleRepository implements IScheduleRepository {
         input.description !== undefined
           ? input.description
           : current.description,
+      category: input.category ?? current.category,
+      topics: input.topics !== undefined ? input.topics : current.topics,
       highlight: input.highlight ?? current.highlight,
       statusOverride: input.statusOverride ?? current.statusOverride,
       sortOrder: input.sortOrder ?? current.sortOrder,

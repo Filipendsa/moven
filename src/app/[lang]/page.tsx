@@ -10,6 +10,7 @@ import Footer from "@/components/common/Footer";
 import HeroBackgroundVideo from "@/components/common/HeroBackgroundVideo";
 import HeroStatsBar from "@/components/schedule/HeroStatsBar";
 import ScheduleTimeline from "@/components/schedule/ScheduleTimeline";
+import SchoolTopicsCard from "@/components/schedule/SchoolTopicsCard";
 import JsonLd from "@/components/seo/JsonLd";
 import { ScrollReveal } from "@/components/ui/motion/ScrollReveal";
 import { isValidLocale, Locale, formatBrl } from "@/i18n/config";
@@ -234,21 +235,7 @@ export default async function HomePage({
                 ))}
               </ul>
             </div>
-            <div className="bg-surface p-6 rounded-2xl border border-line">
-              <h3 className="text-xl font-semibold mb-3 text-ink">
-                {dict.school.studyTitle}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {dict.school.topics.map((item, idx) => (
-                  <span
-                    key={idx}
-                    className="border border-moven-primary/25 dark:border-moven-olive/35 text-ink rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium bg-surface-sunken"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
+            <SchoolTopicsCard />
           </div>
 
           <h3 className="text-xl font-semibold mb-4 text-ink">

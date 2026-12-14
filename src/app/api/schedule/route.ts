@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { SupabaseScheduleRepository } from "@/modules/schedule/infrastructure/SupabaseScheduleRepository";
 import { resolveOpenSchoolCohort } from "@/modules/schedule/domain/entities/SchoolCohort";
 import {
+  extractClassTopics,
   getBrazilTodayIso,
   resolveScheduleTimeline,
 } from "@/modules/schedule/domain/entities/ScheduleItem";
@@ -26,6 +27,7 @@ export async function GET(request: Request) {
 
     const rawItems = await scheduleRepo.listItems(displayCohort.id);
     const timeline = resolveScheduleTimeline(rawItems, todayIso);
+    const classTopics = extractClassTopics(rawItems);
     const pixSchedule = PixInstallmentCalculator.getSchedule(
       cohortResolution.openCohort.pixInstallmentDeadline,
       todayIso
@@ -40,6 +42,7 @@ export async function GET(request: Request) {
       isNextCohortWaitlist: cohortResolution.isNextCohortWaitlist,
       items: timeline.items,
       summary: timeline.summary,
+      classTopics,
       pixSchedule,
     });
   } catch (err: unknown) {
