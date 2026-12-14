@@ -10,6 +10,9 @@ interface PixPayloadProps {
   copyPasteCode: string;
 }
 
+const MAX_TLV_LENGTH = 99;
+const PIX_GUI = "BR.GOV.BCB.PIX";
+
 export class PixPayload extends ValueObject<PixPayloadProps> {
   private constructor(props: PixPayloadProps) {
     super(props);
@@ -28,11 +31,18 @@ export class PixPayload extends ValueObject<PixPayloadProps> {
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .replace(/[^\w\s.%/-]/g, "")
+      .replace(/\s+/g, " ")
       .trim()
-      .slice(0, maxLen);
+      .slice(0, maxLen)
+      .trim();
   }
 
   private static tlv(id: string, value: string): string {
+    if (value.length > MAX_TLV_LENGTH) {
+      throw new Error(
+        `EMVCo TLV field "${id}" exceeded max length (${value.length} > ${MAX_TLV_LENGTH}).`
+      );
+    }
     const len = value.length.toString().padStart(2, "0");
     return `${id}${len}${value}`;
   }
@@ -56,28 +66,42 @@ export class PixPayload extends ValueObject<PixPayloadProps> {
     pixKey: string;
     amountCents: number;
     description: string;
-    txId: string;
+    txId?: string;
     merchantName?: string;
     merchantCity?: string;
+    includeDescription?: boolean;
   }): PixPayload {
     const cleanKey = params.pixKey.trim();
-    const merchantName = this.sanitizeAscii(
-      params.merchantName || "MOVEN UNASP HT",
-      25
-    ).toUpperCase();
-    const merchantCity = this.sanitizeAscii(
-      params.merchantCity || "HORTOLANDIA",
-      15
-    ).toUpperCase();
-    const cleanDesc = this.sanitizeAscii(params.description, 50);
+    const merchantName =
+      this.sanitizeAscii(params.merchantName || "MOVEN UNASP HT", 25) ||
+      "MOVEN UNASP HT";
+    const merchantCity =
+      this.sanitizeAscii(params.merchantCity || "HORTOLANDIA", 15) ||
+      "HORTOLANDIA";
+
+    const rawTxId = (params.txId || "***").trim();
     const cleanTxId =
-      params.txId.replace(/[^a-zA-Z0-9]/g, "").slice(0, 25) || "MOVEN";
+      rawTxId === "***"
+        ? "***"
+        : rawTxId.replace(/[^a-zA-Z0-9]/g, "").slice(0, 25) || "***";
 
     const amountStr = (params.amountCents / 100).toFixed(2);
 
+    const guiTlv = this.tlv("00", PIX_GUI);
+    const keyTlv = this.tlv("01", cleanKey);
+
+    const maxDescLen = Math.max(
+      0,
+      MAX_TLV_LENGTH - guiTlv.length - keyTlv.length - 4
+    );
+    const cleanDesc =
+      params.includeDescription && maxDescLen > 0
+        ? this.sanitizeAscii(params.description, maxDescLen)
+        : "";
+
     const merchantAccountInfo = [
-      this.tlv("00", "br.gov.bcb.pix"),
-      this.tlv("01", cleanKey),
+      guiTlv,
+      keyTlv,
       cleanDesc ? this.tlv("02", cleanDesc) : "",
     ].join("");
 
@@ -110,4 +134,3 @@ export class PixPayload extends ValueObject<PixPayloadProps> {
     });
   }
 }
-

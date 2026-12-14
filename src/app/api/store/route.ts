@@ -283,7 +283,7 @@ export async function POST(request: Request) {
         pixKey: publicEnv.pixKey,
         amountCents: grandTotalCents,
         description: offerMessage,
-        txId: `LOJA${protocol}`,
+        txId: "***",
       });
 
       for (const item of resolvedItems) {
@@ -378,7 +378,7 @@ export async function POST(request: Request) {
         pixKey: publicEnv.pixKey,
         amountCents: totalCents,
         description: offerMessage,
-        txId: `LOJA${orderId.slice(0, 12)}`,
+        txId: "***",
       });
 
       const orderResult = StoreOrder.create(

@@ -44,7 +44,7 @@ export class PixDirectGateway implements IPaymentGateway {
           pixKey,
           amountCents: registration.amount.amountCents,
           description: offerMessage,
-          txId: `MOVEN${registration.id.slice(0, 12)}`,
+          txId: "***",
         })
       : null;
 
