@@ -28,6 +28,7 @@ import {
   AlertCircle,
   FileSpreadsheet,
   ShoppingBag,
+  CalendarClock,
 } from "lucide-react";
 import { supabaseBrowser } from "@/shared/infrastructure/supabase/client";
 import { publicEnv } from "@/shared/config/env";
@@ -37,6 +38,7 @@ import AdminTutorialPanel from "@/components/admin/AdminTutorialPanel";
 import AdminCouponsPanel from "@/components/admin/AdminCouponsPanel";
 import AdminFormsPanel from "@/components/admin/forms/AdminFormsPanel";
 import AdminStorePanel from "@/components/admin/AdminStorePanel";
+import AdminSchedulePanel from "@/components/admin/AdminSchedulePanel";
 import ActionIconTooltip from "@/components/admin/ActionIconTooltip";
 import ModalityBadges from "@/components/admin/ModalityBadges";
 import { ThemeToggle } from "@/components/theme";
@@ -61,6 +63,10 @@ interface RegistrationItem {
   modalityTitle: string;
   missionId: string | null;
   missionTitle: string | null;
+  schoolCohort?: string | null;
+  isSchoolWaitlist?: boolean;
+  pixInstallments?: number;
+  pixInstallmentPlanLabel?: string | null;
   amountFormatted: string;
   discountCents?: number;
   couponCode?: string | null;
@@ -89,11 +95,12 @@ interface Metrics {
   pendingRevenueCents: number;
 }
 
-type AdminTab = "registrations" | "missions" | "store" | "coupons" | "forms" | "tutorial";
+type AdminTab = "registrations" | "missions" | "schedule" | "store" | "coupons" | "forms" | "tutorial";
 
 const ADMIN_TABS: Array<{ id: AdminTab; label: string }> = [
   { id: "registrations", label: "Inscritos" },
   { id: "missions", label: "Missões" },
+  { id: "schedule", label: "Turmas & Cronograma" },
   { id: "store", label: "Lojinha" },
   { id: "coupons", label: "Cupons" },
   { id: "forms", label: "Formulários" },
@@ -295,6 +302,8 @@ export default function AdminDashboardPage() {
         return <Users className="w-3.5 h-3.5 flex-shrink-0" />;
       case "missions":
         return <Compass className="w-3.5 h-3.5 flex-shrink-0" />;
+      case "schedule":
+        return <CalendarClock className="w-3.5 h-3.5 flex-shrink-0" />;
       case "store":
         return <ShoppingBag className="w-3.5 h-3.5 flex-shrink-0" />;
       case "coupons":
@@ -403,6 +412,8 @@ export default function AdminDashboardPage() {
       {/* Main Content */}
       <main className="max-w-7xl mx-auto w-full px-4 sm:px-5 py-6 flex-1 flex flex-col gap-6">
         {activeTab === "missions" && <AdminMissionsPanel />}
+
+        {activeTab === "schedule" && <AdminSchedulePanel />}
 
         {activeTab === "store" && <AdminStorePanel />}
 
@@ -713,6 +724,12 @@ export default function AdminDashboardPage() {
                           modality={item.modality}
                           missionTitle={item.missionTitle}
                         />
+                        {item.schoolCohort && (
+                          <span className="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-moven-secondary/12 text-moven-secondary dark:text-moven-blue">
+                            {item.schoolCohort}
+                            {item.isSchoolWaitlist ? " · Nova Turma" : ""}
+                          </span>
+                        )}
                         <span className="inline-block font-mono font-bold px-2 py-0.5 rounded-full bg-surface-sunken text-ink border border-line">
                           Camisa: {item.shirtSize}
                         </span>
@@ -868,9 +885,20 @@ export default function AdminDashboardPage() {
                               modality={item.modality}
                               missionTitle={item.missionTitle}
                             />
+                            {item.schoolCohort && (
+                              <div className="mt-1 text-[11px] font-semibold text-moven-secondary dark:text-moven-blue">
+                                {item.schoolCohort}
+                                {item.isSchoolWaitlist ? " (Nova Turma)" : ""}
+                              </div>
+                            )}
                           </td>
                           <td className="py-3 px-4 font-semibold text-xs whitespace-nowrap text-ink">
                             <div>{item.amountFormatted}</div>
+                            {item.pixInstallmentPlanLabel && (
+                              <div className="text-[10px] font-medium text-moven-secondary dark:text-moven-blue mt-0.5">
+                                {item.pixInstallmentPlanLabel}
+                              </div>
+                            )}
                             {item.couponCode && (
                               <span className="inline-block mt-0.5 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-status-success/12 text-status-success">
                                 {item.couponCode} (-R${" "}

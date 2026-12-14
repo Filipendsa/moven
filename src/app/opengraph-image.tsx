@@ -65,7 +65,7 @@ export default function OpenGraphImage() {
               maxWidth: "980px",
             }}
           >
-            Movidos pelo amor. Enviados para servir.
+            Movidos pelo amor. <br /> Enviados para servir.
           </div>
           <div
             style={{

@@ -8,6 +8,8 @@ import MissionsShowcase from "@/components/missions/MissionsShowcase";
 import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
 import HeroBackgroundVideo from "@/components/common/HeroBackgroundVideo";
+import HeroStatsBar from "@/components/schedule/HeroStatsBar";
+import ScheduleTimeline from "@/components/schedule/ScheduleTimeline";
 import JsonLd from "@/components/seo/JsonLd";
 import { ScrollReveal } from "@/components/ui/motion/ScrollReveal";
 import { isValidLocale, Locale, formatBrl } from "@/i18n/config";
@@ -136,7 +138,7 @@ export default async function HomePage({
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight max-w-2xl mx-auto mb-4 leading-tight text-moven-light">
-            {dict.hero.tagline}
+            {dict.hero.tagline} <br /> {dict.hero.tagline2}
           </h1>
 
           <p className="text-base sm:text-lg text-moven-light/85 max-w-xl mx-auto mb-8">
@@ -171,19 +173,8 @@ export default async function HomePage({
             <VisitorTracker showBadge={true} source="home" />
           </div>
 
-          {/* Key Facts */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/15 rounded-2xl overflow-hidden border border-white/20 text-left">
-            {dict.hero.stats.map((stat, idx) => (
-              <div key={idx} className="bg-[#0B2422]/80 backdrop-blur-xs p-4 sm:p-5">
-                <b className="block text-xl sm:text-2xl font-heading text-moven-olive">
-                  {stat.value}
-                </b>
-                <span className="text-xs sm:text-sm text-moven-light/85">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
-          </div>
+          {/* Key Facts (4 cards: 1st dynamic Next Class + Cohort) */}
+          <HeroStatsBar />
         </div>
       </header>
 
@@ -211,9 +202,8 @@ export default async function HomePage({
             {dict.about.verses.map((verse, idx) => (
               <div
                 key={idx}
-                className={`border-l-4 border-moven-secondary dark:border-moven-blue pl-4 ${
-                  idx < dict.about.verses.length - 1 ? "mb-5" : ""
-                }`}
+                className={`border-l-4 border-moven-secondary dark:border-moven-blue pl-4 ${idx < dict.about.verses.length - 1 ? "mb-5" : ""
+                  }`}
               >
                 <b className="block font-heading text-ink">{verse.ref}</b>
                 <span className="text-sm text-ink-muted">{verse.text}</span>
@@ -288,38 +278,7 @@ export default async function HomePage({
           </h2>
           <p className="text-ink-muted mb-10">{dict.dates.subtitle}</p>
 
-          <ol className="relative border-l-2 border-moven-olive ml-3 sm:ml-4 space-y-6">
-            {dict.dates.items.map((item, idx) => (
-              <li key={idx} className="relative pl-6 sm:pl-8">
-                <span
-                  className={`absolute top-1.5 rounded-full ${
-                    item.highlight
-                      ? "w-4 h-4 bg-moven-olive -left-[9px] border-2 border-canvas"
-                      : "w-3 h-3 bg-canvas -left-[7px] border-2 border-moven-olive"
-                  }`}
-                />
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-1">
-                  <span className="sm:col-span-3 font-heading font-semibold text-moven-secondary dark:text-moven-blue text-sm sm:text-base">
-                    {item.date}
-                  </span>
-                  <div className="sm:col-span-9">
-                    <span
-                      className={`block text-ink ${
-                        item.highlight ? "font-bold text-lg" : "font-medium"
-                      }`}
-                    >
-                      {item.title}
-                    </span>
-                    {item.desc && (
-                      <small className="block text-ink-muted text-xs sm:text-sm">
-                        {item.desc}
-                      </small>
-                    )}
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <ScheduleTimeline />
 
           <p className="mt-8 text-xs sm:text-sm text-ink-muted bg-surface border border-line rounded-2xl px-4 py-3">
             {dict.dates.scheduleNotice}

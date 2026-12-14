@@ -18,29 +18,36 @@
     "language": "Idioma"
   },
   "hero": {
-    "tagline": "Movidos pelo amor. Enviados para servir.",
-    "subtitle": "Faça parte da primeira turma da Escola de Missões e viaje com a gente para a Missão Amazonas, em julho de 2027.",
+    "tagline": "Movidos pelo amor",
+    "tagline2": "Enviados para servir",
+    "subtitle": "Movimento, propósito e missão.",
     "ctaPrimary": "Inscrever na Escola de Missões",
     "ctaSecondary": "Inscrever na Missão Amazonas",
     "ctaCommunity": "Entrar na Comunidade",
     "stats": [
       {
-        "value": "29/11/2026",
-        "label": "Aula inaugural, às 16h"
+        "value": "8 aulas / turma",
+        "label": "Formação quinzenal, aos domingos"
       },
       {
-        "value": "8 encontros",
-        "label": "Quinzenais, aos domingos"
-      },
-      {
-        "value": "19 a 29/07/2027",
+        "value": "19–29 jul. 27",
         "label": "Missão Amazonas"
       },
       {
         "value": "28 vagas",
         "label": "Para a missão de barco"
       }
-    ]
+    ],
+    "statsBar": {
+      "nextClassLabel": "Próxima aula",
+      "nextCohortLabel": "Próxima turma",
+      "comingSoon": "Em breve",
+      "spotsSingular": "{count} vaga",
+      "spotsPlural": "{count} vagas",
+      "spotsSubtitle": "Restantes de {total} · barco",
+      "waitlistTitle": "Lista de espera",
+      "waitlistSubtitle": "Vagas da missão preenchidas"
+    }
   },
   "about": {
     "title": "O que é o MOVEN",
@@ -70,13 +77,14 @@
   },
   "school": {
     "title": "Escola de Missões",
-    "subtitle": "Aulas 100% presenciais (sem modalidade online). De novembro a junho, você aprende a servir na prática: cada encontro tem 30 minutos de prática missionária e dois blocos de teoria e prática.",
+    "subtitle": "Aulas 100% presenciais. Você aprende a servir na prática.",
     "howItWorksTitle": "Como funciona",
     "howItWorks": [
-      "Aulas 100% presenciais — encontros quinzenais, aos domingos, das 16h às 19h",
+      "Dois blocos de teoria e um de prática",
+      "8 encontros quinzenais, aos domingos, das 16h às 19h",
       "Retiro, visita de choque cultural e formatura",
-      "7 ações voluntárias em grupo nos domingos sem aula",
-      "Estudo bíblico, Pequeno Grupo e atividades missionárias pessoais",
+      "1 ações voluntária em grupo nos domingos sem aula",
+      "Pequeno Grupo e atividades missionárias pessoais",
       "Leitura do livro Passaporte para a Missão"
     ],
     "studyTitle": "O que você vai estudar",
@@ -101,10 +109,6 @@
       {
         "value": "80%",
         "label": "de presença nas aulas e atividades"
-      },
-      {
-        "value": "Presencial",
-        "label": "Aulas 100% presenciais e leitura do livro Passaporte para a Missão"
       }
     ]
   },
@@ -112,6 +116,12 @@
     "title": "Datas importantes",
     "subtitle": "Do lançamento ao culto de retorno, em nove meses.",
     "scheduleNotice": "Aviso: O planejamento e as datas das aulas podem sofrer alterações, mas qualquer mudança será comunicada com antecedência.",
+    "allCompletedNotice": "Ciclo de aulas concluído para esta turma! Acompanhe a abertura da próxima turma acima.",
+    "statusBadges": {
+      "current": "Em andamento",
+      "next": "Próxima aula",
+      "canceled": "Adiada / Cancelada"
+    },
     "items": [
       {
         "date": "14/11/2026",
@@ -137,8 +147,8 @@
       },
       {
         "date": "07/02/2027",
-        "title": "Encontro 3, das 16h às 19h · Pr. Alídio e Pr. Patrick Ferreira",
-        "desc": "Pr. Alídio — Teoria: Abrindo a lata · Prática: Arrecadação | Pr. Patrick Ferreira — Teoria: Entendendo o que é a cultura"
+        "title": "Encontro 3, das 16h às 19h · Pr. Dídio e Pr. Patrick Ferreira",
+        "desc": "Pr. Dídio — Teoria: Abrindo a lata · Prática: Arrecadação | Pr. Patrick Ferreira — Teoria: Entendendo o que é a cultura"
       },
       {
         "date": "21/02/2027",
@@ -264,7 +274,7 @@
     "poweredBy": "Powered by"
   },
   "analytics": {
-    "visitsLabel": "visitas reais",
+    "visitsLabel": "visitas",
     "interestedLabel": "interessados",
     "interestButton": "Tenho Interesse",
     "interestConfirmed": "Interesse registrado!"

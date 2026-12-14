@@ -58,6 +58,23 @@ export default function EnrollmentForm() {
 
   const [missions, setMissions] = useState<PublicMissionDto[]>([]);
   const [selectedMissionId, setSelectedMissionId] = useState(preselectedMissionId);
+  const [openCohort, setOpenCohort] = useState<{
+    id: string;
+    name: string;
+    enrollmentCutoffDate: string;
+    pixInstallmentDeadline: string;
+  } | null>(null);
+  const [isNextCohortWaitlist, setIsNextCohortWaitlist] = useState(false);
+  const [pixSchedule, setPixSchedule] = useState<{
+    maxInstallments: number;
+    deadlineFormatted: string;
+    isInstallmentAvailable: boolean;
+  }>({
+    maxInstallments: 6,
+    deadlineFormatted: "10/06/2027",
+    isInstallmentAvailable: true,
+  });
+  const [pixInstallments, setPixInstallments] = useState<number>(1);
   const [modality, setModality] = useState(defaultModality);
   const [paymentMethod, setPaymentMethod] = useState<"CARD" | "PIX" | "">("");
   const [fullName, setFullName] = useState("");
@@ -94,6 +111,16 @@ export default function EnrollmentForm() {
         }
       })
       .catch((err) => console.error("Error loading missions:", err));
+
+    fetch("/api/schedule")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data) return;
+        if (data.openCohort) setOpenCohort(data.openCohort);
+        setIsNextCohortWaitlist(Boolean(data.isNextCohortWaitlist));
+        if (data.pixSchedule) setPixSchedule(data.pixSchedule);
+      })
+      .catch(() => {});
   }, [preselectedMissionId]);
 
   const activeMission =
@@ -227,6 +254,10 @@ export default function EnrollmentForm() {
           missionId: includesMission ? activeMission?.id : undefined,
           shirtSize,
           paymentMethod: isWaitlist ? "CARD" : effectivePaymentMethod,
+          pixInstallments:
+            !isWaitlist && effectivePaymentMethod === "PIX"
+              ? pixInstallments
+              : 1,
           couponCode:
             !isWaitlist && effectivePaymentMethod === "PIX" && appliedCoupon
               ? appliedCoupon.code
@@ -468,7 +499,7 @@ export default function EnrollmentForm() {
             </div>
           )}
 
-          {/* Waitlist Notice */}
+          {/* Waitlist Notice (Mission) */}
           {isWaitlist && (
             <div className="p-4 rounded-xl bg-status-warning/12 border border-status-warning/35 text-ink text-xs flex items-start gap-2.5 leading-relaxed">
               <Clock className="w-4 h-4 flex-shrink-0 mt-0.5 text-status-warning" />
@@ -477,6 +508,33 @@ export default function EnrollmentForm() {
                 {activeMission?.minSlots} {t.waitlistNoticeBody2}{" "}
                 <strong>{t.waitlistNoticeHighlight}</strong>{" "}
                 {t.waitlistNoticeBody3}
+              </span>
+            </div>
+          )}
+
+          {/* School Next Cohort / Waitlist Notice (Payment enabled for new cohort) */}
+          {(modality === "SCHOOL" || modality === "BOTH") && openCohort && (
+            <div
+              className={`p-3.5 rounded-xl border text-xs flex items-start gap-2.5 leading-relaxed ${
+                isNextCohortWaitlist
+                  ? "bg-moven-secondary/10 border-moven-secondary/35 dark:bg-moven-blue/10 dark:border-moven-blue/35 text-ink"
+                  : "bg-surface-sunken border-line text-ink-secondary"
+              }`}
+            >
+              <Clock className="w-4 h-4 flex-shrink-0 mt-0.5 text-moven-secondary dark:text-moven-blue" />
+              <span>
+                {isNextCohortWaitlist ? (
+                  <>
+                    <strong>Lista de espera · Nova Turma ({openCohort.name}):</strong>{" "}
+                    A data de corte da turma anterior já encerrou. Ao concluir o pagamento agora, sua vaga já fica garantida na{" "}
+                    <strong>{openCohort.name}</strong>.
+                  </>
+                ) : (
+                  <>
+                    <strong>Turma aberta da Escola:</strong> {openCohort.name} (corte em{" "}
+                    {openCohort.enrollmentCutoffDate.split("-").reverse().join("/")}).
+                  </>
+                )}
               </span>
             </div>
           )}
@@ -702,6 +760,48 @@ export default function EnrollmentForm() {
                   </div>
                 </label>
               </div>
+
+              {/* Special Pix Installments (up to June 10) */}
+              {effectivePaymentMethod === "PIX" &&
+                !appliedCoupon?.isSlotGuarantee &&
+                (modality === "MISSION" || modality === "BOTH") &&
+                pixSchedule.isInstallmentAvailable && (
+                  <div className="mt-3 p-4 rounded-2xl bg-surface-sunken border border-line-strong space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-ink">
+                        Parcelamento Especial via Pix
+                      </label>
+                      <span className="text-[11px] font-semibold text-moven-secondary dark:text-moven-blue">
+                        Limite até {pixSchedule.deadlineFormatted}
+                      </span>
+                    </div>
+                    <select
+                      value={pixInstallments}
+                      onChange={(e) => setPixInstallments(Number(e.target.value))}
+                      className={INPUT_CLASS}
+                    >
+                      {Array.from(
+                        { length: Math.max(1, pixSchedule.maxInstallments) },
+                        (_, idx) => idx + 1
+                      ).map((n) => {
+                        const finalCents = appliedCoupon
+                          ? appliedCoupon.finalAmountCents
+                          : baseAmountCents;
+                        const perCents = Math.round(finalCents / n);
+                        return (
+                          <option key={n} value={n}>
+                            {n === 1
+                              ? `À vista no Pix — ${formatBrl(finalCents, locale)}`
+                              : `${n}x de ${formatBrl(perCents, locale)} no Pix (até ${pixSchedule.deadlineFormatted})`}
+                          </option>
+                        );
+                      })}
+                    </select>
+                    <p className="text-[11px] text-ink-muted">
+                      O QR Code gerado abaixo será referente à 1ª parcela (ou valor integral à vista), com quitação das demais parcelas até {pixSchedule.deadlineFormatted}.
+                    </p>
+                  </div>
+                )}
 
               {/* Pix Discount Coupon */}
               {effectivePaymentMethod === "PIX" && (

@@ -24,6 +24,24 @@ export class SupabaseRegistrationRepository implements IRegistrationRepository {
 
         if (error) {
           console.error("Supabase upsert error:", error);
+          // Graceful fallback if migration 012 columns aren't applied yet
+          if (
+            error.message?.includes("school_cohort") ||
+            error.message?.includes("pix_installments")
+          ) {
+            const legacyRow = { ...row };
+            delete legacyRow.school_cohort_id;
+            delete legacyRow.school_cohort;
+            delete legacyRow.is_school_waitlist;
+            delete legacyRow.pix_installments;
+            delete legacyRow.pix_installment_plan_label;
+            const retry = await supabaseServer
+              .from("registrations")
+              .upsert(legacyRow);
+            if (retry.error) {
+              console.error("Supabase legacy upsert error:", retry.error);
+            }
+          }
         }
       } catch (err) {
         console.error("Failed to connect to Supabase, stored in memory:", err);

@@ -1,5 +1,6 @@
 import { IPaymentGateway, CheckoutResult } from "../../domain/ports/IPaymentGateway";
 import { PixPayload } from "../../domain/value-objects/PixPayload";
+import { PixInstallmentCalculator } from "../../domain/services/PixInstallmentCalculator";
 import { Registration } from "@/modules/enrollment/domain/entities/Registration";
 import { EventOffering } from "@/modules/mission-catalog/domain/entities/EventOffering";
 import { publicEnv } from "@/shared/config/env";
@@ -19,11 +20,19 @@ export class PixDirectGateway implements IPaymentGateway {
 
   private buildOfferMessage(registration: Registration): string {
     if (this.isSlotGuarantee(registration)) {
-      return "Garantia de Vaga Missao Amazonas (R$ 180 + 6x R$ 380 Pix)";
+      return (
+        registration.pixInstallmentPlanLabel ||
+        "Garantia de Vaga Missao Amazonas (R$ 180 + Pix parcelado ate 10/06)"
+      );
+    }
+    if (registration.pixInstallments > 1 && registration.pixInstallmentPlanLabel) {
+      return registration.pixInstallmentPlanLabel;
     }
     switch (registration.modality.type) {
       case "SCHOOL":
-        return "Oferta de 100% para Escola de Missões";
+        return registration.isSchoolWaitlist && registration.schoolCohort
+          ? `Oferta Escola de Missoes (${registration.schoolCohort})`
+          : "Oferta de 100% para Escola de Missões";
       case "MISSION":
         return "Oferta de 100% para Missão Amazonas";
       case "BOTH":
@@ -39,10 +48,24 @@ export class PixDirectGateway implements IPaymentGateway {
     const offerMessage = this.buildOfferMessage(registration);
 
     const isFree = registration.amount.amountCents === 0;
+    const isInstallment =
+      !this.isSlotGuarantee(registration) && registration.pixInstallments > 1;
+    const pixChargeCents = isInstallment
+      ? PixInstallmentCalculator.resolveFirstChargeCents(
+          registration.amount.amountCents,
+          registration.pixInstallments
+        )
+      : registration.amount.amountCents;
+
+    const pixChargeFormatted = (pixChargeCents / 100).toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+    });
+
     const payload = !isFree
       ? PixPayload.create({
           pixKey,
-          amountCents: registration.amount.amountCents,
+          amountCents: pixChargeCents,
           description: offerMessage,
           txId: "***",
         })
@@ -51,14 +74,28 @@ export class PixDirectGateway implements IPaymentGateway {
     const params = new URLSearchParams({
       pix: "true",
       order_id: registration.id,
-      amount: registration.amount.formatted,
-      amount_cents: String(registration.amount.amountCents),
+      amount: pixChargeFormatted,
+      amount_cents: String(pixChargeCents),
+      total_amount: registration.amount.formatted,
       modality: offering.title,
       name: registration.fullName,
       pix_message: offerMessage,
       pix_code: payload ? payload.copyPasteCode : "",
       guarantee: this.isSlotGuarantee(registration) ? "true" : "false",
     });
+
+    if (registration.schoolCohort) {
+      params.set("school_cohort", registration.schoolCohort);
+    }
+    if (registration.isSchoolWaitlist) {
+      params.set("school_waitlist", "true");
+    }
+    if (registration.pixInstallments > 1) {
+      params.set("pix_installments", String(registration.pixInstallments));
+    }
+    if (registration.pixInstallmentPlanLabel) {
+      params.set("pix_plan_label", registration.pixInstallmentPlanLabel);
+    }
 
     if (registration.couponCode && registration.discountCents > 0) {
       params.set("coupon_code", registration.couponCode);

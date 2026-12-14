@@ -18,29 +18,36 @@
     "language": "Language"
   },
   "hero": {
-    "tagline": "Moved by love. Sent to serve.",
+    "tagline": "Moved by love.",
+    "tagline2": "Sent to serve.",
     "subtitle": "Join the first cohort of the School of Missions and travel with us to the Amazon Mission in July 2027.",
     "ctaPrimary": "Enroll in School of Missions",
     "ctaSecondary": "Enroll in Amazon Mission",
     "ctaCommunity": "Join the Community",
     "stats": [
       {
-        "value": "Nov 29, 2026",
-        "label": "Opening class, at 4 PM"
+        "value": "8 classes / cohort",
+        "label": "Biweekly training, on Sundays"
       },
       {
-        "value": "8 sessions",
-        "label": "Biweekly, on Sundays"
-      },
-      {
-        "value": "Jul 19–29, 2027",
+        "value": "19–29 Jul 27",
         "label": "Amazon Mission"
       },
       {
         "value": "28 spots",
         "label": "For the boat mission"
       }
-    ]
+    ],
+    "statsBar": {
+      "nextClassLabel": "Next class",
+      "nextCohortLabel": "Next cohort",
+      "comingSoon": "Coming soon",
+      "spotsSingular": "{count} spot",
+      "spotsPlural": "{count} spots",
+      "spotsSubtitle": "Left of {total} · boat",
+      "waitlistTitle": "Waitlist",
+      "waitlistSubtitle": "Mission spots filled"
+    }
   },
   "about": {
     "title": "What is MOVEN",
@@ -70,7 +77,7 @@
   },
   "school": {
     "title": "School of Missions",
-    "subtitle": "100% in-person classes (no online modality). From November to June, you learn to serve hands-on: each session includes 30 minutes of mission practice and two blocks of theory and practice.",
+    "subtitle": "100% in-person classes. You learn to serve hands-on.",
     "howItWorksTitle": "How it works",
     "howItWorks": [
       "100% in-person classes — biweekly sessions on Sundays, from 4:00 PM to 7:00 PM",
@@ -101,10 +108,6 @@
       {
         "value": "80%",
         "label": "attendance in classes and activities"
-      },
-      {
-        "value": "In-Person",
-        "label": "100% in-person classes and Passport to Mission book reading"
       }
     ]
   },
@@ -112,6 +115,12 @@
     "title": "Key Dates",
     "subtitle": "From launch to the homecoming service, in nine months.",
     "scheduleNotice": "Notice: Class planning and dates are subject to change, and any adjustments will be communicated in advance.",
+    "allCompletedNotice": "Class cycle completed for this cohort! Follow the next cohort opening above.",
+    "statusBadges": {
+      "current": "In progress",
+      "next": "Next class",
+      "canceled": "Postponed / Canceled"
+    },
     "items": [
       {
         "date": "Nov 14, 2026",
@@ -137,8 +146,8 @@
       },
       {
         "date": "Feb 7, 2027",
-        "title": "Session 3, 4:00 PM–7:00 PM · Pr. Alídio & Pr. Patrick Ferreira",
-        "desc": "Pr. Alídio — Theory: Opening the can · Practice: Fundraising | Pr. Patrick Ferreira — Theory: Understanding culture"
+        "title": "Session 3, 4:00 PM–7:00 PM · Pr. Dídio & Pr. Patrick Ferreira",
+        "desc": "Pr. Dídio — Theory: Opening the can · Practice: Fundraising | Pr. Patrick Ferreira — Theory: Understanding culture"
       },
       {
         "date": "Feb 21, 2027",

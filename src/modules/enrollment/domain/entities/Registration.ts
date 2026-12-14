@@ -20,6 +20,11 @@ export interface RegistrationProps {
   birthDate?: BirthDate;
   modality: EnrollmentModality;
   missionId?: string;
+  schoolCohortId?: string;
+  schoolCohort?: string;
+  isSchoolWaitlist?: boolean;
+  pixInstallments?: number;
+  pixInstallmentPlanLabel?: string;
   shirtSize: ShirtSize;
   amount: Money;
   originalAmount?: Money;
@@ -67,6 +72,26 @@ export class Registration extends Entity<RegistrationProps> {
 
   get missionId(): string | undefined {
     return this.props.missionId;
+  }
+
+  get schoolCohortId(): string | undefined {
+    return this.props.schoolCohortId;
+  }
+
+  get schoolCohort(): string | undefined {
+    return this.props.schoolCohort;
+  }
+
+  get isSchoolWaitlist(): boolean {
+    return Boolean(this.props.isSchoolWaitlist);
+  }
+
+  get pixInstallments(): number {
+    return this.props.pixInstallments ?? 1;
+  }
+
+  get pixInstallmentPlanLabel(): string | undefined {
+    return this.props.pixInstallmentPlanLabel;
   }
 
   get shirtSize(): ShirtSize {
@@ -304,6 +329,11 @@ export class Registration extends Entity<RegistrationProps> {
     birthDate?: BirthDate;
     modality: EnrollmentModality;
     missionId?: string;
+    schoolCohortId?: string;
+    schoolCohort?: string;
+    isSchoolWaitlist?: boolean;
+    pixInstallments?: number;
+    pixInstallmentPlanLabel?: string;
     shirtSize: ShirtSize;
     amount: Money;
     originalAmount?: Money;
@@ -333,6 +363,11 @@ export class Registration extends Entity<RegistrationProps> {
           birthDate: params.birthDate,
           modality: params.modality,
           missionId: params.missionId,
+          schoolCohortId: params.schoolCohortId,
+          schoolCohort: params.schoolCohort,
+          isSchoolWaitlist: params.isSchoolWaitlist ?? false,
+          pixInstallments: params.pixInstallments ?? 1,
+          pixInstallmentPlanLabel: params.pixInstallmentPlanLabel,
           shirtSize: params.shirtSize,
           amount: params.amount,
           originalAmount: params.originalAmount,

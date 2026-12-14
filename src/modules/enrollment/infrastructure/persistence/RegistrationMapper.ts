@@ -22,6 +22,11 @@ export interface RegistrationPersistenceRow {
   birth_date?: string | null;
   modality: string;
   mission_id?: string | null;
+  school_cohort_id?: string | null;
+  school_cohort?: string | null;
+  is_school_waitlist?: boolean | null;
+  pix_installments?: number | null;
+  pix_installment_plan_label?: string | null;
   shirt_size?: string | null;
   amount_cents: number;
   original_amount_cents?: number | null;
@@ -52,6 +57,11 @@ export class RegistrationMapper {
       birth_date: registration.birthDate ? registration.birthDate.value : null,
       modality: registration.modality.type,
       mission_id: registration.missionId || null,
+      school_cohort_id: registration.schoolCohortId || null,
+      school_cohort: registration.schoolCohort || null,
+      is_school_waitlist: registration.isSchoolWaitlist,
+      pix_installments: registration.pixInstallments,
+      pix_installment_plan_label: registration.pixInstallmentPlanLabel || null,
       shirt_size: registration.shirtSize.value,
       amount_cents: registration.amount.amountCents,
       original_amount_cents: registration.originalAmount
@@ -113,6 +123,11 @@ export class RegistrationMapper {
       birthDate: BirthDate.createOptional(row.birth_date),
       modality: modalityResult.value,
       missionId: row.mission_id || undefined,
+      schoolCohortId: row.school_cohort_id || undefined,
+      schoolCohort: row.school_cohort || undefined,
+      isSchoolWaitlist: Boolean(row.is_school_waitlist),
+      pixInstallments: row.pix_installments ?? 1,
+      pixInstallmentPlanLabel: row.pix_installment_plan_label || undefined,
       shirtSize: ShirtSize.createOrDefault(row.shirt_size, "M"),
       amount: amountResult.value,
       originalAmount:

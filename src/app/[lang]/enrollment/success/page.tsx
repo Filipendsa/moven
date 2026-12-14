@@ -52,6 +52,9 @@ function SuccessContent() {
   const discountAmount = searchParams.get("discount_amount") || "";
   const isFreeCoupon = amountCents === "0";
   const isGuarantee = searchParams.get("guarantee") === "true";
+  const schoolCohort = searchParams.get("school_cohort") || "";
+  const isSchoolWaitlist = searchParams.get("school_waitlist") === "true";
+  const pixPlanLabel = searchParams.get("pix_plan_label") || "";
 
   const [copiedKey, setCopiedKey] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
@@ -106,6 +109,10 @@ function SuccessContent() {
       `• Descrição: ${pixMessage}\n` +
       `• Nome: ${participantName}\n` +
       `• Modalidade: ${pixModality}\n` +
+      (schoolCohort
+        ? `• Turma Escola: ${schoolCohort}${isSchoolWaitlist ? " (Nova Turma)" : ""}\n`
+        : "") +
+      (pixPlanLabel ? `• Parcelamento Pix: ${pixPlanLabel}\n` : "") +
       (couponCode
         ? `• Cupom aplicado: ${couponCode} (-${discountAmount})\n`
         : "") +
@@ -215,6 +222,28 @@ function SuccessContent() {
                   {pixAmount}
                 </span>
               </div>
+
+              {(schoolCohort || pixPlanLabel) && (
+                <div className="p-3 rounded-xl bg-surface border border-line text-xs space-y-1">
+                  {schoolCohort && (
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-ink-muted">Turma da Escola:</span>
+                      <span className="font-semibold text-ink">
+                        {schoolCohort}
+                        {isSchoolWaitlist ? " (Nova Turma)" : ""}
+                      </span>
+                    </div>
+                  )}
+                  {pixPlanLabel && (
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-ink-muted">Parcelamento Pix:</span>
+                      <span className="font-semibold text-moven-secondary dark:text-moven-blue">
+                        {pixPlanLabel}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {isFreeCoupon && (
                 <div className="p-4 rounded-xl bg-status-success/12 border border-status-success/30 text-xs text-ink space-y-1">

@@ -23,6 +23,10 @@ import { INotificationGateway } from "@/modules/notifications/domain/ports/INoti
 import { NotificationGatewayResolver } from "@/modules/notifications/application/NotificationGatewayResolver";
 import { Locale } from "@/i18n/config";
 import { publicEnv } from "@/shared/config/env";
+import { SupabaseScheduleRepository } from "@/modules/schedule/infrastructure/SupabaseScheduleRepository";
+import { resolveOpenSchoolCohort } from "@/modules/schedule/domain/entities/SchoolCohort";
+import { getBrazilTodayIso } from "@/modules/schedule/domain/entities/ScheduleItem";
+import { PixInstallmentCalculator } from "@/modules/billing/domain/services/PixInstallmentCalculator";
 
 export interface EnrollParticipantInput {
   fullName: string;
@@ -34,6 +38,7 @@ export interface EnrollParticipantInput {
   missionId?: string;
   shirtSize: string;
   paymentMethod?: PaymentMethodPreference;
+  pixInstallments?: number;
   couponCode?: string;
   termsAccepted: boolean;
   locale?: Locale;
@@ -126,6 +131,24 @@ export class EnrollParticipantUseCase {
       );
     }
 
+    const scheduleRepo = new SupabaseScheduleRepository();
+    const cohorts = await scheduleRepo.listCohorts();
+    const todayIso = getBrazilTodayIso();
+    const cohortResolution = resolveOpenSchoolCohort(cohorts, todayIso);
+    const includesSchool =
+      modalityResult.value.type === "SCHOOL" ||
+      modalityResult.value.type === "BOTH";
+
+    const schoolCohortId = includesSchool
+      ? cohortResolution.openCohort.id
+      : undefined;
+    const schoolCohort = includesSchool
+      ? cohortResolution.openCohort.name
+      : undefined;
+    const isSchoolWaitlist = includesSchool
+      ? cohortResolution.isNextCohortWaitlist
+      : false;
+
     const gateway = PaymentGatewayResolver.resolve(input.paymentMethod);
 
     let finalAmount = effectivePrice;
@@ -176,6 +199,69 @@ export class EnrollParticipantUseCase {
       appliedCoupon = coupon;
     }
 
+    let pixInstallments = 1;
+    let pixInstallmentPlanLabel: string | undefined;
+
+    if (!isWaitlist && input.paymentMethod === "PIX") {
+      const deadlineIso = cohortResolution.openCohort.pixInstallmentDeadline;
+      const pixSchedule = PixInstallmentCalculator.getSchedule(
+        deadlineIso,
+        todayIso
+      );
+
+      const isSlotGuarantee = Boolean(
+        appliedCoupon &&
+          ((modalityResult.value.type === "MISSION" &&
+            finalAmount.amountCents === 18000) ||
+            (modalityResult.value.type === "BOTH" &&
+              finalAmount.amountCents === 35000))
+      );
+
+      if (isSlotGuarantee) {
+        pixInstallments = Math.max(1, pixSchedule.maxInstallments);
+        pixInstallmentPlanLabel =
+          pixSchedule.maxInstallments > 0
+            ? `Garantia de Vaga Missao Amazonas (R$ 180 + ${pixSchedule.maxInstallments}x Pix ate ${pixSchedule.deadlineFormatted})`
+            : `Garantia de Vaga Missao Amazonas (quitacao ate ${pixSchedule.deadlineFormatted})`;
+      } else {
+        const requestedInstallments = Math.max(
+          1,
+          Math.round(Number(input.pixInstallments || 1))
+        );
+
+        if (requestedInstallments > 1) {
+          if (
+            !pixSchedule.isInstallmentAvailable ||
+            requestedInstallments > pixSchedule.maxInstallments
+          ) {
+            return Result.fail(
+              new Error(
+                `O parcelamento especial via Pix está limitado até ${pixSchedule.deadlineFormatted} (máximo de ${Math.max(
+                  1,
+                  pixSchedule.maxInstallments
+                )}x hoje).`
+              )
+            );
+          }
+
+          const perInstallmentCents =
+            PixInstallmentCalculator.resolveFirstChargeCents(
+              finalAmount.amountCents,
+              requestedInstallments
+            );
+          const perInstallmentFormatted = (
+            perInstallmentCents / 100
+          ).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL",
+          });
+
+          pixInstallments = requestedInstallments;
+          pixInstallmentPlanLabel = `${requestedInstallments}x de ${perInstallmentFormatted} no Pix (ate ${pixSchedule.deadlineFormatted})`;
+        }
+      }
+    }
+
     const registrationResult = Registration.enroll({
       fullName,
       email: emailResult.value,
@@ -184,6 +270,11 @@ export class EnrollParticipantUseCase {
       birthDate: birthDateResult.value,
       modality: modalityResult.value,
       missionId: targetMissionId,
+      schoolCohortId,
+      schoolCohort,
+      isSchoolWaitlist,
+      pixInstallments,
+      pixInstallmentPlanLabel,
       shirtSize: shirtSizeResult.value,
       amount: finalAmount,
       originalAmount,

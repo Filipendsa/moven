@@ -41,6 +41,9 @@ export async function POST(request: Request) {
       missionId: body.missionId,
       shirtSize: body.shirtSize,
       paymentMethod,
+      pixInstallments: body.pixInstallments
+        ? Number(body.pixInstallments)
+        : undefined,
       couponCode: body.couponCode ? String(body.couponCode) : undefined,
       termsAccepted: Boolean(body.termsAccepted),
       locale: isValidLocale(body.locale) ? body.locale : "pt",
