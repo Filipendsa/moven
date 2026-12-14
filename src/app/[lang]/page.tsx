@@ -393,22 +393,22 @@ export default async function HomePage({
       </section>
 
       {/* Section 6: Enrollment CTA */}
-      <section id="enrollment" className="py-16 bg-moven-primary dark:bg-[#0B2422] text-center text-moven-light">
+      <section id="enrollment" className="py-16 bg-surface-sunken border-t border-line text-center text-ink">
         <div className="max-w-3xl mx-auto px-5">
           <h2 className="text-3xl sm:text-4xl font-bold mb-3">
             {dict.cta.title}
           </h2>
-          <p className="text-moven-light/85 mb-8">{dict.cta.subtitle}</p>
+          <p className="text-ink-muted mb-8">{dict.cta.subtitle}</p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               href={`/${locale}/enrollment?modality=SCHOOL`}
-              className="min-h-[48px] inline-flex items-center bg-moven-olive text-[#0B2422] font-heading font-bold px-8 py-3.5 rounded-full hover:bg-moven-light transition-colors shadow-lg"
+              className="min-h-[48px] inline-flex items-center bg-moven-primary text-moven-light dark:bg-moven-olive dark:text-[#0B2422] font-heading font-bold px-8 py-3.5 rounded-full hover:opacity-95 transition-all shadow-lg"
             >
               {dict.cta.school}
             </Link>
             <Link
               href={`/${locale}/enrollment?modality=MISSION`}
-              className="min-h-[48px] inline-flex items-center text-moven-light font-heading font-semibold px-8 py-3.5 rounded-full border-2 border-moven-olive hover:bg-moven-olive hover:text-[#0B2422] transition-colors"
+              className="min-h-[48px] inline-flex items-center text-moven-primary dark:text-moven-olive font-heading font-semibold px-8 py-3.5 rounded-full border-2 border-moven-primary dark:border-moven-olive hover:bg-moven-primary hover:text-moven-light dark:hover:bg-moven-olive dark:hover:text-[#0B2422] transition-colors"
             >
               {dict.cta.mission}
             </Link>
@@ -423,7 +423,7 @@ export default async function HomePage({
       </section>
 
       {/* WhatsApp / Community Section */}
-      <section className="py-16 bg-moven-secondary dark:bg-moven-primary text-moven-light text-center border-t border-white/15">
+      <section className="py-16 bg-moven-primary dark:bg-[#0B2422] text-moven-light text-center border-t border-white/15">
         <div className="max-w-3xl mx-auto px-5">
           <h2 className="text-3xl sm:text-4xl font-bold mb-3">
             {dict.community.title}
