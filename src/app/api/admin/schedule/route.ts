@@ -9,9 +9,10 @@ import { resolveOpenSchoolCohort } from "@/modules/schedule/domain/entities/Scho
 const scheduleRepo = new SupabaseScheduleRepository();
 
 export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const cohortId = searchParams.get("cohortId") || undefined;
+
   try {
-    const { searchParams } = new URL(request.url);
-    const cohortId = searchParams.get("cohortId") || undefined;
 
     const [cohorts, allItems] = await Promise.all([
       scheduleRepo.listCohorts(),

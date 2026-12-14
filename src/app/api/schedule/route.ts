@@ -11,9 +11,10 @@ import { PixInstallmentCalculator } from "@/modules/billing/domain/services/PixI
 const scheduleRepo = new SupabaseScheduleRepository();
 
 export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const requestedCohortId = searchParams.get("cohortId") || undefined;
+
   try {
-    const { searchParams } = new URL(request.url);
-    const requestedCohortId = searchParams.get("cohortId") || undefined;
 
     const cohorts = await scheduleRepo.listCohorts();
     const todayIso = getBrazilTodayIso();

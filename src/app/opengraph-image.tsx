@@ -58,6 +58,8 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
+              display: "flex",
+              flexDirection: "column",
               fontSize: 64,
               fontWeight: 800,
               lineHeight: 1.08,
@@ -65,7 +67,8 @@ export default function OpenGraphImage() {
               maxWidth: "980px",
             }}
           >
-            Movidos pelo amor. <br /> Enviados para servir.
+            <span>Movidos pelo amor.</span>
+            <span>Enviados para servir.</span>
           </div>
           <div
             style={{
