@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireAdminAuth } from "@/shared/infrastructure/auth/adminGuard";
 import { SupabaseStoreRepository } from "@/modules/store/infrastructure/SupabaseStoreRepository";
 import { StoreProduct } from "@/modules/store/domain/entities/StoreProduct";
 import { StoreOrderStatus } from "@/modules/store/domain/entities/StoreOrder";
@@ -6,7 +7,10 @@ import { Money } from "@/modules/mission-catalog/domain/value-objects/Money";
 
 const storeRepo = new SupabaseStoreRepository();
 
-export async function GET() {
+export async function GET(request: Request) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const [products, reviews, orders, reviewEvents] = await Promise.all([
       storeRepo.listProducts(false),
@@ -65,6 +69,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const body = await request.json();
 
@@ -130,6 +137,9 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const body = await request.json();
     if (body.orderId && body.status) {
@@ -178,6 +188,9 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const { searchParams } = new URL(request.url);
     const type = searchParams.get("type");

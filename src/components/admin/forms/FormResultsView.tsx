@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { adminFetch } from "@/shared/infrastructure/auth/adminFetch";
 import {
   ArrowLeft,
   Pause,
@@ -75,7 +76,7 @@ export default function FormResultsView({
 
   const loadResults = useCallback(async () => {
     try {
-      const res = await fetch(`/api/admin/forms/${formId}/responses`);
+      const res = await adminFetch(`/api/admin/forms/${formId}/responses`);
       if (res.ok) {
         const data = await res.json();
         setForm(data.form);
@@ -113,7 +114,7 @@ export default function FormResultsView({
     }
     setActionLoading(true);
     try {
-      const res = await fetch(`/api/admin/forms/${formId}`, {
+      const res = await adminFetch(`/api/admin/forms/${formId}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action }),
