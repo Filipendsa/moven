@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireAdminAuth } from "@/shared/infrastructure/auth/adminGuard";
 import { SupabaseCouponRepository } from "@/modules/coupons/infrastructure/persistence/SupabaseCouponRepository";
 import { ManageCouponsUseCase } from "@/modules/coupons/application/use-cases/ManageCouponsUseCase";
 import {
@@ -11,6 +12,9 @@ const couponRepo = new SupabaseCouponRepository();
 const manageCoupons = new ManageCouponsUseCase(couponRepo);
 
 export async function GET(request: Request) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const { searchParams } = new URL(request.url);
     const couponId = searchParams.get("couponId");
@@ -61,6 +65,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const body = await request.json();
 
@@ -97,6 +104,9 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const body = await request.json();
     const { id, isActive, showInStore } = body;
@@ -139,6 +149,9 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");

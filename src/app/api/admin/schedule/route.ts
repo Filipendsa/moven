@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireAdminAuth } from "@/shared/infrastructure/auth/adminGuard";
 import { SupabaseScheduleRepository } from "@/modules/schedule/infrastructure/SupabaseScheduleRepository";
 import {
   getBrazilTodayIso,
@@ -9,6 +10,9 @@ import { resolveOpenSchoolCohort } from "@/modules/schedule/domain/entities/Scho
 const scheduleRepo = new SupabaseScheduleRepository();
 
 export async function GET(request: Request) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   const { searchParams } = new URL(request.url);
   const cohortId = searchParams.get("cohortId") || undefined;
 
@@ -45,6 +49,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const body = await request.json();
 
@@ -90,6 +97,9 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const body = await request.json();
 
@@ -142,6 +152,9 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");

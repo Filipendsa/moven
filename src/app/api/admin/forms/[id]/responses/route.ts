@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireAdminAuth } from "@/shared/infrastructure/auth/adminGuard";
 import { SupabaseFormRepository } from "@/modules/forms/infrastructure/persistence/SupabaseFormRepository";
 import { ExportFormResponsesCsvUseCase } from "@/modules/forms/application/use-cases/ExportFormResponsesCsvUseCase";
 import { serializeForm } from "@/modules/forms/application/serializeForm";
@@ -9,6 +10,9 @@ export async function GET(
   request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const { id } = await context.params;
     const { searchParams } = new URL(request.url);

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { adminFetch } from "@/shared/infrastructure/auth/adminFetch";
 import {
   Plus,
   Star,
@@ -62,7 +63,7 @@ export default function AdminMissionsPanel() {
   const loadMissions = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/admin/missions");
+      const res = await adminFetch("/api/admin/missions");
       if (res.ok) {
         const data = await res.json();
         setMissions(data.missions || []);
@@ -141,7 +142,7 @@ export default function AdminMissionsPanel() {
         status,
       };
 
-      const res = await fetch("/api/admin/missions", {
+      const res = await adminFetch("/api/admin/missions", {
         method: editingId ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -160,7 +161,7 @@ export default function AdminMissionsPanel() {
   };
 
   const handleFeature = async (id: string) => {
-    await fetch("/api/admin/missions", {
+    await adminFetch("/api/admin/missions", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, action: "feature" }),

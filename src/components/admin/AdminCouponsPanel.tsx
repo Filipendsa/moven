@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { adminFetch } from "@/shared/infrastructure/auth/adminFetch";
 import {
   Ticket,
   Plus,
@@ -79,7 +80,7 @@ export default function AdminCouponsPanel() {
   const loadCoupons = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/admin/coupons");
+      const res = await adminFetch("/api/admin/coupons");
       if (res.ok) {
         const data = await res.json();
         setCoupons(data.coupons || []);
@@ -93,7 +94,7 @@ export default function AdminCouponsPanel() {
 
   useEffect(() => {
   let cancelled = false;
-  fetch("/api/admin/coupons")
+  adminFetch("/api/admin/coupons")
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
       if (!cancelled && data) {
@@ -138,7 +139,7 @@ const handleCreate = async (e: React.FormEvent) => {
         ? Math.round(parsedValue * 100)
         : Math.round(parsedValue);
 
-    const res = await fetch("/api/admin/coupons", {
+    const res = await adminFetch("/api/admin/coupons", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -174,7 +175,7 @@ const handleCreate = async (e: React.FormEvent) => {
 };
 
 const handleToggleActive = async (coupon: AdminCouponDto) => {
-  const res = await fetch("/api/admin/coupons", {
+  const res = await adminFetch("/api/admin/coupons", {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ id: coupon.id, isActive: !coupon.isActive }),
@@ -183,7 +184,7 @@ const handleToggleActive = async (coupon: AdminCouponDto) => {
 };
 
 const handleToggleShowInStore = async (coupon: AdminCouponDto) => {
-  const res = await fetch("/api/admin/coupons", {
+  const res = await adminFetch("/api/admin/coupons", {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ id: coupon.id, showInStore: !coupon.showInStore }),
@@ -192,7 +193,7 @@ const handleToggleShowInStore = async (coupon: AdminCouponDto) => {
 };
 
 const handleDelete = async (coupon: AdminCouponDto) => {
-  const res = await fetch(`/api/admin/coupons?id=${coupon.id}`, {
+  const res = await adminFetch(`/api/admin/coupons?id=${coupon.id}`, {
     method: "DELETE",
   });
   if (res.ok) {
@@ -207,7 +208,7 @@ const openRedemptionsModal = async (coupon: AdminCouponDto) => {
   setRedemptionsModalCoupon(coupon);
   setLoadingRedemptions(true);
   try {
-    const res = await fetch(`/api/admin/coupons?couponId=${coupon.id}`);
+    const res = await adminFetch(`/api/admin/coupons?couponId=${coupon.id}`);
     if (res.ok) {
       const data = await res.json();
       setRedemptions(data.redemptions || []);

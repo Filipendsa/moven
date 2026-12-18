@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { adminFetch } from "@/shared/infrastructure/auth/adminFetch";
 import {
   CalendarClock,
   Plus,
@@ -107,7 +108,7 @@ export default function AdminSchedulePanel() {
     setLoading(true);
     try {
       const qs = cohortId ? `?cohortId=${encodeURIComponent(cohortId)}` : "";
-      const res = await fetch(`/api/admin/schedule${qs}`);
+      const res = await adminFetch(`/api/admin/schedule${qs}`);
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Erro ao carregar cronograma.");
 
@@ -158,7 +159,7 @@ export default function AdminSchedulePanel() {
     setFeedback(null);
     try {
       const isCreate = cohortFormMode === "CREATE";
-      const res = await fetch("/api/admin/schedule", {
+      const res = await adminFetch("/api/admin/schedule", {
         method: isCreate ? "POST" : "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -240,7 +241,7 @@ export default function AdminSchedulePanel() {
       const computedLabel =
         dateLabel.trim() || formatDateLabel(startDate, endDate || null);
 
-      const res = await fetch("/api/admin/schedule", {
+      const res = await adminFetch("/api/admin/schedule", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -294,7 +295,7 @@ export default function AdminSchedulePanel() {
       const computedLabel =
         editDateLabel.trim() || formatDateLabel(editStartDate, editEndDate || null);
 
-      const res = await fetch("/api/admin/schedule", {
+      const res = await adminFetch("/api/admin/schedule", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -342,7 +343,7 @@ export default function AdminSchedulePanel() {
 
   const handleToggleItemActive = async (item: ScheduleItemDto) => {
     try {
-      const res = await fetch("/api/admin/schedule", {
+      const res = await adminFetch("/api/admin/schedule", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -362,7 +363,7 @@ export default function AdminSchedulePanel() {
   const handleDeleteItem = async (item: ScheduleItemDto) => {
     if (!window.confirm(`Excluir "${item.title}" do cronograma?`)) return;
     try {
-      const res = await fetch(
+      const res = await adminFetch(
         `/api/admin/schedule?id=${encodeURIComponent(item.id)}`,
         { method: "DELETE" }
       );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { adminFetch } from "@/shared/infrastructure/auth/adminFetch";
 import {
   FileSpreadsheet,
   Plus,
@@ -51,7 +52,7 @@ export default function AdminFormsPanel() {
   const loadForms = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/admin/forms");
+      const res = await adminFetch("/api/admin/forms");
       if (res.ok) {
         const data = await res.json();
         setForms(data.forms || []);
@@ -77,7 +78,7 @@ export default function AdminFormsPanel() {
     ) {
       return;
     }
-    const res = await fetch(`/api/admin/forms/${form.id}`, {
+    const res = await adminFetch(`/api/admin/forms/${form.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action }),
@@ -95,7 +96,7 @@ export default function AdminFormsPanel() {
     ) {
       return;
     }
-    const res = await fetch(`/api/admin/forms/${form.id}`, {
+    const res = await adminFetch(`/api/admin/forms/${form.id}`, {
       method: "DELETE",
     });
     if (res.ok) {
@@ -181,7 +182,7 @@ export default function AdminFormsPanel() {
             type="button"
             onClick={async () => {
               const tpl = buildMovenChallengeTemplate();
-              const res = await fetch("/api/admin/forms", {
+              const res = await adminFetch("/api/admin/forms", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(tpl),

@@ -31,6 +31,7 @@ import {
   CalendarClock,
 } from "lucide-react";
 import { supabaseBrowser } from "@/shared/infrastructure/supabase/client";
+import { adminFetch } from "@/shared/infrastructure/auth/adminFetch";
 import { publicEnv } from "@/shared/config/env";
 import { APP_VERSION, APP_VERSION_LABEL } from "@/shared/config/version";
 import AdminMissionsPanel from "@/components/admin/AdminMissionsPanel";
@@ -143,9 +144,9 @@ export default function AdminDashboardPage() {
       if (statusFilter) params.append("status", statusFilter);
 
       const [regRes, analyticsRes, missionsRes] = await Promise.all([
-        fetch(`/api/admin/registrations?${params.toString()}`),
+        adminFetch(`/api/admin/registrations?${params.toString()}`),
         fetch("/api/analytics"),
-        fetch("/api/admin/missions"),
+        adminFetch("/api/admin/missions"),
       ]);
 
       if (regRes.ok) {
@@ -212,7 +213,7 @@ export default function AdminDashboardPage() {
     nextStatus: "PENDING" | "PAID"
   ) => {
     try {
-      const res = await fetch("/api/admin/registrations", {
+      const res = await adminFetch("/api/admin/registrations", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, status: nextStatus }),
@@ -239,7 +240,7 @@ export default function AdminDashboardPage() {
     if (!editingItem) return;
     setSavingEdit(true);
     try {
-      const res = await fetch("/api/admin/registrations", {
+      const res = await adminFetch("/api/admin/registrations", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -266,7 +267,7 @@ export default function AdminDashboardPage() {
     setSendingReminders(true);
     setReminderNotice(null);
     try {
-      const res = await fetch("/api/admin/reminders", { method: "POST" });
+      const res = await adminFetch("/api/admin/reminders", { method: "POST" });
       const data = await res.json();
       if (res.ok) {
         if (!data.smtpConfigured) {
@@ -348,15 +349,27 @@ export default function AdminDashboardPage() {
               <KeyRound className="w-3.5 h-3.5 text-moven-olive" />
               <span className="hidden sm:inline">Senha</span>
             </Link>
-            <a
-              href="/api/admin/registrations?action=csv"
-              download="moven-inscricoes.csv"
-              className="inline-flex items-center gap-1.5 min-h-[40px] bg-moven-olive text-[#0B2422] text-xs font-bold px-3 py-1.5 rounded-full hover:bg-moven-light transition-colors"
+            <button
+              type="button"
+              onClick={async () => {
+                const res = await adminFetch("/api/admin/registrations?action=csv");
+                if (!res.ok) return;
+                const blob = await res.blob();
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = "moven-inscricoes.csv";
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                URL.revokeObjectURL(url);
+              }}
+              className="inline-flex items-center gap-1.5 min-h-[40px] bg-moven-olive text-[#0B2422] text-xs font-bold px-3 py-1.5 rounded-full hover:bg-moven-light transition-colors cursor-pointer"
               title="Exportar CSV"
             >
               <Download className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">CSV</span>
-            </a>
+            </button>
             <button
               type="button"
               onClick={handleLogout}

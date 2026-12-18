@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { adminFetch } from "@/shared/infrastructure/auth/adminFetch";
 import {
   Plus,
   Edit3,
@@ -87,7 +88,7 @@ export default function AdminStorePanel() {
 
   const loadStore = useCallback(async () => {
     try {
-      const res = await fetch("/api/admin/store");
+      const res = await adminFetch("/api/admin/store");
       if (res.ok) {
         const data = await res.json();
         setProducts(data.products || []);
@@ -104,7 +105,7 @@ export default function AdminStorePanel() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/admin/store")
+    adminFetch("/api/admin/store")
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (cancelled || !data) return;
@@ -172,7 +173,7 @@ export default function AdminStorePanel() {
     setSaving(true);
     try {
       const priceCents = Math.round(parseFloat(priceBrl.replace(",", ".")) * 100);
-      const res = await fetch("/api/admin/store", {
+      const res = await adminFetch("/api/admin/store", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -200,7 +201,7 @@ export default function AdminStorePanel() {
     orderId: string,
     status: AdminStoreOrder["paymentStatus"]
   ) => {
-    await fetch("/api/admin/store", {
+    await adminFetch("/api/admin/store", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ orderId, status }),
@@ -209,7 +210,7 @@ export default function AdminStorePanel() {
   };
 
   const handleDelete = async (type: "product" | "review", id: string) => {
-    await fetch(`/api/admin/store?type=${type}&id=${id}`, {
+    await adminFetch(`/api/admin/store?type=${type}&id=${id}`, {
       method: "DELETE",
     });
     loadStore();
@@ -593,7 +594,7 @@ export default function AdminStorePanel() {
                     onClick={async () => {
                       setRepublishingId(ev.id);
                       try {
-                        await fetch("/api/admin/store", {
+                        await adminFetch("/api/admin/store", {
                           method: "POST",
                           headers: { "Content-Type": "application/json" },
                           body: JSON.stringify({
