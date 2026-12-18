@@ -101,6 +101,32 @@ export default function FormResultsView({
     return () => clearInterval(timer);
   }, [form?.status, loadResults]);
 
+  const [exportingCsv, setExportingCsv] = useState(false);
+
+  const handleExportCsv = async () => {
+    if (!form || exportingCsv) return;
+    setExportingCsv(true);
+    try {
+      const res = await adminFetch(`/api/admin/forms/${form.id}/responses?action=csv`);
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `form-${form.slug}-respostas.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error("Erro ao exportar CSV do formulário:", err);
+    } finally {
+      setExportingCsv(false);
+    }
+  };
+
   const handleTransition = async (
     action: "PAUSE" | "RESUME" | "CLOSE" | "REOPEN"
   ) => {
@@ -209,12 +235,14 @@ export default function FormResultsView({
               <Edit3 className="w-3.5 h-3.5" /> Editar
             </button>
 
-            <a
-              href={`/api/admin/forms/${form.id}/responses?action=csv`}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-moven-primary dark:bg-[#071917] text-moven-light hover:opacity-90"
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              disabled={exportingCsv}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-moven-primary dark:bg-[#071917] text-moven-light hover:opacity-90 disabled:opacity-50"
             >
-              <Download className="w-3.5 h-3.5" /> CSV
-            </a>
+              <Download className="w-3.5 h-3.5" /> {exportingCsv ? "Exportando..." : "CSV"}
+            </button>
 
             <button
               type="button"

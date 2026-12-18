@@ -1,5 +1,5 @@
 export const APP_VERSION =
-  process.env.NEXT_PUBLIC_APP_VERSION?.trim() || "1.53.0.1";
+  process.env.NEXT_PUBLIC_APP_VERSION?.trim() || "1.53.0.2";
 
 export const APP_COMMIT = process.env.NEXT_PUBLIC_APP_COMMIT?.trim() || "";
 
