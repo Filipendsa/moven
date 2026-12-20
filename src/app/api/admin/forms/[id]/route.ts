@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireAdminAuth } from "@/shared/infrastructure/auth/adminGuard";
 import { SupabaseFormRepository } from "@/modules/forms/infrastructure/persistence/SupabaseFormRepository";
 import {
   ManageFormsUseCase,
@@ -10,9 +11,12 @@ const formRepo = new SupabaseFormRepository();
 const manageForms = new ManageFormsUseCase(formRepo);
 
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const { id } = await context.params;
     const form = await formRepo.findById(id);
@@ -36,6 +40,9 @@ export async function PATCH(
   request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const { id } = await context.params;
     const body = await request.json();
@@ -79,9 +86,12 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const { id } = await context.params;
     const result = await manageForms.delete(id);

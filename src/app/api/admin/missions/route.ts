@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireAdminAuth } from "@/shared/infrastructure/auth/adminGuard";
 import { SupabaseMissionRepository } from "@/modules/mission-catalog/infrastructure/SupabaseMissionRepository";
 import { SupabaseRegistrationRepository } from "@/modules/enrollment/infrastructure/persistence/SupabaseRegistrationRepository";
 import { Mission, MissionStatus } from "@/modules/mission-catalog/domain/entities/Mission";
@@ -7,7 +8,10 @@ import { Money } from "@/modules/mission-catalog/domain/value-objects/Money";
 const missionRepo = new SupabaseMissionRepository();
 const registrationRepo = new SupabaseRegistrationRepository();
 
-export async function GET() {
+export async function GET(request: Request) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const all = await missionRepo.listAll();
     const missions = await Promise.all(
@@ -49,6 +53,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const body = await request.json();
 
@@ -107,6 +114,9 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const body = await request.json();
     const { id, action } = body;

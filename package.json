@@ -9,6 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:security": "node --import ./tests/register-alias.mjs tests/admin-auth.test.ts",
     "prepare": "git config core.hooksPath .githooks",
     "version:check": "node scripts/git-version.mjs",
     "version:sync": "node scripts/git-version.mjs --write"

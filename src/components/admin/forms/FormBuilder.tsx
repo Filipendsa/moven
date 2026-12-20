@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { adminFetch } from "@/shared/infrastructure/auth/adminFetch";
 import {
   ArrowLeft,
   Plus,
@@ -143,7 +144,7 @@ export default function FormBuilder({
         : "/api/admin/forms";
       const method = initialForm ? "PATCH" : "POST";
 
-      const res = await fetch(url, {
+      const res = await adminFetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -184,7 +185,7 @@ export default function FormBuilder({
 
     setSaving(true);
     try {
-      const res = await fetch(`/api/admin/forms/${saved.id}`, {
+      const res = await adminFetch(`/api/admin/forms/${saved.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "PUBLISH" }),

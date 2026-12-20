@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireAdminAuth } from "@/shared/infrastructure/auth/adminGuard";
 import { SupabaseFormRepository } from "@/modules/forms/infrastructure/persistence/SupabaseFormRepository";
 import { ManageFormsUseCase } from "@/modules/forms/application/use-cases/ManageFormsUseCase";
 import { serializeForm } from "@/modules/forms/application/serializeForm";
@@ -6,7 +7,10 @@ import { serializeForm } from "@/modules/forms/application/serializeForm";
 const formRepo = new SupabaseFormRepository();
 const manageForms = new ManageFormsUseCase(formRepo);
 
-export async function GET() {
+export async function GET(request: Request) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const forms = await formRepo.listAll();
     return NextResponse.json({
@@ -22,6 +26,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const auth = await requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const body = await request.json();
     const result = await manageForms.create({
